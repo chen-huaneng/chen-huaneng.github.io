@@ -116,6 +116,11 @@ menu:
       pre: '<i class="fa-solid fa-mountain-sun"></i>'
       url: "/timecapsule/"
       weight: 10
+    - identifier: "games"
+      name: "游戏记录"
+      pre: '<i class="fa-solid fa-gamepad" aria-hidden="true"></i>'
+      url: "/games/"
+      weight: 12
     - identifier: "links"
       name: "友链"
       pre: "<i class='fa fa-link'></i>"
