@@ -1,3 +1,18 @@
+{{- $src := .Get "src" -}}
+{{- $url := urls.Parse $src -}}
+{{- $query := $url.Query -}}
+{{- $params := slice -}}
+{{- if not ($query.Has "high_quality") -}}
+    {{- $params = $params | append "high_quality=1" -}}
+{{- end -}}
+{{- if not ($query.Has "autoplay") -}}
+    {{- $params = $params | append "autoplay=0" -}}
+{{- end -}}
+{{- if $params -}}
+    {{- $separator := cond $url.ForceQuery "" (cond $url.RawQuery "&" "?") -}}
+    {{- $suffix := printf "%s%s" $separator (delimit $params "&") -}}
+    {{- $src = replaceRE `^([^#]*)(#.*)?$` (printf "${1}%s${2}" $suffix) $src -}}
+{{- end -}}
 <style>
 .meta-media {
   position: relative;
@@ -16,6 +31,6 @@
 }
 </style>
 <div class="meta-media">
-    <iframe src="{{ .Get "src" }}&high_quality=1" frameborder="no" scrolling="yes" allowfullscreen="allowfullscreen" high_quality="1" framespacing="1" class="video" loading="lazy">
+    <iframe src="{{ $src }}" frameborder="no" scrolling="yes" allowfullscreen="allowfullscreen" high_quality="1" framespacing="1" class="video" loading="lazy">
 </iframe>
 </div>

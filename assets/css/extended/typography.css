@@ -193,16 +193,17 @@ body.dark {
 
 /* ==========================================================================
    4. 表格
-   没有 wrapper 元素，圆角与描边直接落在 table 上
+   沿用 PaperMod 的块级表格，外框随内容收缩，窄屏可横向滚动
    ========================================================================== */
-.post-content table {
-    width: 100%;
+.post-content table:not(:where(.highlight table, .gist table)) {
+    width: fit-content;
+    max-width: 100%;
     margin-block: 1.5rem;
     border: 1px solid var(--post-table-border);
     border-radius: 0.5rem;                     /* rounded-lg */
     border-collapse: separate;
     border-spacing: 0;
-    overflow: hidden;
+    overflow-x: auto;
     box-shadow: var(--post-table-shadow);
 }
 

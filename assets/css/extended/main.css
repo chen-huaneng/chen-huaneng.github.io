@@ -1,3 +1,10 @@
+/* 全站页面沿用 PaperMod 主页的背景色 */
+body,
+:root body.list {
+    background-color: var(--code-bg);
+    background-color: light-dark(var(--code-bg), var(--theme));
+}
+
 /* 首页简介按内容撑开，并统一与文章列表的间距 */
 .first-entry.home-info {
     min-height: 0;
