@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE_DIR = ROOT / "static" / "images" / "games"
+IMAGE_DIR = ROOT / "content" / "games"
 STORE = "https://store.steampowered.com/api/appdetails"
 CDN = "https://cdn.akamai.steamstatic.com/steam/apps"
 

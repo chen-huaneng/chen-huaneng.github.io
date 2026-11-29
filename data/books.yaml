@@ -1,0 +1,2219 @@
+# 批量导出豆瓣的记录： https://github.com/zcyoung2000/douban-backup
+# 每条记录必填 title、year。已读用读完年份，在读用开始年份，想读用加入清单的年份。
+# status 可填 read（默认，已读）、reading（在读）或 want（想读）。
+# rating 为 0 至 10 的个人评分，可用小数。豆瓣评分和人数使用 douban_rating、douban_rating_count。
+# cover 可填相对 content/books/ 的资源路径、站内绝对路径或 HTTPS 图片地址。
+# purchased: true 表示已购实体书，false 表示未购，省略表示未记录。
+# 可选 note（短评）、review（读书笔记链接）、douban（豆瓣条目链接）。
+
+- title: "天才在左，疯子在右"
+  year: 2022
+  author: "高铭"
+  publisher: "北京联合出版公司"
+  isbn: "9787559620125"
+  douban: https://book.douban.com/subject/30419261/
+  douban_rating: 6.8
+  douban_rating_count: 15335
+  rating: 0
+  cover: covers/9787559620125.webp
+  note: 一分都不想给，纯属浪费时间
+
+- title: "理想国"
+  year: 2022
+  author: "[古希腊] 柏拉图"
+  publisher: "译林出版社"
+  isbn: "9787544750684"
+  douban: https://book.douban.com/subject/26323706/
+  douban_rating: 8.9
+  douban_rating_count: 1089
+  rating: 6
+  cover: covers/9787544750684.webp
+  note: 看不懂
+
+- title: "失明症漫记"
+  year: 2022
+  author: "[葡] 若泽·萨拉马戈"
+  publisher: "河南文艺出版社"
+  isbn: "9787555913689"
+  translator: "范维信"
+  cover: "covers/9787555913689.jpg"
+  douban: "https://book.douban.com/subject/35984787/"
+  rating: 8
+  original_title: Ensaio sobre a Cegueira
+  douban_rating: 8.9
+  douban_rating_count: 29448
+
+- title: "红楼梦"
+  year: 2022
+  author: "(清) 曹雪芹 著， (清) 无名氏 续 ; (清) 程伟元，高鹗 整理 / 中国艺术研究院红楼梦研究所 校注"
+  publisher: "人民文学出版社"
+  isbn: "9787020150939"
+  cover: "covers/9787020150939.jpg"
+  douban: "https://book.douban.com/subject/33444373/"
+  douban_rating: 9.8
+  douban_rating_count: 2313
+  rating: 10
+  note: 在不同时期读了三遍，每次读都会有新的感受
+  purchased: true
+
+- title: "动物庄园"
+  year: 2022
+  author: "[英]乔治·奥威尔"
+  publisher: "字节社"
+  isbn: "9781451507164"
+  translator: "郝海龙"
+  original_title: Animal Farm
+  douban: https://book.douban.com/subject/11533585/
+  douban_rating: 9.5
+  douban_rating_count: 5885
+  cover: "covers/9781451507164.webp"
+  rating: 10
+  note: 写的不止是动物的关系
+
+- title: "四世同堂"
+  year: 2022
+  author: "老舍"
+  publisher: "人民文学出版社"
+  isbn: "9787020117956"
+  translator: 毕冰宾（黑马）
+  douban: https://book.douban.com/subject/30247696/
+  douban_rating: 9.5
+  douban_rating_count: 3987
+  cover: covers/9787020117956.jpg
+  rating: 10
+
+- title: "猜猜我有多爱你"
+  year: 2022
+  author: "[英] 山姆·麦克布雷尼 文 / 安妮塔·婕朗 图"
+  publisher: "少年儿童出版社"
+  isbn: "9787532463459"
+  translator: "梅子涵"
+  original_title: Guess How Much I Love You
+  douban: https://book.douban.com/subject/1433640/
+  douban_rating: 9.4
+  douban_rating_count: 17714
+  cover: covers/9787532463459.jpg
+  rating: 7
+
+- title: "活了100万次的猫"
+  year: 2022
+  author: "[日本] 佐野洋子"
+  publisher: "接力出版社"
+  isbn: "9787806795095"
+  translator: "唐亚明"
+  douban: https://book.douban.com/subject/1257365/
+  douban_rating: 9.0
+  douban_rating_count: 21742
+  cover: covers/9787806795095.jpg
+  rating: 7
+
+- title: "你可以帮我挠挠背吗？"
+  year: 2022
+  author: "乔里·约翰 / [美] 莉兹·克里莫"
+  publisher: "湖南少年儿童出版社"
+  isbn: "9787556244430"
+  translator: "周高逸"
+  original_title: Can Somebody Please Scratch My Back?
+  douban: https://book.douban.com/subject/33420644/
+  douban_rating: 6.4
+  douban_rating_count: 1699
+  cover: covers/9787556244430.jpg
+  rating: 7
+
+- title: "每一天都是爱你的一天"
+  year: 2022
+  author: "[美] 莉兹·克里莫"
+  publisher: "山东文艺出版社"
+  isbn: "9787532962976"
+  translator: "七英俊"
+  douban: https://book.douban.com/subject/35389470/
+  douban_rating: 8.4
+  douban_rating_count: 7276
+  cover: covers/9787532962976.jpg
+  rating: 7
+
+- title: "一见你就好心情"
+  year: 2022
+  author: "[美] 莉兹·克里莫"
+  publisher: "天津人民出版社"
+  isbn: "9787201146591"
+  translator: "周高逸"
+  original_title: BEST BEAR EVER！
+  douban: https://book.douban.com/subject/33432324/
+  douban_rating: 7.7
+  douban_rating_count: 11263
+  cover: covers/9787201146591.jpg
+  rating: 7
+
+- title: "你今天真好吃"
+  year: 2022
+  author: "[美] 莉兹·克里莫"
+  publisher: "山东文艺出版社"
+  isbn: "9787532961337"
+  translator: "三三"
+  original_title: Please don’t eat me
+  douban: https://book.douban.com/subject/35226972/
+  douban_rating: 7.0
+  douban_rating_count: 3559
+  cover: covers/9787532961337.jpg
+  rating: 7
+
+- title: "你今天真好看"
+  year: 2022
+  author: "[美]莉兹•克里莫"
+  publisher: "天津人民出版社"
+  isbn: "9787201094359"
+  translator: "周高逸"
+  original_title: The Little World of Liz Climo
+  douban: https://book.douban.com/subject/26602392/
+  douban_rating: 8.6
+  douban_rating_count: 86964
+  cover: covers/9787201094359.jpg
+  rating: 7
+
+- title: "平如美棠"
+  year: 2022
+  author: "饶平如"
+  publisher: "广西师范大学出版社"
+  isbn: "9787549599226"
+  douban: https://book.douban.com/subject/27116287/
+  douban_rating: 9.2
+  douban_rating_count: 2379
+  cover: covers/9787549599226.jpg
+  rating: 7
+
+- title: "麦田里的守望者 （70周年纪念版）"
+  year: 2022
+  author: "J. D. 塞林格"
+  publisher: "译林出版社"
+  isbn: "9787544786966"
+  translator: "孙仲旭"
+  original_title: The Catcher in the Rye
+  douban: https://book.douban.com/subject/35493057/
+  douban_rating: 8.3
+  douban_rating_count: 3445
+  cover: covers/9787544786966.jpg
+  rating: 7.5
+  purchased: true
+
+- title: "小王子"
+  year: 2022
+  author: "[法国] 安东尼·德·圣-埃克苏佩里"
+  publisher: "人民文学出版社"
+  isbn: "9787020042494"
+  translator: "马振聘"
+  cover: "covers/9787020042494.jpg"
+  douban: "https://book.douban.com/subject/1084336/"
+  original_title: Le Petit Prince
+  douban_rating: 9.1
+  douban_rating_count: 806006
+  rating: 8
+
+- title: "不能承受的生命之轻"
+  year: 2022
+  author: "[捷克] 米兰·昆德拉"
+  publisher: "上海译文出版社"
+  isbn: "9787532773718"
+  translator: "许钧"
+  douban: https://book.douban.com/subject/26877993/
+  douban_rating: 9.2
+  douban_rating_count: 8566
+  cover: covers/9787532773718.jpg
+  purchased: true
+  note: 看不太懂的一本书
+  rating: 7
+
+- title: "小米创业思考"
+  year: 2022
+  author: "雷军 / 徐洁云"
+  publisher: "中信出版社"
+  isbn: "9787521745276"
+  douban: https://book.douban.com/subject/36057097/
+  douban_rating: 8.2
+  douban_rating_count: 6728
+  cover: covers/9787521745276.jpg
+  note: 可以看看雷军的来时路
+  rating: 7.5
+
+- title: "基业长青"
+  year: 2022
+  author: "[美] 吉姆·柯林斯 / 杰里·波勒斯"
+  publisher: "中信出版社"
+  isbn: "9787508685083"
+  translator: "真如"
+  original_title: 'Built to Last: Successful Habits of Visionary Companies'
+  douban: https://book.douban.com/subject/34883707/
+  douban_rating: 8.0
+  douban_rating_count: 1303
+  cover: covers/9787508685083.jpg
+  note: 感觉很鸡肋的一本管理类书籍
+  rating: 6
+  purchased: true
+
+- title: "罗生门"
+  year: 2022
+  author: "[日] 芥川龙之介"
+  publisher: "上海译文出版社"
+  isbn: "9787532751495"
+  translator: "林少华"
+  douban: https://book.douban.com/subject/4908882/
+  douban_rating: 8.7
+  douban_rating_count: 16175
+  cover: covers/9787532751495.jpg
+  rating: 7
+
+- title: "异类"
+  year: 2022
+  author: "[加] 马尔科姆·格拉德威尔"
+  publisher: "中信出版社"
+  isbn: "9787521719055"
+  translator: "苗飞"
+  original_title: 'Outliers: The Story of Success'
+  douban: https://book.douban.com/subject/35178861/
+  douban_rating: 7.8
+  douban_rating_count: 655
+  cover: covers/9787521719055.jpg
+  rating: 7
+
+- title: "子夜"
+  year: 2022
+  author: "茅盾"
+  publisher: "江苏凤凰文艺出版社"
+  isbn: "9787559410382"
+  douban: https://book.douban.com/subject/30316913/
+  douban_rating: 7.2
+  douban_rating_count: 99
+  cover: covers/9787559410382.jpg
+  rating: 7
+
+- title: "羊脂球"
+  year: 2022
+  author: "（法）莫泊桑"
+  publisher: "上海译文出版社"
+  isbn: "9787532752492"
+  translator: "郝运 / 王振孙"
+  original_title: Boule de Suif
+  douban: https://book.douban.com/subject/5406569/
+  douban_rating: 8.9
+  douban_rating_count: 5176
+  cover: covers/9787532752492.jpg
+  rating: 10
+
+- title: "赡养人类"
+  year: 2022
+  author: "刘慈欣"
+  publisher: "中国华侨出版社"
+  isbn: "9787511360830"
+  douban: https://book.douban.com/subject/26807576/
+  douban_rating: 8.6
+  douban_rating_count: 21211
+  cover: covers/9787511360830.jpg
+  rating: 7.5
+
+- title: "我们仨"
+  year: 2022
+  author: "杨绛"
+  publisher: "生活·读书·新知三联书店"
+  isbn: "9787108063106"
+  douban: https://book.douban.com/subject/30216767/
+  douban_rating: 9.0
+  douban_rating_count: 8902
+  cover: covers/9787108063106.jpg
+  rating: 9
+
+- title: "带上她的眼睛"
+  year: 2022
+  author: "刘慈欣"
+  publisher: "四川科学技术出版社"
+  isbn: "9787536481077"
+  douban: https://book.douban.com/subject/26423329/
+  douban_rating: 8.9
+  douban_rating_count: 10993
+  cover: covers/9787536481077.jpg
+  rating: 8
+
+- title: "史蒂夫·乔布斯传"
+  year: 2022
+  author: "[美] 沃尔特·艾萨克森"
+  publisher: "中信出版社"
+  isbn: "9787508630069"
+  translator: "管延圻 / 魏群 / 余倩 / 赵萌萌 / 汤崧"
+  original_title: 'Steve Jobs: A Biography'
+  douban: https://book.douban.com/subject/6798611/
+  douban_rating: 8.8
+  douban_rating_count: 65902
+  cover: covers/9787508630069.jpg
+  rating: 8
+  note: 你想卖一辈子糖水，还是和我一起改变世界？
+
+- title: "变形记"
+  year: 2022
+  author: "[奥地利] 弗朗茨·卡夫卡"
+  publisher: "浙江人民出版社"
+  isbn: "9787213097553"
+  translator: "姬健梅"
+  douban: https://book.douban.com/subject/35096299/
+  douban_rating: 9.0
+  douban_rating_count: 13572
+  cover: covers/9787213097553.jpg
+  note: 卡夫卡的幽默讽刺小说经典
+  rating: 10
+
+- title: "乡村教师"
+  year: 2022
+  author: "刘慈欣"
+  publisher: "长江文艺出版社"
+  isbn: "9787535258663"
+  douban: https://book.douban.com/subject/35947257/
+  douban_rating: 8.5
+  douban_rating_count: 2477
+  cover: covers/9787535258663.jpg
+  note: 披着科幻皮的鼓励大家关注乡村教师的小说
+  rating: 8.5
+
+- title: "看不见的城市"
+  year: 2022
+  author: "[意] 伊塔洛·卡尔维诺"
+  publisher: "译林出版社"
+  isbn: "9787544722278"
+  translator: "张密"
+  original_title: Le città invisibili
+  douban: https://book.douban.com/subject/10555509/
+  douban_rating: 9.0
+  douban_rating_count: 44119
+  cover: covers/9787544722278.jpg
+  note: 为了一句话读了一本书
+  rating: 8.5
+
+- title: "杀死一只知更鸟"
+  year: 2022
+  author: "[美国] 哈珀·李"
+  publisher: "译林出版社"
+  isbn: "9787544766500"
+  translator: "李育超"
+  original_title: To Kill A Mockingbird
+  douban: https://book.douban.com/subject/26879778/
+  douban_rating: 9.3
+  douban_rating_count: 92959
+  cover: covers/9787544766500.jpg
+  rating: 8
+
+- title: "知晓我姓名"
+  year: 2022
+  author: "[美]香奈儿·米勒"
+  publisher: "上海人民出版社"
+  isbn: "9787208164956"
+  translator: "陈毓飞"
+  original_title: Know My Name
+  douban: https://book.douban.com/subject/35093999/
+  douban_rating: 9.1
+  douban_rating_count: 10559
+  cover: covers/9787208164956.jpg
+  rating: 7.5
+
+- title: "生活蒙太奇"
+  year: 2022
+  author: "天然"
+  publisher: "湖南文艺出版社"
+  isbn: "9787540496647"
+  douban: https://book.douban.com/subject/35088492/
+  douban_rating: 8.9
+  douban_rating_count: 23442
+  cover: covers/9787540496647.jpg
+  note: 很有意思的一本插画集，有很多生活的小细节
+  rating: 8.5
+
+- title: "乌合之众：群体心理研究"
+  year: 2022
+  author: "[法]古斯塔夫·勒庞"
+  publisher: "中国友谊出版公司"
+  isbn: "9787505745681"
+  translator: "亦言"
+  douban: https://book.douban.com/subject/30457109/
+  douban_rating: 6.2
+  douban_rating_count: 1865
+  cover: covers/9787505745681.jpg
+  note: 不适合现代人读的一本书，研究有些过时了
+  rating: 6
+
+- title: "2001：太空漫游"
+  year: 2022
+  author: "[英] 阿瑟·克拉克"
+  publisher: "上海文艺出版社"
+  isbn: "9787532170692"
+  translator: "郝明义"
+  original_title: '2001: A Space Odyssey'
+  douban: https://book.douban.com/subject/30471298/
+  douban_rating: 9.3
+  douban_rating_count: 27758
+  cover: covers/9787532170692.jpg
+  note: 科幻小说不可不读的经典名作
+  rating: 10
+  purchased: true
+
+- title: "尘埃落定"
+  year: 2022
+  author: "阿来"
+  publisher: "人民文学出版社"
+  isbn: "9787020139750"
+  douban: https://book.douban.com/subject/30170106/
+  douban_rating: 8.7
+  douban_rating_count: 1200
+  cover: covers/9787020139750.jpg
+  note: 高中政治老师随口一提，后来补上的一本书，对改革开放前的藏区有了更深的了解
+  rating: 10
+
+- title: "乡土中国"
+  year: 2022
+  author: "费孝通"
+  publisher: "北京大学出版社"
+  isbn: "9787301174821"
+  douban: https://book.douban.com/subject/20395476/
+  douban_rating: 9.1
+  douban_rating_count: 17650
+  cover: covers/9787301174821.jpg
+  note: 作为从乡村长大的小孩，对乡土中国深有体会
+  rating: 10
+
+- title: "东方快车谋杀案"
+  year: 2022
+  author: "【英】阿加莎·克里斯蒂"
+  publisher: "新星出版社"
+  isbn: "9787513340892"
+  translator: "鄭橋"
+  original_title: Murder on the Orient Express
+  douban: https://book.douban.com/subject/35126598/
+  douban_rating: 9.2
+  douban_rating_count: 5591
+  cover: covers/9787513340892.jpg
+  note: 非常经典的推理小说
+  rating: 10
+
+- title: "人间失格"
+  year: 2022
+  author: "太宰治"
+  publisher: "作家出版社"
+  isbn: "9787506380263"
+  translator: "杨伟"
+  douban: https://book.douban.com/subject/26647769/
+  douban_rating: 8.1
+  douban_rating_count: 41278
+  cover: covers/9787506380263.jpg
+  rating: 7.5
+
+- title: "沉默的大多数（珍藏版）"
+  year: 2022
+  author: "王小波"
+  publisher: "译林出版社"
+  isbn: "9787544765831"
+  douban: https://book.douban.com/subject/27037150/
+  douban_rating: 9.1
+  douban_rating_count: 587
+  cover: covers/9787544765831.jpg
+  rating: 8.5
+
+- title: "我与地坛"
+  year: 2022
+  author: "史铁生"
+  publisher: "人民文学出版社"
+  isbn: "9787020083442"
+  cover: "covers/9787020083442.jpg"
+  douban: "https://book.douban.com/subject/5910656/"
+  douban_rating: 9.3
+  douban_rating_count: 86110
+  note: 从教材的片段追完了全书，散文写得很好
+  rating: 9
+
+- title: "追风筝的人"
+  year: 2022
+  author: "[美] 卡勒德·胡赛尼"
+  publisher: "上海人民出版社"
+  isbn: "9787208061644"
+  translator: "李继宏"
+  original_title: The Kite Runner
+  douban: https://book.douban.com/subject/1770782/
+  douban_rating: 8.9
+  douban_rating_count: 832428
+  cover: covers/9787208061644.jpg
+  note: 为你，千千万万遍
+  rating: 9
+
+- title: "房思琪的初恋乐园"
+  year: 2022
+  author: "林奕含"
+  publisher: "贵州人民出版社"
+  isbn: "9787221123398"
+  douban: https://book.douban.com/subject/35063046/
+  douban_rating: 9.3
+  douban_rating_count: 8073
+  cover: covers/9787221123398.jpg
+  rating: 8.5
+  note: 佩服作者能够把自身经历以这样的方式讲述出来
+
+- title: "闪闪发光的人生"
+  year: 2022
+  author: "[日]小川糸"
+  publisher: "湖南文艺出版社"
+  isbn: "9787540487683"
+  translator: "吴曦"
+  original_title: キラキラ共和国
+  douban: https://book.douban.com/subject/30255971/
+  douban_rating: 7.4
+  douban_rating_count: 14509
+  cover: covers/9787540487683.jpg
+  purchased: true
+  note: 代笔人的传承，暖心的故事集
+  rating: 6.5
+
+- title: "许三观卖血记"
+  year: 2022
+  author: "余华"
+  publisher: "作家出版社"
+  isbn: "9787506365680"
+  douban: https://book.douban.com/subject/4760224/
+  douban_rating: 9.2
+  douban_rating_count: 208632
+  rating: 10
+  cover: covers/9787506365680.jpg
+  note: 平凡人苦难的一生
+
+- title: "红楼梦辨"
+  year: 2022
+  author: "俞平伯"
+  publisher: "商务印书馆"
+  isbn: "9787100073738"
+  douban: https://book.douban.com/subject/6006349/
+  douban_rating: 8.4
+  douban_rating_count: 310
+  cover: covers/9787100073738.jpg
+  rating: 7
+
+- title: "普林斯顿微积分读本(修订版)"
+  year: 2022
+  author: "[美] Adrian Banner"
+  publisher: "人民邮电出版社"
+  isbn: "9787115435590"
+  translator: "杨爽 / 赵晓婷 / 高璞"
+  original_title: 'The Calculus Lifesaver: All the Tools You Need to Excel at Calculus'
+  douban: https://book.douban.com/subject/26899701/
+  douban_rating: 9.6
+  douban_rating_count: 1684
+  cover: covers/9787115435590.jpg
+  rating: 7.5
+  note: 过于啰嗦了
+  purchased: true
+
+- title: "世界上最简单的会计书"
+  year: 2022
+  author: "[美] 达雷尔·穆利斯 / [美] 朱迪丝·奥洛夫"
+  publisher: "机械工业出版社"
+  isbn: "9787111442585"
+  translator: "黄屹"
+  original_title: 'The Accounting Game: Basic Accounting Fresh from the Lemonade Stand'
+  douban: https://book.douban.com/subject/25747852/
+  douban_rating: 9.0
+  douban_rating_count: 5629
+  cover: covers/9787111442585.jpg
+  rating: 6
+  purchased: true
+
+- title: "一九八四"
+  year: 2022
+  author: "[英]乔治·奥威尔"
+  publisher: "上海译文出版社"
+  isbn: "9787532747993"
+  translator: "董乐山"
+  cover: "covers/9787532747993.jpg"
+  douban: "https://book.douban.com/subject/3815131/"
+  original_title: Nineteen Eighty-Four
+  douban_rating: 9.5
+  douban_rating_count: 53388
+  rating: 10
+  purchased: true
+
+- title: "战栗"
+  year: 2022
+  author: "余华"
+  publisher: "作家出版社"
+  isbn: "9787506365611"
+  douban: https://book.douban.com/subject/20406554/
+  douban_rating: 7.6
+  douban_rating_count: 3991
+  cover: covers/9787506365611.jpg
+  rating: 7
+  purchased: true
+
+- title: "人生的意义"
+  year: 2022
+  author: "[英国] 特里·伊格尔顿"
+  publisher: "译林出版社"
+  isbn: "9787544731782"
+  translator: "朱新伟"
+  original_title: 'The Meaning of Life: A Very Short Introduction'
+  douban: https://book.douban.com/subject/20273773/
+  douban_rating: 8.2
+  douban_rating_count: 3751
+  cover: covers/9787544731782.jpg
+  rating: 7
+  purchased: true
+
+- title: "数学"
+  year: 2022
+  author: "[英] 蒂莫西•高尔斯"
+  publisher: "译林出版社"
+  isbn: "9787544745239"
+  translator: "刘熙"
+  original_title: 'Mathematics: A Very Short Introduction'
+  douban: https://book.douban.com/subject/25829287/
+  douban_rating: 8.8
+  douban_rating_count: 1978
+  cover: covers/9787544745239.jpg
+  rating: 7
+  purchased: true
+
+- title: "科学管理原理"
+  year: 2022
+  author: "(美) 弗雷德里克•泰勒"
+  publisher: "机械工业出版社"
+  isbn: "9787111417323"
+  translator: "马风才"
+  douban: https://book.douban.com/subject/23009947/
+  douban_rating: 8.8
+  douban_rating_count: 599
+  cover: covers/9787111417323.jpg
+  rating: 6
+  purchased: true
+
+- title: "工业管理与一般管理 （珍藏版）"
+  year: 2022
+  author: "（法）亨利•法约尔"
+  publisher: "机械工业出版社"
+  isbn: "9787111422808"
+  translator: "无迟力耕 / 张璇"
+  douban: https://book.douban.com/subject/24533316/
+  douban_rating: 8.8
+  douban_rating_count: 119
+  cover: covers/9787111422808.jpg
+  rating: 6
+  purchased: true
+
+- title: "格言联璧"
+  year: 2023
+  author: "马天祥 译注"
+  publisher: "中华书局"
+  isbn: "9787101143966"
+  douban: https://book.douban.com/subject/34969844/
+  douban_rating: 8.2
+  douban_rating_count: 159
+  cover: covers/9787101143966.jpg
+  rating: 7.5
+  purchased: true
+
+- title: "南京大屠杀"
+  year: 2023
+  author: "[美]张纯如（Iris Chang）"
+  publisher: "中信出版社"
+  isbn: "9787508653389"
+  translator: "谭春霞 / 焦国林"
+  douban: https://book.douban.com/subject/26545308/
+  douban_rating: 9.7
+  douban_rating_count: 31171
+  cover: covers/9787508653389.jpg
+  rating: 8
+
+- title: "张纯如：无法忘却历史的女子"
+  year: 2023
+  author: "张盈盈"
+  publisher: "中信出版社"
+  isbn: "9787508632377"
+  translator: 鲁伊
+  original_title: 'The Woman Who Could Not Forget : Iris Chang Before and Beyond the
+    Rape of Nanking- A Memoir'
+  douban: https://book.douban.com/subject/10550571/
+  douban_rating: 8.5
+  douban_rating_count: 2175
+  cover: covers/9787508632377.jpg
+  rating: 8
+
+- title: "红玫瑰与白玫瑰"
+  year: 2023
+  author: "张爱玲"
+  publisher: "北京十月文艺出版社"
+  isbn: "9787530209479"
+  douban: https://book.douban.com/subject/3673668/
+  douban_rating: 8.5
+  douban_rating_count: 9117
+  cover: covers/9787530209479.jpg
+  rating: 8.5
+
+- title: "白鹿原"
+  year: 2023
+  author: "陈忠实"
+  publisher: "作家出版社"
+  isbn: "9787506394314"
+  douban: https://book.douban.com/subject/27047454/
+  douban_rating: 9.2
+  douban_rating_count: 10365
+  cover: covers/9787506394314.jpg
+  rating: 8.5
+
+- title: "撒哈拉的故事"
+  year: 2023
+  author: "三毛"
+  publisher: "北京十月文艺出版社"
+  isbn: "9787530214787"
+  douban: https://book.douban.com/subject/26997048/
+  douban_rating: 9.3
+  douban_rating_count: 20980
+  cover: covers/9787530214787.jpg
+  rating: 8
+
+- title: "城南旧事"
+  year: 2023
+  author: "林海音"
+  publisher: "人民文学出版社"
+  isbn: "9787020138784"
+  cover: "covers/9787020138784.jpg"
+  douban: "https://book.douban.com/subject/30824887/"
+  douban_rating: 9.2
+  douban_rating_count: 1957
+  rating: 9
+
+- title: "到灯塔去"
+  year: 2023
+  author: "[英] 弗吉尼亚·伍尔夫"
+  publisher: "上海译文出版社"
+  isbn: "9787532788637"
+  translator: "瞿世镜"
+  original_title: To the Lighthouse
+  douban: https://book.douban.com/subject/36062381/
+  douban_rating: 8.8
+  douban_rating_count: 4002
+  cover: covers/9787532788637.jpg
+  rating: 8.5
+
+- title: "全球化面面观"
+  year: 2023
+  author: "[美国]曼弗雷德·B．斯蒂格"
+  publisher: "译林出版社"
+  isbn: "9787544708814"
+  translator: "丁兆国"
+  original_title: 'Globalization: A Very Short Introduction'
+  douban: https://book.douban.com/subject/3710712/
+  douban_rating: 7.8
+  douban_rating_count: 270
+  cover: covers/9787544708814.jpg
+  rating: 7
+
+- title: "童年的消逝"
+  year: 2023
+  author: "[美]尼尔·波兹曼（Neil Postman） / Neil Postman"
+  publisher: "中信出版社"
+  isbn: "9787508648279"
+  translator: "吴燕莛"
+  cover: "covers/9787508648279.jpg"
+  douban: "https://book.douban.com/subject/26319794/"
+  original_title: The Disappearance of Childhood
+  douban_rating: 8.0
+  douban_rating_count: 6549
+  rating: 7
+
+- title: "球状闪电"
+  year: 2023
+  author: "刘慈欣"
+  publisher: "四川科学技术出版社"
+  isbn: "9787536455382"
+  cover: "covers/9787536455382.jpg"
+  douban: "https://book.douban.com/subject/1192090/"
+  douban_rating: 8.7
+  douban_rating_count: 98117
+  rating: 7.5
+
+- title: "硅谷之火"
+  year: 2023
+  author: "迈克尔·斯韦因 / 保罗·弗赖伯格"
+  publisher: "人民邮电出版社"
+  isbn: "9787115516824"
+  translator: "陈少芸 / 成小留 / 朱少容"
+  original_title: Fire in the Valley:The Birth and Death of the Personal 
+    Computer, Third Edition
+  douban: https://book.douban.com/subject/34875818/
+  douban_rating: 8.0
+  douban_rating_count: 475
+  cover: covers/9787115516824.jpg
+  rating: 7
+
+- title: "鬼刀"
+  year: 2023
+  author: "王凌"
+  publisher: "人民邮电出版社"
+  isbn: "9787115478702"
+  original_title: Ghostbland
+  douban: https://book.douban.com/subject/30180617/
+  douban_rating: 8.2
+  douban_rating_count: 2393
+  cover: covers/9787115478702.jpg
+  rating: 8
+
+- title: "鬼刀2"
+  year: 2023
+  author: "王凌"
+  publisher: "人民邮电出版社"
+  isbn: "9787115535719"
+  original_title: Ghostblade
+  douban: https://book.douban.com/subject/34998064/
+  douban_rating: 8.2
+  douban_rating_count: 986
+  cover: covers/9787115535719.jpg
+  rating: 8
+
+- title: "活着"
+  year: 2023
+  author: "余华"
+  publisher: "作家出版社"
+  isbn: "9787506365437"
+  cover: "covers/9787506365437.jpg"
+  douban: "https://book.douban.com/subject/4913064/"
+  douban_rating: 9.4
+  douban_rating_count: 931277
+  rating: 10
+
+- title: "目光"
+  year: 2023
+  author: "陶勇"
+  publisher: "百花洲文艺出版社"
+  isbn: "9787550038219"
+  douban: https://book.douban.com/subject/35223102/
+  douban_rating: 8.6
+  douban_rating_count: 18768
+  cover: covers/9787550038219.jpg
+  rating: 7.5
+
+- title: "牛棚杂忆"
+  year: 2023
+  author: "季羡林"
+  publisher: "浙江人民出版社"
+  isbn: "9787213069758"
+  douban: https://book.douban.com/subject/26700352/
+  douban_rating: 9.0
+  douban_rating_count: 2202
+  cover: covers/9787213069758.jpg
+  rating: 9
+
+- title: "网络是怎样连接的"
+  year: 2023
+  author: "[日] 户根勤"
+  publisher: "人民邮电出版社"
+  isbn: "9787115441249"
+  translator: "周自恒"
+  original_title: ネットワークはなぜつながるのか — 知っておきたいTCP/IP、LAN、光ファイバの基礎知識
+  douban: https://book.douban.com/subject/26941639/
+  douban_rating: 9.1
+  douban_rating_count: 2776
+  cover: covers/9787115441249.jpg
+  rating: 8
+
+- title: "算法图解"
+  year: 2023
+  author: "[美] Aditya Bhargava"
+  publisher: "人民邮电出版社"
+  isbn: "9787115447630"
+  translator: "袁国忠"
+  original_title: 'Grokking Algorithms: An Illustrated Guide for Programmers and Other
+    Curious People'
+  douban: https://book.douban.com/subject/26979890/
+  douban_rating: 8.5
+  douban_rating_count: 3265
+  cover: covers/9787115447630.jpg
+  rating: 7.5
+
+- title: "计算机是怎样跑起来的"
+  year: 2023
+  author: "[日] 矢泽久雄"
+  publisher: "人民邮电出版社"
+  isbn: "9787115392275"
+  translator: "胡屹"
+  original_title: コンピュータはなぜ動くのか~知っておきたいハードウエア＆ソフトウエアの基礎知識~
+  douban: https://book.douban.com/subject/26397183/
+  douban_rating: 7.6
+  douban_rating_count: 1195
+  cover: covers/9787115392275.jpg
+  rating: 8
+
+- title: "朝闻道"
+  year: 2023
+  author: "刘慈欣"
+  publisher: "江苏凤凰文艺出版社"
+  isbn: "9787559413796"
+  douban: https://book.douban.com/subject/27191786/
+  douban_rating: 8.6
+  douban_rating_count: 9717
+  cover: covers/9787559413796.jpg
+  rating: 7.5
+
+- title: "山"
+  year: 2023
+  author: "刘慈欣"
+  publisher: "浙江教育出版社"
+  isbn: "9787572233555"
+  translator: 美]刘宇昆 / [美]韩恩立 / [瑞士]霍尔格.南
+  douban: https://book.douban.com/subject/36222118/
+  cover: covers/9787572233555.jpg
+  rating: 7.5
+
+- title: "程序是怎样跑起来的"
+  year: 2023
+  author: "[日] 矢泽久雄"
+  publisher: "人民邮电出版社"
+  isbn: "9787115385130"
+  translator: "李逢俊"
+  original_title: プログラムはなぜ動くのか 第2版 知っておきたいプログラムの基礎知識
+  douban: https://book.douban.com/subject/26365491/
+  douban_rating: 8.0
+  douban_rating_count: 1067
+  cover: covers/9787115385130.jpg
+  rating: 7
+
+- title: "野草"
+  year: 2023
+  author: "鲁迅"
+  publisher: "北京联合出版公司"
+  isbn: "9787550235748"
+  douban: https://book.douban.com/subject/26938278/
+  douban_rating: 9.3
+  douban_rating_count: 1411
+  cover: covers/9787550235748.jpg
+  rating: 10
+
+- title: "铸剑"
+  year: 2023
+  author: "鲁迅"
+  publisher: "广西师范大学出版社"
+  isbn: "9787559837950"
+  douban: https://book.douban.com/subject/35479545/
+  douban_rating: 9.1
+  douban_rating_count: 4743
+  cover: covers/9787559837950.jpg
+  rating: 8.5
+
+- title: "图解HTTP"
+  year: 2023
+  author: "[日] 上野宣"
+  publisher: "人民邮电出版社"
+  isbn: "9787115351531"
+  translator: "于均良"
+  original_title: HTTPの教科書
+  douban: https://book.douban.com/subject/25863515/
+  douban_rating: 8.0
+  douban_rating_count: 3520
+  cover: covers/9787115351531.jpg
+  rating: 7
+
+- title: "明朝那些事儿（1-9）"
+  year: 2023
+  author: "当年明月"
+  publisher: "中国海关出版社"
+  isbn: "9787801656087"
+  douban: https://book.douban.com/subject/3674537/
+  douban_rating: 9.2
+  douban_rating_count: 208430
+  cover: covers/9787801656087.jpg
+  rating: 10
+
+- title: "浅薄"
+  year: 2023
+  author: "[美] 尼古拉斯·卡尔"
+  publisher: "中信出版社"
+  isbn: "9787508624488"
+  translator: "刘纯毅"
+  original_title: 'The Shallows: What the Internet Is Doing to Our Brains'
+  douban: https://book.douban.com/subject/5379664/
+  douban_rating: 7.5
+  douban_rating_count: 3385
+  cover: covers/9787508624488.jpg
+  rating: 6.5
+
+- title: "自私的基因（40周年增订版）"
+  year: 2023
+  author: "[英] 理查德·道金斯"
+  publisher: "中信出版社"
+  isbn: "9787508694498"
+  translator: "卢允中 / 张岱云 / 陈复加 / 罗小舟 / 叶盛"
+  original_title: The Extended Selfish Gene
+  douban: https://book.douban.com/subject/30309613/
+  douban_rating: 7.9
+  douban_rating_count: 5265
+  cover: covers/9787508694498.jpg
+  rating: 6.5
+
+- title: "仿生人会梦见电子羊吗？"
+  year: 2023
+  author: "[美] 菲利普·迪克"
+  publisher: "译林出版社"
+  isbn: "9787544756426"
+  translator: "许东华"
+  original_title: Do Androids Dream of Electric Sheep?
+  douban: https://book.douban.com/subject/27041533/
+  douban_rating: 8.7
+  douban_rating_count: 31365
+  cover: covers/9787544756426.jpg
+  rating: 8
+
+- title: "哲学家们都干了些什么？"
+  year: 2023
+  author: "林欣浩"
+  publisher: "北京日报出版社"
+  isbn: "9787547742181"
+  original_title: 哲学家们都干了些什么
+  douban: https://book.douban.com/subject/35796039/
+  douban_rating: 8.5
+  douban_rating_count: 3516
+  cover: covers/9787547742181.jpg
+  rating: 7
+
+- title: "魔鬼经济学1"
+  year: 2023
+  author: "[美] 史蒂芬·列维特 / [美] 史蒂芬·都伯纳"
+  publisher: "中信出版集团"
+  isbn: "9787521731446"
+  translator: "王晓鹂"
+  douban: https://book.douban.com/subject/35520482/
+  douban_rating: 7.4
+  douban_rating_count: 404
+  cover: covers/9787521731446.jpg
+  rating: 7.5
+
+- title: "魔鬼经济学2"
+  year: 2023
+  author: "[美] 史蒂芬·列维特 / [美] 史蒂芬·都伯纳"
+  publisher: "中信出版集团"
+  isbn: "9787521731538"
+  translator: "曾贤明 / 蒋宗强（校译）"
+  douban: https://book.douban.com/subject/35520481/
+  douban_rating: 7.3
+  douban_rating_count: 86
+  cover: covers/9787521731538.jpg
+  rating: 7.5
+
+- title: "魔鬼经济学3"
+  year: 2023
+  author: "[美] 史蒂芬·列维特 / [美] 史蒂芬·都伯纳"
+  publisher: "中信出版集团"
+  isbn: "9787521731453"
+  translator: "汤珑"
+  original_title: Think Like a Freak
+  douban: https://book.douban.com/subject/35520480/
+  douban_rating: 7.5
+  douban_rating_count: 96
+  cover: covers/9787521731453.jpg
+  rating: 7.5
+
+- title: "魔鬼经济学4"
+  year: 2023
+  author: "[美] 史蒂芬·列维特 / [美] 史蒂芬·都伯纳"
+  publisher: "中信出版集团"
+  isbn: "9787521731521"
+  translator: "王晓鹂"
+  douban: https://book.douban.com/subject/35520479/
+  douban_rating: 5.9
+  douban_rating_count: 52
+  cover: covers/9787521731521.jpg
+  rating: 7.5
+
+- title: "2018"
+  year: 2023
+  author: "刘慈欣"
+  publisher: "江苏凤凰文艺出版社"
+  isbn: "9787539964041"
+  translator: 姚向辉 / 姚海军
+  douban: https://book.douban.com/subject/26210632/
+  douban_rating: 8.2
+  douban_rating_count: 8016
+  cover: covers/9787539964041.jpg
+  rating: 7
+
+- title: "Google工作法"
+  year: 2023
+  author: "[波]彼得·费利克斯·格日瓦奇"
+  publisher: "湖南文艺出版社"
+  isbn: "9787540492908"
+  translator: "朱悦玮"
+  original_title: 世界一速く結果を出す人は、なぜ、メールを使わないのか
+  douban: https://book.douban.com/subject/34767458/
+  douban_rating: 6.8
+  douban_rating_count: 393
+  cover: covers/9787540492908.jpg
+  rating: 6
+
+- title: "编码"
+  year: 2023
+  author: "[美] Charles Petzold"
+  publisher: "电子工业出版社"
+  isbn: "9787121106101"
+  translator: "左飞 / 薛佟佟"
+  original_title: 'Code: The Hidden Language of Computer Hardware and Software'
+  douban: https://book.douban.com/subject/4822685/
+  douban_rating: 9.3
+  douban_rating_count: 5880
+  cover: covers/9787121106101.jpg
+  rating: 7.5
+
+- title: "怦然心动的人生整理魔法"
+  year: 2023
+  author: "［日］近藤麻理惠"
+  publisher: "湖南文艺出版社"
+  isbn: "9787540486822"
+  translator: "徐明中"
+  douban: https://book.douban.com/subject/38395536/
+  douban_rating: 7.2
+  douban_rating_count: 38
+  cover: covers/9787540486822.jpg
+  rating: 6
+
+- title: "怦然心动的人生整理魔法·实践解惑篇"
+  year: 2023
+  author: "［日］近藤麻理惠"
+  publisher: "湖南文艺出版社"
+  isbn: "9787540488161"
+  translator: "颜尚吟"
+  rating: 6
+
+  douban: https://book.douban.com/subject/30377774/
+  douban_rating: 7.2
+
+  cover: covers/douban-30377774.webp
+
+- title: "诗云"
+  year: 2023
+  author: "刘慈欣 / 何夕 / 阿缺 / 刘维佳 / 王晋康"
+  publisher: "万卷出版公司"
+  isbn: "9787547059579"
+  rating: 7
+
+  douban: https://book.douban.com/subject/36053919/
+  douban_rating: 7.8
+
+  cover: covers/douban-36053919.webp
+
+- title: "金瓯缺"
+  year: 2023
+  author: "徐兴业"
+  publisher: "河南文艺出版社"
+  isbn: "9787555903086"
+  douban: https://book.douban.com/subject/26870873/
+  douban_rating: 8.1
+  douban_rating_count: 1304
+  cover: covers/9787555903086.jpg
+  rating: 8
+
+- title: "金榜题名之后"
+  year: 2023
+  author: "郑雅君 / 熊庆年 主编"
+  publisher: "上海三联书店"
+  isbn: "9787542677815"
+  douban: https://book.douban.com/subject/36190074/
+  douban_rating: 8.4
+  douban_rating_count: 9011
+  cover: covers/9787542677815.jpg
+  rating: 7
+
+- title: "数据结构（C语言版）"
+  year: 2023
+  author: "严蔚敏 / 吴伟民"
+  publisher: "清华大学出版社"
+  isbn: "9781302023683"
+  douban: https://book.douban.com/subject/24699581/
+  douban_rating: 6.1
+  douban_rating_count: 500
+  cover: covers/9781302023683.jpg
+  rating: 6
+
+- title: "数据结构与算法图解"
+  year: 2023
+  author: "[美]杰伊•温格罗"
+  publisher: "人民邮电出版社"
+  isbn: "9787115509000"
+  translator: "袁志鹏"
+  original_title: A Common-Sense Guide to Data Structures and Algorithms
+  douban: https://book.douban.com/subject/33377417/
+  douban_rating: 8.5
+  douban_rating_count: 330
+  cover: covers/9787115509000.jpg
+  rating: 6
+
+- title: "从一到无穷大"
+  year: 2023
+  author: "[美] 乔治·伽莫夫"
+  publisher: "天津人民出版社"
+  isbn: "9787201151304"
+  translator: "阳曦"
+  original_title: 'One Two Three... Infinity: Facts and Speculations of Science'
+  douban: https://book.douban.com/subject/34782541/
+  douban_rating: 9.0
+  douban_rating_count: 3956
+  cover: covers/9787201151304.jpg
+  rating: 6
+
+- title: "C Primer Plus 第6版 中文版"
+  year: 2023
+  author: "[美]史蒂芬·普拉达"
+  publisher: "人民邮电出版社"
+  isbn: "9787115521637"
+  translator: "姜佑"
+  rating: 9
+
+  cover: covers/9787115521637.webp
+
+- title: "刻意练习"
+  year: 2023
+  author: "[美] 安德斯·艾利克森（Anders Ericsson） / 罗伯特·普尔（Robert Pool）"
+  publisher: "机械工业出版社"
+  isbn: "9787111551287"
+  translator: "王正林"
+  original_title: 'Peak: Secrets from the New Science of Expertise'
+  douban: https://book.douban.com/subject/26895993/
+  douban_rating: 7.7
+  douban_rating_count: 26834
+  cover: covers/9787111551287.jpg
+  rating: 7
+
+- title: "超新星纪元"
+  year: 2023
+  author: "刘慈欣"
+  publisher: "重庆出版社"
+  isbn: "9787229004767"
+  douban: https://book.douban.com/subject/36874303/
+  douban_rating: 6.2
+  douban_rating_count: 85
+  cover: covers/9787229004767.jpg
+  rating: 7
+
+- title: "平面国"
+  year: 2023
+  author: "埃德温·A·艾勃特"
+  publisher: "上海文化出版社"
+  isbn: "9787553520643"
+  translator: "鲁冬旭"
+  cover: "covers/9787553520643.jpg"
+  douban: "https://book.douban.com/subject/35170896/"
+  original_title: 'Flatland: A Romance of Many Dimensions'
+  douban_rating: 9.2
+  douban_rating_count: 40676
+  rating: 9
+
+- title: "神们自己"
+  year: 2023
+  author: "[美] 艾萨克·阿西莫夫"
+  publisher: "江苏凤凰文艺出版社"
+  isbn: "9787539978529"
+  translator: "崔正男"
+  original_title: The Gods Themselves
+  douban: https://book.douban.com/subject/26264967/
+  douban_rating: 8.5
+  douban_rating_count: 32964
+  cover: covers/9787539978529.jpg
+  rating: 8
+
+- title: "棋王"
+  year: 2023
+  author: "阿城"
+  publisher: "上海三联书店"
+  isbn: "9787542665010"
+  douban: https://book.douban.com/subject/30330181/
+  douban_rating: 9.1
+  douban_rating_count: 28754
+  cover: covers/9787542665010.jpg
+  rating: 10
+
+- title: "黑铁时代"
+  year: 2023
+  author: "王小波"
+  publisher: "北京十月文艺出版社"
+  isbn: "9787530218518"
+  rating: 7
+  douban: https://book.douban.com/subject/30296222/
+  douban_rating: 8.0
+
+  cover: covers/douban-30296222.webp
+
+- title: 悉达多
+  year: 2026
+  status: read
+  douban: https://book.douban.com/subject/26980487/
+  rating: 6
+  douban_rating: 9.1
+  author: '[德] 赫尔曼·黑塞'
+  publisher: 天津人民出版社
+
+  cover: covers/douban-26980487.webp
+
+- title: 亲密关系 （第8版）
+  year: 2025
+  status: read
+  douban: https://book.douban.com/subject/36787449/
+  rating: 6
+  douban_rating: 9.0
+  author: 【美】罗兰·米勒
+  publisher: 人民邮电出版社
+
+  cover: covers/douban-36787449.webp
+
+- title: 运营管理（第5版）
+  year: 2025
+  status: read
+  douban: https://book.douban.com/subject/34811434/
+  rating: 6
+  author: 马风才
+  publisher: 机械工业出版社
+
+  cover: covers/douban-34811434.webp
+
+- title: 博弈论与信息经济学
+  year: 2025
+  status: read
+  douban: https://book.douban.com/subject/1262630/
+  rating: 6
+  douban_rating: 7.8
+  author: 张维迎
+  publisher: 上海人民出版社
+
+  cover: covers/douban-1262630.webp
+
+- title: 微观经济学十八讲
+  year: 2025
+  status: read
+  douban: https://book.douban.com/subject/1130426/
+  rating: 6
+  douban_rating: 8.5
+  author: 平新乔
+  publisher: 北京大学出版社
+
+  cover: covers/douban-1130426.webp
+
+- title: python学习手册（原书第5版）
+  year: 2025
+  status: read
+  douban: https://book.douban.com/subject/30364619/
+  rating: 8
+  douban_rating: 7.9
+  author: 马克·卢茨
+  publisher: 机械工业出版社
+
+  cover: covers/douban-30364619.webp
+
+- title: 一本摄影书
+  year: 2025
+  status: read
+  douban: https://book.douban.com/subject/10426611/
+  rating: 4
+  douban_rating: 8.1
+  author: 赵嘉 爱摄影工社
+  publisher: 电子工业出版社
+
+  cover: covers/douban-10426611.webp
+
+- title: C Primer Plus 中文版 (第6版)
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/34987112/
+  douban_rating: 9.1
+  author: '[美] 史蒂芬·普拉达'
+  publisher: 人民邮电出版社
+
+  cover: covers/douban-34987112.webp
+
+- title: 怦然心动的人生整理魔法
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/30246907/
+  douban_rating: 7.7
+  author: ［日］近藤麻理惠
+  publisher: 湖南文艺出版社
+
+  cover: covers/douban-30246907.webp
+
+- title: 失明症漫记
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/20428302/
+  douban_rating: 9.0
+  author: '[葡] 若泽·萨拉马戈'
+  publisher: 南海出版公司
+
+  cover: covers/douban-20428302.webp
+
+- title: 活了一百萬次的貓
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/26938348/
+  douban_rating: 9.3
+  author: 佐野洋子
+  publisher: 上誼文化
+
+  cover: covers/douban-26938348.webp
+
+- title: 平如美棠
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/23008971/
+  douban_rating: 9.1
+  author: 饶平如
+  publisher: 广西师范大学出版社
+
+  cover: covers/douban-23008971.webp
+
+- title: 异类
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/25863621/
+  douban_rating: 8.0
+  author: 马尔科姆·格拉德威尔
+  publisher: 中信出版社
+
+  cover: covers/douban-25863621.webp
+
+- title: 子夜
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/5317803/
+  douban_rating: 6.7
+  author: 茅盾
+  publisher: 长江文艺出版社
+
+  cover: covers/douban-5317803.webp
+
+- title: 乌合之众
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/26784663/
+  douban_rating: 6.7
+  author: 古斯塔夫·勒庞
+  publisher: 北京联合出版公司
+
+  cover: covers/douban-26784663.webp
+
+- title: 人间失格
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/30190063/
+  douban_rating: 8.2
+  author: '[日本] 太宰治'
+  publisher: 江苏凤凰文艺出版社
+
+  cover: covers/douban-30190063.webp
+
+- title: 沉默的大多数
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/36933411/
+  douban_rating: 8.5
+  author: 王小波
+  publisher: 作家出版社
+
+  cover: covers/douban-36933411.webp
+
+- title: 房思琪的初恋乐园
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/27614904/
+  douban_rating: 9.2
+  author: 林奕含
+  publisher: 北京联合出版公司
+
+  cover: covers/douban-27614904.webp
+
+- title: 蛤蟆先生去看心理医生
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/35143790/
+  douban_rating: 8.3
+  author: '[英] 罗伯特·戴博德'
+  publisher: 天津人民出版社
+
+  cover: covers/douban-35143790.webp
+
+- title: 我们仨
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/1023045/
+  douban_rating: 8.8
+  author: 杨绛
+  publisher: 生活·读书·新知三联书店
+
+  cover: covers/douban-1023045.webp
+
+- title: 撒哈拉的故事
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/1361264/
+  douban_rating: 9.1
+  author: 三毛
+  publisher: 皇冠出版社
+
+  cover: covers/douban-1361264.webp
+
+- title: 彷徨
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/1449348/
+  douban_rating: 9.3
+  author: 鲁迅
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1449348.webp
+
+- title: 变形记
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/1213546/
+  douban_rating: 8.5
+  author: '[奥] 卡夫卡'
+  publisher: 浙江文艺出版社
+
+  cover: covers/douban-1213546.webp
+
+- title: 月亮与六便士
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/30427430/
+  douban_rating: 8.6
+  author: '[英] 毛姆'
+  publisher: 江苏凤凰文艺出版社
+
+  cover: covers/douban-30427430.webp
+
+- title: 唐吉诃德
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/2308408/
+  douban_rating: 8.3
+  author: 米盖尔·德·塞万提斯
+  publisher: 华夏出版社
+
+  cover: covers/douban-2308408.webp
+
+- title: 水浒传
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/3810699/
+  douban_rating: 9.0
+  author: 施耐庵 罗贯中 金圣叹，李卓吾<点评>
+  publisher: 中华书局
+
+  cover: covers/douban-3810699.webp
+
+- title: 红玫瑰与白玫瑰
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/1014278/
+  douban_rating: 8.5
+  author: 张爱玲
+  publisher: 花城出版社
+
+  cover: covers/douban-1014278.webp
+
+- title: 安娜·卡列尼娜（上下）
+  year: 2024
+  status: read
+  douban: https://book.douban.com/subject/1010472/
+  douban_rating: 8.5
+  author: '[俄罗斯] 托尔斯泰'
+  publisher: 上海文艺出版社
+
+  cover: covers/douban-1010472.webp
+
+- title: 会读才会写
+  year: 2025
+  status: read
+  douban: https://book.douban.com/subject/26655043/
+  rating: 8
+  douban_rating: 8.8
+  author: 菲利普·钟和顺
+  publisher: 重庆大学出版社
+
+  cover: covers/douban-26655043.webp
+
+- title: 朝闻道
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/34437693/
+  rating: 8
+  douban_rating: 9.1
+  author: 刘慈欣
+  publisher: 江苏凤凰文艺出版社
+
+  cover: covers/douban-34437693.webp
+
+- title: 带上她的眼睛
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1195590/
+  rating: 8
+  douban_rating: 8.7
+  author: 刘慈欣
+  publisher: 上海科学普及出版社
+
+  cover: covers/douban-1195590.webp
+
+- title: 超新星纪元
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/3636385/
+  rating: 8
+  douban_rating: 7.6
+  author: 刘慈欣
+  publisher: 重庆出版社
+
+  cover: covers/douban-3636385.webp
+
+- title: 乡村教师
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/10767124/
+  rating: 8
+  douban_rating: 8.7
+  author: 刘慈欣
+  publisher: 长江文艺出版社
+
+  cover: covers/douban-10767124.webp
+
+- title: 三体
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/2567698/
+  rating: 10
+  douban_rating: 8.9
+  author: 刘慈欣
+  publisher: 重庆出版社
+
+  cover: covers/douban-2567698.webp
+
+- title: 三体Ⅲ
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/5363767/
+  rating: 10
+  douban_rating: 9.2
+  author: 刘慈欣
+  publisher: 重庆出版社
+
+  cover: covers/douban-5363767.webp
+
+- title: 瓦尔登湖
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1865089/
+  douban_rating: 8.4
+  author: '[美] 梭罗'
+  publisher: 上海译文出版社
+
+  cover: covers/douban-1865089.webp
+
+- title: 家
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1082522/
+  douban_rating: 8.2
+  author: 巴金
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1082522.webp
+
+- title: 娱乐至死
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1062193/
+  douban_rating: 8.5
+  author: '[美] 尼尔·波兹曼'
+  publisher: 广西师范大学出版社
+
+  cover: covers/douban-1062193.webp
+
+- title: 一九八四
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1858576/
+  douban_rating: 9.3
+  author: '[英] 乔治·奥威尔'
+  publisher: 上海译文出版社
+
+  cover: covers/douban-1858576.webp
+
+- title: 复活
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1880990/
+  douban_rating: 8.3
+  author: (俄)列夫·托尔斯泰
+  publisher: 上海译文出版社
+
+  cover: covers/douban-1880990.webp
+
+- title: 无声告白
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/26382433/
+  douban_rating: 8.2
+  author: '[美] 伍绮诗'
+  publisher: 江苏凤凰文艺出版社
+
+  cover: covers/douban-26382433.webp
+
+- title: 麦田里的守望者
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/2053249/
+  douban_rating: 8.1
+  author: '[美国] J. D. 塞林格'
+  publisher: 译林出版社
+
+  cover: covers/douban-2053249.webp
+
+- title: 钢铁是怎样炼成的
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1013502/
+  douban_rating: 7.6
+  author: '[苏] 尼·奥斯特洛夫斯基'
+  publisher: 译林出版社
+
+  cover: covers/douban-1013502.webp
+
+- title: 从一到无穷大
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1102715/
+  douban_rating: 9.1
+  author: '[美] G. 伽莫夫 [美国] 乔治·伽莫夫'
+  publisher: 科学出版社
+
+  cover: covers/douban-1102715.webp
+
+- title: 不能承受的生命之轻
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1017143/
+  douban_rating: 8.5
+  author: '[捷克] 米兰·昆德拉'
+  publisher: 上海译文出版社
+
+  cover: covers/douban-1017143.webp
+
+- title: 了不起的盖茨比
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/10738023/
+  douban_rating: 8.7
+  author: '[美] 斯科特·菲茨杰拉德'
+  publisher: 南海出版公司
+
+  cover: covers/douban-10738023.webp
+
+- title: 我与地坛
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1209899/
+  douban_rating: 9.2
+  author: 史铁生
+  publisher: 春风文艺出版社
+
+  cover: covers/douban-1209899.webp
+
+- title: 高老头
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1119528/
+  douban_rating: 8.1
+  author: (法)巴尔扎克
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1119528.webp
+
+- title: 活着
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1082154/
+  douban_rating: 9.2
+  author: 余华
+  publisher: 南海出版公司
+
+  cover: covers/douban-1082154.webp
+
+- title: 三体Ⅱ
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/3066477/
+  douban_rating: 9.3
+  author: 刘慈欣
+  publisher: 重庆出版社
+
+  cover: covers/douban-3066477.webp
+
+- title: 羊脂球
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1220098/
+  douban_rating: 9.0
+  author: 莫泊桑 黄秋妮 [法国] 居伊·德·莫泊桑
+  publisher: 连环画出版社
+
+  cover: covers/douban-1220098.webp
+
+- title: 鲁滨逊漂流记
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1122914/
+  douban_rating: 8.5
+  author: '[英]笛福'
+  publisher: 北京燕山出版社
+
+  cover: covers/douban-1122914.webp
+
+- title: 城南旧事
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1254588/
+  douban_rating: 9.1
+  author: 林海音 文 关维兴 图
+  publisher: 中国青年出版社
+
+  cover: covers/douban-1254588.webp
+
+- title: 钢铁是怎样炼成的
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1894744/
+  douban_rating: 7.6
+  author: 奥斯特洛夫斯基 [苏联] 尼古拉·奥斯特洛夫斯基
+  publisher: 上海译文出版社
+
+  cover: covers/douban-1894744.webp
+
+- title: 高老头
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1070759/
+  douban_rating: 8.5
+  author: '[法国] 巴尔扎克'
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1070759.webp
+
+- title: 白鹿原
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1085799/
+  douban_rating: 8.8
+  author: 陈忠实
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1085799.webp
+
+- title: 围城
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/11524204/
+  douban_rating: 9.3
+  author: 钱锺书
+  publisher: 人民文学出版社
+
+  cover: covers/douban-11524204.webp
+
+- title: 倾城之恋
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1090043/
+  douban_rating: 8.5
+  author: 张爱玲
+  publisher: 花城出版社
+
+  cover: covers/douban-1090043.webp
+
+- title: 天才在左 疯子在右
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/4242172/
+  douban_rating: 7.9
+  author: 高铭
+  publisher: 武汉大学出版社
+
+  cover: covers/douban-4242172.webp
+
+- title: 明朝那些事儿（壹）
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1873231/
+  douban_rating: 8.8
+  author: 当年明月
+  publisher: 中国友谊出版公司
+
+  cover: covers/douban-1873231.webp
+
+- title: 东方快车谋杀案
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1827374/
+  douban_rating: 9.1
+  author: '[英] 阿加莎·克里斯蒂'
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1827374.webp
+
+- title: 罗生门
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/3136271/
+  douban_rating: 8.7
+  author: '[日] 芥川龙之介'
+  publisher: 上海译文出版社
+
+  cover: covers/douban-3136271.webp
+
+- title: 骆驼祥子
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1043815/
+  douban_rating: 8.6
+  author: 老舍
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1043815.webp
+
+- title: 罗生门
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/33396515/
+  douban_rating: 8.7
+  author: '[日] 芥川龙之介'
+  publisher: 江苏凤凰文艺出版社
+
+  cover: covers/douban-33396515.webp
+
+- title: 红楼梦
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/30137806/
+  douban_rating: 9.8
+  author: 曹雪芹 无名氏 续
+  publisher: 人民文学出版社
+
+  cover: covers/douban-30137806.webp
+
+- title: 鲁滨孙历险记
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1893466/
+  douban_rating: 8.3
+  author: 笛福
+  publisher: 上海译文出版社
+
+  cover: covers/douban-1893466.webp
+
+- title: 三国演义
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1483894/
+  douban_rating: 9.5
+  author: 罗贯中
+  publisher: 岳麓书社
+
+  cover: covers/douban-1483894.webp
+
+- title: 红楼梦
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1007305/
+  douban_rating: 9.7
+  author: (清)曹雪芹 (清)无名氏
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1007305.webp
+
+- title: 三国演义（全二册）
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1019568/
+  douban_rating: 9.3
+  author: '[明] 罗贯中'
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1019568.webp
+
+- title: 狂人日记
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1398395/
+  douban_rating: 8.9
+  author: 鲁迅
+  publisher: 京华出版社
+
+  cover: covers/douban-1398395.webp
+
+- title: 阿Q正传
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1088065/
+  douban_rating: 8.9
+  author: 鲁迅
+  publisher: 上海书店出版社
+
+  cover: covers/douban-1088065.webp
+
+- title: 故事新编
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/2046909/
+  douban_rating: 9.4
+  author: 鲁迅
+  publisher: 人民文学出版社
+
+  cover: covers/douban-2046909.webp
+
+- title: 四世同堂
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/3183775/
+  douban_rating: 9.4
+  author: 老舍
+  publisher: 北京十月文艺出版社
+
+  cover: covers/douban-3183775.webp
+
+- title: 看不见的城市
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1863930/
+  douban_rating: 8.8
+  author: '[意]伊塔洛·卡尔维诺'
+  publisher: 译林出版社
+
+  cover: covers/douban-1863930.webp
+
+- title: 呐喊
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1449351/
+  douban_rating: 9.2
+  author: 鲁迅
+  publisher: 人民文学出版社
+
+  cover: covers/douban-1449351.webp
+
+- title: 动物农场
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/2035179/
+  douban_rating: 9.3
+  author: '[英] 乔治·奥威尔'
+  publisher: 上海译文出版社
+
+  cover: covers/douban-2035179.webp
+
+- title: 巴黎圣母院
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/2253413/
+  douban_rating: 9.0
+  author: 雨果
+  publisher: 上海文艺出版社
+
+  cover: covers/douban-2253413.webp
+
+- title: 东方快车谋杀案
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/24153048/
+  douban_rating: 9.0
+  author: '[英] 阿加莎·克里斯蒂 (Dame Agatha Christie)'
+  publisher: 新星出版社
+
+  cover: covers/douban-24153048.webp
+
+- title: 杀死一只知更鸟
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/6781808/
+  douban_rating: 9.2
+  author: '[美] 哈珀·李'
+  publisher: 译林出版社
+
+  cover: covers/douban-6781808.webp
+
+- title: 许三观卖血记
+  year: 2023
+  status: read
+  douban: https://book.douban.com/subject/1029791/
+  douban_rating: 8.9
+  author: 余华
+  publisher: 南海出版公司
+
+  cover: covers/douban-1029791.webp
+
+- title: 平衡掌控者
+  year: 2026
+  status: want
+  douban: https://book.douban.com/subject/27053282/
+  douban_rating: 6.7
+  author: 似水无痕
+  publisher: 电子工业出版社
+
+  cover: covers/douban-27053282.webp
+
+- title: 游戏数值百宝书：成为优秀的数值策划
+  year: 2026
+  status: want
+  douban: https://book.douban.com/subject/35580989/
+  douban_rating: 7.5
+  author: 袁兆阳
+  publisher: 电子工业出版社
+
+  cover: covers/douban-35580989.webp
+
+- title: 失踪的孩子
+  year: 2026
+  status: want
+  douban: https://book.douban.com/subject/30172069/
+  douban_rating: 9.2
+  author: '[意] 埃莱娜·费兰特'
+  publisher: 人民文学出版社
+
+  cover: covers/douban-30172069.webp
+
+- title: 离开的，留下的
+  year: 2026
+  status: want
+  douban: https://book.douban.com/subject/27104959/
+  douban_rating: 8.9
+  author: '[意] 埃莱娜·费兰特'
+  publisher: 人民文学出版社
+
+  cover: covers/douban-27104959.webp
+
+- title: 新名字的故事
+  year: 2026
+  status: want
+  douban: https://book.douban.com/subject/26986954/
+  douban_rating: 9.2
+  author: '[意] 埃莱娜·费兰特'
+  publisher: 人民文学出版社
+
+  cover: covers/douban-26986954.webp
+
+- title: 我的天才女友
+  year: 2026
+  status: want
+  douban: https://book.douban.com/subject/26878124/
+  douban_rating: 8.8
+  author: '[意] 埃莱娜·费兰特'
+  publisher: 人民文学出版社
+
+  cover: covers/douban-26878124.webp
+
+- title: SQL必知必会（第5版）
+  year: 2026
+  status: want
+  douban: https://book.douban.com/subject/35167240/
+  douban_rating: 9.0
+  author: '[美] 本·福达（Ben Forta）'
+  publisher: 人民邮电出版社
+  cover: covers/douban-35167240.webp

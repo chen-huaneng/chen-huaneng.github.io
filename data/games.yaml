@@ -22,8 +22,8 @@
 #     value: "钻石 II" # 或 "58%" 等
 #     icon: "fa-solid fa-ranking-star" # 可选
 #   status: "进行中"
-#   cover: "/images/games/example.webp" # 本地 <AppID>-header.jpg 缺失时使用
-#   poster: "/images/games/example-poster.webp" # 本地 <AppID>-poster.jpg 缺失时使用
+#   cover: "example.webp" # content/games 下的图片或图片 URL，本地 <AppID>-header.jpg 缺失时使用
+#   poster: "example-poster.webp" # content/games 下的图片或图片 URL，本地 <AppID>-poster.jpg 缺失时使用
 #   note: "一句游玩感想。"
 #   url: "/posts/游戏相关文章/" # 可选，可填博客文章或平台页面
 - title: "战意"
@@ -47,7 +47,7 @@
     value: "荣耀王者 70星+"
     icon: "fa-solid fa-ranking-star"
   status: "游玩中"
-  cover: "/images/games/honor_of_kings.jpg"
+  cover: "honor_of_kings.jpg"
   note: "十年玩家"
 
 - title: "英雄联盟"
@@ -63,7 +63,7 @@
     value: "1000+ 场"
     icon: ""
   status: ""
-  cover: "/images/games/League_of_Legends.jpg"
+  cover: "League_of_Legends.jpg"
   note: "十一年玩家"
   url: ""
 

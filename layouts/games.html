@@ -42,21 +42,27 @@
     {{- $steamCover := "" }}
     {{- $localPoster := "" }}
     {{- $localCover := "" }}
+    {{- $customPoster := .poster }}
+    {{- $customCover := .cover }}
+    {{- with $customPoster }}
+      {{- with $.Resources.Get . }}{{ $customPoster = .RelPermalink }}{{ end }}
+    {{- end }}
+    {{- with $customCover }}
+      {{- with $.Resources.Get . }}{{ $customCover = .RelPermalink }}{{ end }}
+    {{- end }}
     {{- if findRE `^[0-9]+$` $steamID }}
       {{- $steamImages := printf "https://cdn.cloudflare.steamstatic.com/steam/apps/%s/" $steamID }}
       {{- $steamPoster = print $steamImages "library_600x900.jpg" }}
       {{- $steamCover = print $steamImages "header.jpg" }}
-      {{- $posterPath := printf "/images/games/%s-poster.jpg" $steamID }}
-      {{- $coverPath := printf "/images/games/%s-header.jpg" $steamID }}
-      {{- if fileExists (print "static" $posterPath) }}{{ $localPoster = $posterPath }}{{ end }}
-      {{- if fileExists (print "static" $coverPath) }}{{ $localCover = $coverPath }}{{ end }}
+      {{- with $.Resources.Get (printf "%s-poster.jpg" $steamID) }}{{ $localPoster = .RelPermalink }}{{ end }}
+      {{- with $.Resources.Get (printf "%s-header.jpg" $steamID) }}{{ $localCover = .RelPermalink }}{{ end }}
     {{- end }}
     {{- $showSteamID := and $steamPoster .platform (eq (lower .platform) "steam") }}
     {{- $hours := strings.TrimSpace (string .hours) }}
     {{- $recentHours := strings.TrimSpace (string .recent_hours) }}
-    {{- $poster := or $localPoster .poster $steamPoster .cover }}
-    {{- $cardCover := or $localCover .cover $steamCover }}
-    {{- $posterFallback := or $steamPoster .cover }}
+    {{- $poster := or $localPoster $customPoster $steamPoster $customCover }}
+    {{- $cardCover := or $localCover $customCover $steamCover }}
+    {{- $posterFallback := or $steamPoster $customCover }}
     <li class="game-log-card">
       <div class="game-log-poster-card"{{ if not .url }} tabindex="0"{{ end }}>
         {{- with $poster }}

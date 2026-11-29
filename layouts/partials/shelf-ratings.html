@@ -1,0 +1,10 @@
+{{- if or (isset . "douban_rating") (isset . "rating") }}
+<div class="bookshelf-ratings">
+  {{- if isset . "douban_rating" }}
+    {{- partial "book-rating.html" (dict "label" "豆瓣评分" "value" .douban_rating "count" .douban_rating_count "url" .douban) }}
+  {{- end }}
+  {{- if isset . "rating" }}
+    {{- partial "book-rating.html" (dict "label" "个人评分" "value" .rating) }}
+  {{- end }}
+</div>
+{{- end }}
