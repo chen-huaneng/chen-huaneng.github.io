@@ -4,12 +4,6 @@
     <h1>{{ .Title }}</h1>
   </header>
   {{- with hugo.Data.games }}
-  <div class="game-log-controls" hidden>
-    <div class="game-log-view-switch" role="group" aria-label="展示方式">
-      <button type="button" data-game-view="list" aria-pressed="true" aria-controls="game-log-list">卡片</button>
-      <button type="button" data-game-view="grid" aria-pressed="false" aria-controls="game-log-list">海报</button>
-    </div>
-  </div>
   {{- $icons := dict
     "steam" "fa-brands fa-steam"
     "windows" "fa-brands fa-windows"
@@ -34,133 +28,110 @@
     "rockstar games launcher" "rockstar"
     "r星" "rockstar"
   }}
-  <ul class="game-log-list" id="game-log-list">
+  {{- $filters := slice
+    (dict "key" "all" "label" "全部")
+    (dict "key" "playing" "label" "游玩中")
+    (dict "key" "wishlist" "label" "心愿单")
+    (dict "key" "finished" "label" "已完结")
+  }}
+  {{- $statusKeys := dict "游玩中" "playing" "心愿单" "wishlist" "已完结" "finished" }}
+  <div class="game-log-filters" role="group" aria-label="按游玩状态筛选" hidden>
+    {{- range $filters }}
+    <button type="button" data-game-filter="{{ .key }}" aria-pressed="{{ eq .key "all" }}" aria-controls="game-log-list">{{ .label }}</button>
+    {{- end }}
+  </div>
+  <p class="game-log-results" role="status"></p>
+  <ul class="game-log-list" id="game-log-list" role="list">
     {{- range . }}
     {{- $game := . }}
+    {{- $poster := $.Resources.Get (or .poster .cover "") }}
+    {{- $platform := .platform | default "" }}
     {{- $steamID := string .steam_app_id }}
-    {{- $steamPoster := "" }}
-    {{- $steamCover := "" }}
-    {{- $localPoster := "" }}
-    {{- $localCover := "" }}
-    {{- $customPoster := .poster }}
-    {{- $customCover := .cover }}
-    {{- with $customPoster }}
-      {{- with $.Resources.Get . }}{{ $customPoster = .RelPermalink }}{{ end }}
-    {{- end }}
-    {{- with $customCover }}
-      {{- with $.Resources.Get . }}{{ $customCover = .RelPermalink }}{{ end }}
-    {{- end }}
-    {{- if findRE `^[0-9]+$` $steamID }}
-      {{- $steamImages := printf "https://cdn.cloudflare.steamstatic.com/steam/apps/%s/" $steamID }}
-      {{- $steamPoster = print $steamImages "library_600x900.jpg" }}
-      {{- $steamCover = print $steamImages "header.jpg" }}
-      {{- with $.Resources.Get (printf "%s-poster.jpg" $steamID) }}{{ $localPoster = .RelPermalink }}{{ end }}
-      {{- with $.Resources.Get (printf "%s-header.jpg" $steamID) }}{{ $localCover = .RelPermalink }}{{ end }}
-    {{- end }}
-    {{- $showSteamID := and $steamPoster .platform (eq (lower .platform) "steam") }}
+    {{- $showSteamID := and (eq (lower $platform) "steam") (findRE `^[0-9]+$` $steamID) }}
+    {{- $status := .status | default "" }}
+    {{- $markedComplete := eq $status "已全成就" }}
+    {{- if eq $status "进行中" }}{{ $status = "游玩中" }}{{ end }}
+    {{- if or $markedComplete (eq $status "已通关") }}{{ $status = "已完结" }}{{ end }}
     {{- $hours := strings.TrimSpace (string .hours) }}
-    {{- $recentHours := strings.TrimSpace (string .recent_hours) }}
-    {{- $poster := or $localPoster $customPoster $steamPoster $customCover }}
-    {{- $cardCover := or $localCover $customCover $steamCover }}
-    {{- $posterFallback := or $steamPoster $customCover }}
-    <li class="game-log-card">
-      <div class="game-log-poster-card"{{ if not .url }} tabindex="0"{{ end }}>
-        {{- with $poster }}
-        <img class="game-log-poster" src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"{{ if and $posterFallback (ne . $posterFallback) }} data-image-fallback="{{ $posterFallback | relURL }}"{{ end }}>
-        {{- end }}
-        <div class="game-log-poster-caption">
-          <h2>{{ with .url }}<a href="{{ . | relURL }}">{{ $game.title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
-          {{- if or .platform $hours $recentHours .note }}
-          <div class="game-log-poster-info">
-            {{- with .platform }}<p>{{ . }}</p>{{ end }}
-            {{- with $hours }}<p>累计：{{ . }} 小时</p>{{ end }}
-            {{- with $recentHours }}<p>近两周：{{ . }} 小时</p>{{ end }}
-            {{- with .note }}<p class="game-log-poster-note">{{ . }}</p>{{ end }}
-          </div>
+    {{- $years := strings.TrimSpace (string .years) }}
+    {{- $unlocked := strings.TrimSpace (string .achievements.unlocked) }}
+    {{- $total := int .achievements.total }}
+    {{- $hasAchievements := and (ne $unlocked "") (gt $total 0) }}
+    {{- $fullAchievements := or $markedComplete (and $hasAchievements (eq (int $unlocked) $total)) }}
+    <li class="game-log-card{{ if $fullAchievements }} game-log-card-complete{{ end }}" data-game-status="{{ index $statusKeys $status }}">
+      <div class="game-log-poster">
+        {{- if and $poster (eq $poster.ResourceType "image") }}
+        {{- $image := $poster }}
+        {{- $landscape := false }}
+        {{- if in (slice "jpeg" "png" "webp") $poster.MediaType.SubType }}
+          {{- $landscape = gt $poster.Width $poster.Height }}
+          {{- if or (gt $poster.Width 240) (gt $poster.Height 360) }}
+            {{- $image = $poster.Fit "240x360 webp" }}
           {{- end }}
-        </div>
-      </div>
-      <div class="game-log-card-details">
-      <div class="game-log-heading">
-        <div class="game-log-title">
-          <h2>{{ with .url }}<a href="{{ . | relURL }}">{{ $game.title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
-          {{- with .status }}<span class="game-log-status{{ if or (eq . "进行中") (eq . "游玩中") }} game-log-status-active{{ end }}">{{ . }}</span>{{ end }}
-        </div>
-        {{- with .platform }}
-        <span class="game-log-platform">
-          {{- partial "game-platform-icon.html" (dict "name" . "icon" (index $icons (lower .))) }}
-        </span>
+        {{- end }}
+        <img{{ if $landscape }} class="game-log-poster-landscape"{{ end }} src="{{ $image.RelPermalink }}" alt="" loading="lazy" decoding="async">
+        {{- else }}
+        <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
         {{- end }}
       </div>
-      {{- if or $cardCover .note }}
-      <div class="game-log-body{{ if and $cardCover .note }} game-log-body-with-cover{{ end }}">
-        {{- with $cardCover }}
-        <img class="game-log-cover" src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"{{ if and $steamCover (ne . $steamCover) }} data-image-fallback="{{ $steamCover | relURL }}"{{ end }}>
-        {{- end }}
-        {{- with .note }}<p class="game-log-note">{{ . }}</p>{{ end }}
-      </div>
-      {{- end }}
-      {{- $hasHours := ne $hours "" }}
-      {{- $hasRecentHours := ne $recentHours "" }}
-      {{- $hasAchievements := and .achievements (gt (.achievements.total | default 0) 0) }}
-      {{- $hasPerformance := and (not $hasAchievements) (isset (.performance | default dict) "value") }}
-      {{- $hasMetrics := or $hasHours $hasRecentHours $hasAchievements $hasPerformance }}
-      {{- if or .supported_platforms $showSteamID $hasMetrics }}
-      <div class="game-log-footer">
-        {{- if or .supported_platforms $showSteamID }}
-        <div class="game-log-support">
-          {{- with .supported_platforms }}
-          <ul class="game-log-supported-platforms" aria-label="支持的平台">
-            {{- range . }}
-            <li>
-              {{- partial "game-platform-icon.html" (dict "name" . "icon" (index $icons (lower .))) }}
-            </li>
-            {{- end }}
-          </ul>
+      <div class="game-log-details">
+        <h2>{{ with .url }}<a href="{{ . | relURL }}">{{ $game.title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
+        {{- if or $platform $status $showSteamID $fullAchievements }}
+        <div class="game-log-meta">
+          {{- with $status }}
+          <span class="game-log-status{{ if eq . "游玩中" }} game-log-status-active{{ end }}">{{ . }}</span>
+          {{- end }}
+          {{- if $fullAchievements }}
+          <span class="game-log-completion"><i class="fa-solid fa-trophy" aria-hidden="true"></i>全成就</span>
+          {{- end }}
+          {{- with $platform }}
+          <span class="game-log-platform">
+            <span aria-hidden="true">{{ partial "game-platform-icon.html" (dict "name" . "icon" (index $icons (lower .))) }}</span>
+            {{ if eq (lower .) "steam" }}Steam{{ else }}{{ . }}{{ end }}
+          </span>
           {{- end }}
           {{- if $showSteamID }}
           <a class="game-log-app-id" href="https://store.steampowered.com/app/{{ $steamID }}/" aria-label="Steam App ID {{ $steamID }}，打开商店页面">#{{ $steamID }}</a>
           {{- end }}
         </div>
         {{- end }}
-        {{- if $hasMetrics }}
+        {{- if or $hours $years $hasAchievements .performance.value }}
         <dl class="game-log-metrics">
-          {{- if $hasHours }}
-          <div class="game-log-metric">
-            <dt><i class="fa-solid fa-clock" aria-hidden="true"></i>累计时长</dt>
-            <dd>{{ .hours }} 小时</dd>
+          {{- if $hours }}
+          <div>
+            <dt><i class="fa-regular fa-clock" aria-hidden="true"></i>累计时长</dt>
+            <dd>{{ $hours }} 小时</dd>
           </div>
           {{- end }}
-          {{- if $hasRecentHours }}
-          <div class="game-log-metric">
-            <dt><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>近两周</dt>
-            <dd>{{ .recent_hours }} 小时</dd>
+          {{- if $years }}
+          <div>
+            <dt><i class="fa-regular fa-calendar" aria-hidden="true"></i>游玩年数</dt>
+            <dd>{{ $years }} 年</dd>
           </div>
           {{- end }}
           {{- if $hasAchievements }}
-          <div class="game-log-metric game-log-metric-highlight">
-            <dt><i class="fa-solid fa-award" aria-hidden="true"></i>成就</dt>
-            <dd>
-              <span class="game-log-achievement-count"><span class="game-log-metric-value">{{ .achievements.unlocked }}</span> / <span>{{ .achievements.total }}</span></span>
-              <progress class="game-log-progress" value="{{ .achievements.unlocked }}" max="{{ .achievements.total }}" aria-label="成就进度"></progress>
+          <div class="game-log-achievements">
+            <dt><i class="fa-solid fa-medal" aria-hidden="true"></i>成就</dt>
+            <dd>{{ $unlocked }} / {{ $total }}</dd>
+            <dd class="game-log-progress-track">
+              <progress class="game-log-progress" value="{{ $unlocked }}" max="{{ $total }}" aria-label="成就进度"></progress>
             </dd>
           </div>
-          {{- else if $hasPerformance }}
-          <div class="game-log-metric game-log-metric-highlight">
-            <dt><i class="{{ .performance.icon | default "fa-solid fa-ranking-star" }}" aria-hidden="true"></i>{{ .performance.label | default "游戏水平" }}</dt>
-            <dd><span class="game-log-metric-value">{{ .performance.value }}</span></dd>
+          {{- else if .performance.value }}
+          <div>
+            <dt>{{ $game.performance.label | default "游戏水平" }}</dt>
+            <dd>{{ .performance.value }}</dd>
           </div>
           {{- end }}
         </dl>
         {{- end }}
-      </div>
-      {{- end }}
+        {{- with .note }}<p class="game-log-note">{{ . }}</p>{{ end }}
       </div>
     </li>
     {{- end }}
   </ul>
-  {{- $gameLogJS := resources.Get "js/game-log.js" | js.Build (dict "minify" true) | fingerprint "sha256" }}
-  <script defer src="{{ $gameLogJS.RelPermalink }}" integrity="{{ $gameLogJS.Data.Integrity }}"></script>
+  {{- $script := resources.Get "js/game-log.js" | js.Build (dict "minify" true) | fingerprint "sha256" }}
+  <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
   {{- else }}
   <p class="game-log-empty">游戏记录待更新。</p>
   {{- end }}

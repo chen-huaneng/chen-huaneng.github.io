@@ -1,31 +1,26 @@
-const controls = document.querySelector(".game-log-controls");
-const games = document.getElementById("game-log-list");
+const gameLog = document.querySelector(".game-log");
+const filters = gameLog.querySelector(".game-log-filters");
+const buttons = filters.querySelectorAll("[data-game-filter]");
+const cards = gameLog.querySelectorAll("[data-game-status]");
+const results = gameLog.querySelector(".game-log-results");
 
-if (controls && games) {
-    const viewButtons = controls.querySelectorAll("[data-game-view]");
+for (const button of buttons) {
+    button.addEventListener("click", () => {
+        const status = button.dataset.gameFilter;
+        let count = 0;
 
-    for (const button of viewButtons) {
-        button.addEventListener("click", () => {
-            games.classList.toggle("game-log-grid", button.dataset.gameView === "grid");
-            for (const item of viewButtons) {
-                item.setAttribute("aria-pressed", String(item === button));
-            }
-        });
-    }
+        for (const option of buttons) {
+            option.setAttribute("aria-pressed", String(option === button));
+        }
 
-    for (const image of games.querySelectorAll(".game-log-poster, .game-log-cover")) {
-        const showFallback = () => {
-            const fallback = image.dataset.imageFallback;
-            if (fallback) {
-                delete image.dataset.imageFallback;
-                image.src = fallback;
-            } else {
-                image.hidden = true;
-            }
-        };
-        image.addEventListener("error", showFallback);
-        if (image.complete && !image.naturalWidth) showFallback();
-    }
+        for (const card of cards) {
+            card.hidden = status !== "all" && card.dataset.gameStatus !== status;
+            count += Number(!card.hidden);
+        }
 
-    controls.hidden = false;
+        results.textContent = count ? `共 ${count} 条游戏记录。` : `暂无「${button.textContent}」记录。`;
+        results.classList.toggle("game-log-results-empty", count === 0);
+    });
 }
+
+filters.hidden = false;

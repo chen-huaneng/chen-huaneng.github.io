@@ -1,45 +1,45 @@
-# 按页面展示顺序排列。添加第一条记录时，用列表替换末尾的 []。
-# title 必填。hours 和 recent_hours 的单位是小时，缺失时省略字段。
-# 成就需要同时填写 unlocked 和 total。没有成就记录时省略 achievements。
-# status 可填：进行中、游玩中（带绿点）、已通关、已全成就、暂搁、已弃坑、未开始。
-# 也可自定义状态文字，或省略 status。
-# platform 和 supported_platforms 共用图标，可填 手游、战网、暴雪、Battle.net、R星、Rockstar 等。
-# 图标检索：https://fontawesome.com/search?ic=free
-# 图标类名可在 layouts/games.html 中修改。Rockstar 的 SVG 在 layouts/partials/game-platform-icon.html，颜色由 game-log.css 控制。
+# 按列表顺序展示。title 为必填项，其余字段按实际记录填写。
+# status 可填：游玩中（带绿点）、心愿单、已完结、已全成就等。已全成就归入已完结，并显示奖杯。
+# platform 沿用 Steam、PC、手游、战网、R星、Switch、PlayStation 等平台类型。
+# poster 填写 content/games/ 下的本地图片文件名（例如 example.webp）。缺图时显示占位。
+# hours 和 years 分别按小时和年填写，支持 1000+ 一类的值。
+# 有成就时填写 achievements 的 unlocked 和 total，满进度会显示全成就徽章。没有成就时可填写 performance 的 label 和 value。
+# steam_app_id 仅用于 Steam 游戏，显示为可点击的商店编号。
+# note 可填一句游玩感想，url 可填博客文章路径或平台页面。
 #
 # - title: "游戏名称"
-#   platform: "Steam" # 也可以填 手游、Battle.net（或战网）、Rockstar（或R星）、Switch、PlayStation 等
-#   supported_platforms: ["Windows", "macOS", "SteamOS"] # 可选，按游戏实际支持情况填写
-#   steam_app_id: 646570 # 可选；运行 python scripts/download-steam-images.py 下载图片
+#   platform: "Steam"
+#   status: "游玩中"
+#   poster: "example.webp"
+#   steam_app_id: 646570
 #   hours: 12.5
-#   recent_hours: 2
 #   achievements:
 #     unlocked: 8
 #     total: 20
-#   # 无成就进度时可改用 performance：
-#   performance:
-#     label: "段位" # 或 "胜率" 等
-#     value: "钻石 II" # 或 "58%" 等
-#     icon: "fa-solid fa-ranking-star" # 可选
-#   status: "进行中"
-#   cover: "example.webp" # content/games 下的图片或图片 URL，本地 <AppID>-header.jpg 缺失时使用
-#   poster: "example-poster.webp" # content/games 下的图片或图片 URL，本地 <AppID>-poster.jpg 缺失时使用
 #   note: "一句游玩感想。"
-#   url: "/posts/游戏相关文章/" # 可选，可填博客文章或平台页面
+#   url: "/posts/游戏相关文章/"
+#
+# 没有成就时可填：
+#   performance:
+#     label: "段位"
+#     value: "钻石 II"
+
 - title: "战意"
-  platform: "steam" # 也可以填 Switch、PlayStation、手游等
+  platform: "Steam"
   supported_platforms: ["Windows", "macOS", "SteamOS"]
   steam_app_id: 835570
+  poster: "835570-poster.jpg"
   hours: 100
   achievements:
     unlocked: 36
     total: 48
   status: "游玩中"
-  note: "高度还原古代不同文明的战争世界，跨文明古代战争网游，连接176个国家和地区的1000万玩家，基于混沌引擎Chaos开发制作、全球发行和运营，跨文明交战的史诗大作。"
-  url: "/posts/2026/2026-11-19-game-design-lottery/" # 可选，可填博客文章或平台页面
+  note: "高度还原古代不同文明的战争世界，跨文明古代战争网游。"
+  url: "/posts/2026/2026-11-19-game-design-lottery/"
 
 - title: "王者荣耀"
   platform: "手游"
+  years: 10
   supported_platforms: ["手游"]
   hours: 1000+
   performance:
@@ -47,364 +47,150 @@
     value: "荣耀王者 70星+"
     icon: "fa-solid fa-ranking-star"
   status: "游玩中"
-  cover: "honor_of_kings.jpg"
-  note: "十年玩家"
+  poster: "honor_of_kings.jpg"
 
 - title: "英雄联盟"
   platform: "PC"
+  years: 11
   supported_platforms: ["PC"]
-  steam_app_id: ""
-  hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
   performance:
     label: "场次"
     value: "1000+ 场"
-    icon: ""
-  status: ""
-  cover: "League_of_Legends.jpg"
-  note: "十一年玩家"
-  url: ""
+  poster: "League_of_Legends.jpg"
 
 - title: "穿越火线"
   platform: "PC"
-  supported_platforms: []
-  steam_app_id: ""
-  hours: ""
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
+  years: 14
   performance:
     label: "军衔"
     value: "中校"
-    icon: ""
-  status: ""
-  cover: ""
-  note: "十四年玩家"
-  url: ""
 
 - title: "和平精英"
   platform: "手游"
-  supported_platforms: []
-  steam_app_id: ""
-  hours: ""
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
   performance:
     label: "前十率"
     value: "69.7%"
-    icon: ""
-  status: ""
-  cover: ""
   note: "开服玩家"
-  url: ""
 
 - title: "无畏契约"
   platform: "PC"
-  supported_platforms: []
-  steam_app_id: ""
   hours: 100
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
   performance:
     label: "KDA"
     value: "1.47 (前16%)"
-    icon: ""
-  status: ""
-  cover: ""
-  note: ""
-  url: ""
 
 - title: "炉石传说"
   platform: "战网"
-  supported_platforms: []
-  steam_app_id: ""
   hours: 100
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
   performance:
     label: "胜率"
     value: "62%"
-    icon: ""
-  status: ""
-  cover: ""
-  note: ""
-  url: ""
 
 - title: "云顶之弈"
   platform: "PC"
-  supported_platforms: []
-  steam_app_id: ""
   hours: 100
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
   performance:
     label: "段位"
     value: "铂金三"
     icon: "fa-solid fa-ranking-star"
-  status: ""
-  cover: ""
-  note: ""
-  url: ""
 
 - title: "部落冲突：皇室战争"
   platform: "手游"
-  supported_platforms: []
-  steam_app_id: ""
-  hours: ""
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
   performance:
     label: "三皇冠胜场率"
     value: "58.9%"
-    icon: ""
-  status: ""
-  cover: ""
   note: "开服玩家"
-  url: ""
 
 - title: "杀戮尖塔"
   platform: "Steam"
   supported_platforms: ["Windows", "macOS", "SteamOS"]
   steam_app_id: 646570
+  poster: "646570-poster.jpg"
   hours: 100
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
+  status: "已完结"
   note: "全角色进阶20通关"
-  url: ""
 
 - title: "杀戮尖塔 2"
   platform: "Steam"
-  supported_platforms: []
-  steam_app_id: ""
+  steam_app_id: 2868840
   hours: 260
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
+  status: "已完结"
   note: "全角色进阶10通关"
-  url: ""
 
 - title: "土豆兄弟"
   platform: "Steam"
-  supported_platforms: []
   steam_app_id: 1942280
+  poster: "1942280-poster.jpg"
   hours: 50
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
+  status: "已完结"
   note: "最高难度通关"
-  url: ""
 
 - title: "邪恶冥刻"
   platform: "Steam"
-  supported_platforms: []
   steam_app_id: 1092790
+  poster: "1092790-poster.jpg"
   hours: 50
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
+  status: "已完结"
   note: "二周目通关"
-  url: ""
 
 - title: "荒野大镖客 2"
   platform: "Steam"
-  supported_platforms: []
   steam_app_id: 1174180
+  poster: "1174180-poster.jpg"
   hours: 100
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
+  status: "已完结"
   note: "主线及支线通关"
-  url: ""
 
 - title: "黑神话：悟空"
   platform: "Steam"
-  supported_platforms: []
   steam_app_id: 2358720
+  poster: "2358720-poster.jpg"
   hours: 70
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
   status: "已全成就"
-  cover: ""
-  note: ""
-  url: ""
 
 - title: "空洞骑士"
   platform: "Steam"
-  supported_platforms: []
   steam_app_id: 367520
+  poster: "367520-poster.jpg"
   hours: 70
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
+  status: "已完结"
   note: "全收集 + 全 Boss 通关"
-  url: ""
 
 - title: "我的世界"
   platform: "PC"
-  supported_platforms: []
-  steam_app_id: ""
-  hours: ""
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: ""
-  cover: ""
-  note: "十二年玩家，精通各类MOD，VM汉化组初创成员之一"
-  url: ""
+  years: 12
+  note: "精通各类MOD，VM汉化组初创成员之一"
 
 - title: "传送门 2"
   platform: "Steam"
-  supported_platforms: []
   steam_app_id: 620
+  poster: "620-poster.jpg"
   hours: 50
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
   status: "已全成就"
-  cover: ""
-  note: ""
-  url: ""
 
 - title: "底特律：化身为人"
   platform: "Steam"
-  supported_platforms: []
   steam_app_id: 1222140
+  poster: "1222140-poster.jpg"
   hours: 30
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
+  status: "已完结"
   note: "全结局收集"
-  url: ""
 
 - title: "火影忍者"
   platform: "手游"
-  supported_platforms: []
-  steam_app_id: ""
-  hours: ""
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
+  years: 9
   performance:
     label: "战力"
     value: "200万"
-    icon: ""
-  status: ""
-  cover: ""
-  note: "九年玩家"
-  url: ""
 
 - title: "造梦西游系列"
   platform: "PC"
-  supported_platforms: []
-  steam_app_id: ""
-  hours: ""
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
-  note: "十年玩家，1-4全通关"
-  url: ""
+  years: 10
+  status: "已完结"
+  note: "1-4全通关"
 
 - title: "卡布西游"
   platform: "PC"
-  supported_platforms: []
-  steam_app_id: ""
-  hours: ""
-  recent_hours: ""
-  achievements:
-    unlocked: ""
-    total: ""
-  performance:
-    label: ""
-    value: ""
-    icon: ""
-  status: "已通关"
-  cover: ""
-  note: "十年玩家，Boss全通关"
-  url: ""
+  years: 10
+  status: "已完结"
+  note: "Boss全通关"

@@ -65,15 +65,28 @@ body:has(.bookshelf) .main {
     color: var(--primary);
 }
 
-.bookshelf-filters button,
+:is(.bookshelf-filters, .game-log-filters) button,
 .bookshelf-years a {
     padding: 0.38rem 0.62rem;
-    border: 1px solid var(--tertiary);
+    border: 1px solid var(--secondary);
     border-radius: var(--radius);
     background: var(--entry);
     color: var(--primary);
     font-size: 0.875rem;
     cursor: pointer;
+    text-decoration: none;
+}
+
+:is(.bookshelf-filters, .game-log-filters) button:hover,
+.bookshelf-years a:hover {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--entry) 90%, var(--primary));
+}
+
+:is(.bookshelf-filters, .game-log-filters) button:focus-visible,
+.bookshelf-years a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .bookshelf-filters button span {
@@ -81,7 +94,7 @@ body:has(.bookshelf) .main {
     font-variant-numeric: tabular-nums;
 }
 
-.bookshelf-filters button[aria-pressed="true"] {
+:is(.bookshelf-filters, .game-log-filters) button[aria-pressed="true"] {
     border-color: var(--primary);
     background: var(--primary);
     color: var(--theme);
@@ -91,7 +104,6 @@ body:has(.bookshelf) .main {
     margin-top: 0.9rem;
 }
 
-.bookshelf-years a:hover,
 .bookshelf-details summary:hover {
     text-decoration: underline;
     text-underline-offset: 0.2em;
