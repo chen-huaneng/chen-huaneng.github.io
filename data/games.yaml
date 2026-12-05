@@ -1,7 +1,7 @@
 # 按列表顺序展示。title 为必填项，其余字段按实际记录填写。
 # status 可填：游玩中（带绿点）、心愿单、已完结、已全成就等。已全成就归入已完结，并显示奖杯。
 # platform 沿用 Steam、PC、手游、战网、R星、Switch、PlayStation 等平台类型。
-# poster 填写 content/games/ 下的本地图片文件名（例如 example.webp）。缺图时显示占位。
+# poster 填写相对 content/games/ 的图片路径（例如 covers/example.webp）。缺图时显示占位。
 # hours 和 years 分别按小时和年填写，支持 1000+ 一类的值。
 # 有成就时填写 achievements 的 unlocked 和 total，满进度会显示全成就徽章。没有成就时可填写 performance 的 label 和 value。
 # steam_app_id 仅用于 Steam 游戏，显示为可点击的商店编号。
@@ -10,7 +10,7 @@
 # - title: "游戏名称"
 #   platform: "Steam"
 #   status: "游玩中"
-#   poster: "example.webp"
+#   poster: "covers/example.webp"
 #   steam_app_id: 646570
 #   hours: 12.5
 #   achievements:
@@ -28,7 +28,7 @@
   platform: "Steam"
   supported_platforms: ["Windows", "macOS", "SteamOS"]
   steam_app_id: 835570
-  poster: "835570-poster.jpg"
+  poster: "covers/835570-poster.jpg"
   hours: 100
   achievements:
     unlocked: 36
@@ -47,7 +47,7 @@
     value: "荣耀王者 70星+"
     icon: "fa-solid fa-ranking-star"
   status: "游玩中"
-  poster: "honor_of_kings.jpg"
+  poster: "covers/honor_of_kings.jpg"
 
 - title: "英雄联盟"
   platform: "PC"
@@ -56,7 +56,7 @@
   performance:
     label: "场次"
     value: "1000+ 场"
-  poster: "League_of_Legends.jpg"
+  poster: "covers/League_of_Legends.jpg"
 
 - title: "穿越火线"
   platform: "PC"
@@ -105,7 +105,7 @@
   platform: "Steam"
   supported_platforms: ["Windows", "macOS", "SteamOS"]
   steam_app_id: 646570
-  poster: "646570-poster.jpg"
+  poster: "covers/646570-poster.jpg"
   hours: 100
   status: "已完结"
   note: "全角色进阶20通关"
@@ -120,7 +120,7 @@
 - title: "土豆兄弟"
   platform: "Steam"
   steam_app_id: 1942280
-  poster: "1942280-poster.jpg"
+  poster: "covers/1942280-poster.jpg"
   hours: 50
   status: "已完结"
   note: "最高难度通关"
@@ -128,7 +128,7 @@
 - title: "邪恶冥刻"
   platform: "Steam"
   steam_app_id: 1092790
-  poster: "1092790-poster.jpg"
+  poster: "covers/1092790-poster.jpg"
   hours: 50
   status: "已完结"
   note: "二周目通关"
@@ -136,7 +136,7 @@
 - title: "荒野大镖客 2"
   platform: "Steam"
   steam_app_id: 1174180
-  poster: "1174180-poster.jpg"
+  poster: "covers/1174180-poster.jpg"
   hours: 100
   status: "已完结"
   note: "主线及支线通关"
@@ -144,14 +144,14 @@
 - title: "黑神话：悟空"
   platform: "Steam"
   steam_app_id: 2358720
-  poster: "2358720-poster.jpg"
+  poster: "covers/2358720-poster.jpg"
   hours: 70
   status: "已全成就"
 
 - title: "空洞骑士"
   platform: "Steam"
   steam_app_id: 367520
-  poster: "367520-poster.jpg"
+  poster: "covers/367520-poster.jpg"
   hours: 70
   status: "已完结"
   note: "全收集 + 全 Boss 通关"
@@ -164,14 +164,14 @@
 - title: "传送门 2"
   platform: "Steam"
   steam_app_id: 620
-  poster: "620-poster.jpg"
+  poster: "covers/620-poster.jpg"
   hours: 50
   status: "已全成就"
 
 - title: "底特律：化身为人"
   platform: "Steam"
   steam_app_id: 1222140
-  poster: "1222140-poster.jpg"
+  poster: "covers/1222140-poster.jpg"
   hours: 30
   status: "已完结"
   note: "全结局收集"

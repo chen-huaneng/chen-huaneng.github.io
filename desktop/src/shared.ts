@@ -1,0 +1,52 @@
+export const collections = ['books', 'movies', 'games'] as const
+export type Collection = typeof collections[number]
+export type RecordData = Record<string, unknown> & { title: string }
+export type RecordSnapshot = { revision: string; items: RecordData[] }
+export type RecordEdit = { revision: string; index: number | null; changes: Record<string, unknown> | null }
+export type Photo = { name: string; size: number }
+export type Post = { path: string; title: string; date: string; draft: boolean | null; previewPath?: string }
+export type Preview = { phase: 'stopped' | 'starting' | 'running' | 'failed'; url?: string; log: string }
+export type GitState = { branch: string; tracking: string; ahead: number; behind: number; remote: boolean; changes: { path: string; code: string }[] }
+
+const commitTime = new Intl.DateTimeFormat('en', {
+  timeZone: 'Asia/Shanghai', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit',
+})
+
+export function defaultCommitMessage(date = new Date()) {
+  const { year, month, day, hour, minute, second } = Object.fromEntries(commitTime.formatToParts(date).map(part => [part.type, part.value]))
+  return `Auto commit at ${year}-${month}-${day} ${hour}:${minute}:${second}`
+}
+export type ScriptRequest = { kind: 'games'; ids: string[] }
+export type ScriptKind = ScriptRequest['kind']
+export type ScriptTask = { id: number; phase: 'running' | 'finished' | 'failed'; output: string; log: string }
+export type ScriptTasks = Partial<Record<ScriptKind, ScriptTask>>
+export type DoubanCollection = 'books' | 'movies'
+export type DoubanPreview = { token: string; items: RecordData[]; updates: { index: number; item: RecordData; status: string }[]; missing: { index: number; item: RecordData }[]; canDetectMissing: boolean; privateCount: number; incomplete: number }
+
+export interface Studio {
+  info(): Promise<{ root: string; typora: boolean }>
+  records(collection: Collection): Promise<RecordSnapshot>
+  editRecord(collection: Collection, edit: RecordEdit): Promise<RecordSnapshot>
+  scriptTasks(): Promise<ScriptTasks>
+  startScript(request: ScriptRequest): Promise<ScriptTask>
+  previewDouban(collection: DoubanCollection, cookie: string): Promise<DoubanPreview>
+  importDouban(collection: DoubanCollection, token: string, removals: number[]): Promise<RecordSnapshot>
+  photos(): Promise<Photo[]>
+  importPhotos(): Promise<{ imported: number; skipped: string[] }>
+  renamePhoto(name: string, nextName: string): Promise<void>
+  trashPhoto(name: string): Promise<void>
+  posts(): Promise<Post[]>
+  createPost(title: string, slug: string): Promise<Post>
+  setDraft(path: string, draft: boolean): Promise<void>
+  openPost(path: string): Promise<void>
+  showPost(path: string): Promise<void>
+  preview(): Promise<Preview>
+  startPreview(): Promise<Preview>
+  stopPreview(): Promise<Preview>
+  openPreview(path?: string): Promise<void>
+  git(): Promise<GitState>
+  commit(paths: string[], message: string): Promise<string>
+  push(): Promise<string>
+  openSite(destination: 'live' | 'actions'): Promise<void>
+}

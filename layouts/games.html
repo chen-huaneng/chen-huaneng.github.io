@@ -44,9 +44,13 @@
   <ul class="game-log-list" id="game-log-list" role="list">
     {{- range . }}
     {{- $game := . }}
-    {{- $poster := $.Resources.Get (or .poster .cover "") }}
     {{- $platform := .platform | default "" }}
     {{- $steamID := string .steam_app_id }}
+    {{- $posterPath := or .poster .cover "" }}
+    {{- if and (not $posterPath) (findRE `^[0-9]+$` $steamID) }}
+      {{- $posterPath = printf "covers/%s-poster.jpg" $steamID }}
+    {{- end }}
+    {{- $poster := $.Resources.Get $posterPath }}
     {{- $showSteamID := and (eq (lower $platform) "steam") (findRE `^[0-9]+$` $steamID) }}
     {{- $status := .status | default "" }}
     {{- $markedComplete := eq $status "已全成就" }}

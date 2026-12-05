@@ -30,6 +30,8 @@
   cover: covers/9787544750684.webp
   note: 看不懂
 
+  translator: 张竹明
+  original_title: Πολιτεία
 - title: "失明症漫记"
   year: 2022
   author: "[葡] 若泽·萨拉马戈"
@@ -727,8 +729,7 @@
   publisher: "中信出版社"
   isbn: "9787508632377"
   translator: 鲁伊
-  original_title: 'The Woman Who Could Not Forget : Iris Chang Before and Beyond the
-    Rape of Nanking- A Memoir'
+  original_title: 'The Woman Who Could Not Forget : Iris Chang Before and Beyond the Rape of Nanking- A Memoir'
   douban: https://book.douban.com/subject/10550571/
   douban_rating: 8.5
   douban_rating_count: 2175
@@ -835,8 +836,7 @@
   publisher: "人民邮电出版社"
   isbn: "9787115516824"
   translator: "陈少芸 / 成小留 / 朱少容"
-  original_title: Fire in the Valley:The Birth and Death of the Personal 
-    Computer, Third Edition
+  original_title: Fire in the Valley:The Birth and Death of the Personal Computer, Third Edition
   douban: https://book.douban.com/subject/34875818/
   douban_rating: 8.0
   douban_rating_count: 475
@@ -919,8 +919,7 @@
   publisher: "人民邮电出版社"
   isbn: "9787115447630"
   translator: "袁国忠"
-  original_title: 'Grokking Algorithms: An Illustrated Guide for Programmers and Other
-    Curious People'
+  original_title: 'Grokking Algorithms: An Illustrated Guide for Programmers and Other Curious People'
   douban: https://book.douban.com/subject/26979890/
   douban_rating: 8.5
   douban_rating_count: 3265
@@ -1183,6 +1182,8 @@
 
   cover: covers/douban-30377774.webp
 
+  original_title: 人生がときめく片づけの魔法 2
+  douban_rating_count: 1392
 - title: "诗云"
   year: 2023
   author: "刘慈欣 / 何夕 / 阿缺 / 刘维佳 / 王晋康"
@@ -1195,6 +1196,7 @@
 
   cover: covers/douban-36053919.webp
 
+  douban_rating_count: 922
 - title: "金瓯缺"
   year: 2023
   author: "徐兴业"
@@ -1264,6 +1266,9 @@
 
   cover: covers/9787115521637.webp
 
+  douban: https://book.douban.com/subject/34987112/
+  douban_rating: 9.1
+  douban_rating_count: 49
 - title: "刻意练习"
   year: 2023
   author: "[美] 安德斯·艾利克森（Anders Ericsson） / 罗伯特·普尔（Robert Pool）"
@@ -1336,6 +1341,7 @@
 
   cover: covers/douban-30296222.webp
 
+  douban_rating_count: 2124
 - title: 悉达多
   year: 2026
   status: read
@@ -1347,6 +1353,10 @@
 
   cover: covers/douban-26980487.webp
 
+  translator: 姜乙
+  isbn: '9787201112695'
+  original_title: Siddhartha
+  douban_rating_count: 191493
 - title: 亲密关系 （第8版）
   year: 2025
   status: read
@@ -1358,6 +1368,10 @@
 
   cover: covers/douban-36787449.webp
 
+  translator: 王伟平
+  isbn: '9787115630216'
+  original_title: Intimate Relationships
+  douban_rating_count: 2655
 - title: 运营管理（第5版）
   year: 2025
   status: read
@@ -1368,6 +1382,7 @@
 
   cover: covers/douban-34811434.webp
 
+  isbn: '9787111634201'
 - title: 博弈论与信息经济学
   year: 2025
   status: read
@@ -1379,6 +1394,8 @@
 
   cover: covers/douban-1262630.webp
 
+  isbn: '9787208052765'
+  douban_rating_count: 801
 - title: 微观经济学十八讲
   year: 2025
   status: read
@@ -1390,6 +1407,8 @@
 
   cover: covers/douban-1130426.webp
 
+  isbn: '9787301048801'
+  douban_rating_count: 919
 - title: python学习手册（原书第5版）
   year: 2025
   status: read
@@ -1401,6 +1420,10 @@
 
   cover: covers/douban-30364619.webp
 
+  translator: 秦鹤 / 林明
+  isbn: '9787111603665'
+  original_title: Learning Python (5/e)
+  douban_rating_count: 124
 - title: 一本摄影书
   year: 2025
   status: read
@@ -1412,6 +1435,8 @@
 
   cover: covers/douban-10426611.webp
 
+  isbn: '9787121154904'
+  douban_rating_count: 1394
 - title: C Primer Plus 中文版 (第6版)
   year: 2024
   status: read
@@ -1422,6 +1447,9 @@
 
   cover: covers/douban-34987112.webp
 
+  translator: 姜佑
+  isbn: '9787115521637'
+  douban_rating_count: 49
 - title: 怦然心动的人生整理魔法
   year: 2024
   status: read
@@ -1432,6 +1460,9 @@
 
   cover: covers/douban-30246907.webp
 
+  translator: 徐明中
+  isbn: '9787540486822'
+  douban_rating_count: 5539
 - title: 失明症漫记
   year: 2024
   status: read
@@ -1442,6 +1473,10 @@
 
   cover: covers/douban-20428302.webp
 
+  translator: 范维信
+  isbn: '9787544264112'
+  original_title: Ensaio sobre a Cegueira
+  douban_rating_count: 45732
 - title: 活了一百萬次的貓
   year: 2024
   status: read
@@ -1452,6 +1487,9 @@
 
   cover: covers/douban-26938348.webp
 
+  translator: 張伯翔
+  isbn: '9789577620958'
+  douban_rating_count: 1966
 - title: 平如美棠
   year: 2024
   status: read
@@ -1472,6 +1510,10 @@
 
   cover: covers/douban-25863621.webp
 
+  translator: 苗飞
+  isbn: '9787508643946'
+  original_title: 'Outliers: The Story of Success'
+  douban_rating_count: 10440
 - title: 子夜
   year: 2024
   status: read
@@ -1482,6 +1524,8 @@
 
   cover: covers/douban-5317803.webp
 
+  isbn: '9787535445704'
+  douban_rating_count: 243
 - title: 乌合之众
   year: 2024
   status: read
@@ -1512,6 +1556,8 @@
 
   cover: covers/douban-36933411.webp
 
+  isbn: '9787506384131'
+  douban_rating_count: 256
 - title: 房思琪的初恋乐园
   year: 2024
   status: read
@@ -1522,6 +1568,8 @@
 
   cover: covers/douban-27614904.webp
 
+  isbn: '9787559614636'
+  douban_rating_count: 431280
 - title: 蛤蟆先生去看心理医生
   year: 2024
   status: read
@@ -1532,6 +1580,10 @@
 
   cover: covers/douban-35143790.webp
 
+  translator: 陈赢
+  isbn: '9787201161693'
+  original_title: 'Counselling For Toads: A Psychological Adventure'
+  douban_rating_count: 197523
 - title: 我们仨
   year: 2024
   status: read
@@ -1542,6 +1594,8 @@
 
   cover: covers/douban-1023045.webp
 
+  isbn: '9787108018809'
+  douban_rating_count: 327737
 - title: 撒哈拉的故事
   year: 2024
   status: read
@@ -1552,6 +1606,8 @@
 
   cover: covers/douban-1361264.webp
 
+  isbn: '9789573305545'
+  douban_rating_count: 194521
 - title: 彷徨
   year: 2024
   status: read
@@ -1562,6 +1618,8 @@
 
   cover: covers/douban-1449348.webp
 
+  isbn: '100191982'
+  douban_rating_count: 77179
 - title: 变形记
   year: 2024
   status: read
@@ -1572,6 +1630,9 @@
 
   cover: covers/douban-1213546.webp
 
+  translator: 叶廷芳 / 赵登荣
+  isbn: '9787533917067'
+  douban_rating_count: 48131
 - title: 月亮与六便士
   year: 2024
   status: read
@@ -1582,6 +1643,9 @@
 
   cover: covers/douban-30427430.webp
 
+  translator: 姚锦清
+  isbn: '9787559431936'
+  douban_rating_count: 9084
 - title: 唐吉诃德
   year: 2024
   status: read
@@ -1592,6 +1656,9 @@
 
   cover: covers/douban-2308408.webp
 
+  translator: 唐民权
+  isbn: '9787508043425'
+  douban_rating_count: 4686
 - title: 水浒传
   year: 2024
   status: read
@@ -1602,6 +1669,8 @@
 
   cover: covers/douban-3810699.webp
 
+  isbn: '9787101067293'
+  douban_rating_count: 7795
 - title: 红玫瑰与白玫瑰
   year: 2024
   status: read
@@ -1622,6 +1691,9 @@
 
   cover: covers/douban-1010472.webp
 
+  translator: 草婴
+  isbn: '9787532126637'
+  douban_rating_count: 10490
 - title: 会读才会写
   year: 2025
   status: read
@@ -1633,6 +1705,10 @@
 
   cover: covers/douban-26655043.webp
 
+  translator: 韩鹏
+  isbn: '9787562493396'
+  original_title: 'How to Read Journal Articles in the Social Sciences: A Very Practical Guide for Students'
+  douban_rating_count: 1942
 - title: 朝闻道
   year: 2023
   status: read
@@ -1655,6 +1731,8 @@
 
   cover: covers/douban-1195590.webp
 
+  isbn: '9787542729040'
+  douban_rating_count: 15925
 - title: 超新星纪元
   year: 2023
   status: read
@@ -1666,6 +1744,8 @@
 
   cover: covers/douban-3636385.webp
 
+  isbn: '9787229004767'
+  douban_rating_count: 18422
 - title: 乡村教师
   year: 2023
   status: read
@@ -1677,6 +1757,8 @@
 
   cover: covers/douban-10767124.webp
 
+  isbn: '9787535458667'
+  douban_rating_count: 27159
 - title: 三体
   year: 2023
   status: read
@@ -1719,6 +1801,8 @@
 
   cover: covers/douban-1082522.webp
 
+  isbn: '9787020001118'
+  douban_rating_count: 28153
 - title: 娱乐至死
   year: 2023
   status: read
@@ -1739,6 +1823,10 @@
 
   cover: covers/douban-1858576.webp
 
+  translator: 董乐山
+  isbn: '9787532739974'
+  original_title: Nineteen Eighty-Four
+  douban_rating_count: 34058
 - title: 复活
   year: 2023
   status: read
@@ -1749,6 +1837,10 @@
 
   cover: covers/douban-1880990.webp
 
+  translator: 安东 / 南风
+  isbn: '9787532739639'
+  original_title: Воскресение
+  douban_rating_count: 5036
 - title: 无声告白
   year: 2023
   status: read
@@ -1779,6 +1871,10 @@
 
   cover: covers/douban-1013502.webp
 
+  translator: 曹缦西 / 王志棣
+  isbn: '9787805674254'
+  original_title: Как закалялась сталь
+  douban_rating_count: 69278
 - title: 从一到无穷大
   year: 2023
   status: read
@@ -1859,6 +1955,8 @@
 
   cover: covers/douban-1220098.webp
 
+  isbn: '9787505605831'
+  douban_rating_count: 5541
 - title: 鲁滨逊漂流记
   year: 2023
   status: read
@@ -2208,12 +2306,3 @@
   publisher: 人民文学出版社
 
   cover: covers/douban-26878124.webp
-
-- title: SQL必知必会（第5版）
-  year: 2026
-  status: want
-  douban: https://book.douban.com/subject/35167240/
-  douban_rating: 9.0
-  author: '[美] 本·福达（Ben Forta）'
-  publisher: 人民邮电出版社
-  cover: covers/douban-35167240.webp

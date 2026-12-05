@@ -9,8 +9,8 @@ from urllib.error import URLError
 from urllib.request import urlopen
 
 
-ROOT = Path(__file__).resolve().parents[1]
-IMAGE_DIR = ROOT / "content" / "games"
+ROOT = Path(__file__).resolve().parents[2]
+IMAGE_DIR = ROOT / "content" / "games" / "covers"
 STORE = "https://store.steampowered.com/api/appdetails"
 CDN = "https://cdn.akamai.steamstatic.com/steam/apps"
 

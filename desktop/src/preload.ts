@@ -1,0 +1,31 @@
+import { contextBridge, ipcRenderer } from 'electron'
+import type { Studio } from './shared'
+
+const api: Studio = {
+  info: () => ipcRenderer.invoke('info'),
+  records: collection => ipcRenderer.invoke('records', collection),
+  editRecord: (collection, edit) => ipcRenderer.invoke('editRecord', collection, edit),
+  scriptTasks: () => ipcRenderer.invoke('scriptTasks'),
+  startScript: request => ipcRenderer.invoke('startScript', request),
+  previewDouban: (collection, cookie) => ipcRenderer.invoke('previewDouban', collection, cookie),
+  importDouban: (collection, token, removals) => ipcRenderer.invoke('importDouban', collection, token, removals),
+  photos: () => ipcRenderer.invoke('photos'),
+  importPhotos: () => ipcRenderer.invoke('importPhotos'),
+  renamePhoto: (name, nextName) => ipcRenderer.invoke('renamePhoto', name, nextName),
+  trashPhoto: name => ipcRenderer.invoke('trashPhoto', name),
+  posts: () => ipcRenderer.invoke('posts'),
+  createPost: (title, slug) => ipcRenderer.invoke('createPost', title, slug),
+  setDraft: (path, draft) => ipcRenderer.invoke('setDraft', path, draft),
+  openPost: path => ipcRenderer.invoke('openPost', path),
+  showPost: path => ipcRenderer.invoke('showPost', path),
+  preview: () => ipcRenderer.invoke('preview'),
+  startPreview: () => ipcRenderer.invoke('startPreview'),
+  stopPreview: () => ipcRenderer.invoke('stopPreview'),
+  openPreview: path => ipcRenderer.invoke('openPreview', path),
+  git: () => ipcRenderer.invoke('git'),
+  commit: (paths, message) => ipcRenderer.invoke('commit', paths, message),
+  push: () => ipcRenderer.invoke('push'),
+  openSite: destination => ipcRenderer.invoke('openSite', destination),
+}
+
+contextBridge.exposeInMainWorld('studio', api)
