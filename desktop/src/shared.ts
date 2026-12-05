@@ -24,7 +24,12 @@ export type ScriptTasks = Partial<Record<ScriptKind, ScriptTask>>
 export type DoubanCollection = 'books' | 'movies'
 export type DoubanPreview = { token: string; items: RecordData[]; updates: { index: number; item: RecordData; status: string }[]; missing: { index: number; item: RecordData }[]; canDetectMissing: boolean; privateCount: number; incomplete: number }
 
+export type Appearance = 'light' | 'dark' | 'system'
+export type WindowAction = 'minimize' | 'toggleMaximize' | 'close'
+
 export interface Studio {
+  setAppearance(appearance: Appearance): Promise<void>
+  windowAction(action: WindowAction): Promise<void>
   info(): Promise<{ root: string; typora: boolean }>
   records(collection: Collection): Promise<RecordSnapshot>
   editRecord(collection: Collection, edit: RecordEdit): Promise<RecordSnapshot>

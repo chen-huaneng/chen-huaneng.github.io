@@ -1,31 +1,39 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowUpRight, ExternalLink, FilePenLine, FolderOpen, GitBranch, GitCommitHorizontal, Images, Pencil, Plus, Search, Trash2, Upload, X } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, FilePenLine, FolderOpen, GitBranch, GitCommitHorizontal, Images, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import { defaultCommitMessage, type GitState, type Photo, type Post } from './shared'
-import { asset, Empty, errorText, Modal, Picture } from './ui'
+import { asset, Empty, errorText, Modal, OutputDetails, Picture, SearchField } from './ui'
 
 type Api = Window['studio']
 type Run = (action: () => Promise<unknown>, success?: string) => Promise<void>
 
-export function PostsView({ api, posts, reload, run, openPreview, typora }: {
+export function PostsView({ api, posts, reload, run, openPreview, typora, creating, setCreating }: {
   api: Api; posts: Post[]; reload: () => Promise<void>; run: Run; openPreview: (path: string) => void; typora: boolean
+  creating: boolean; setCreating: (value: boolean) => void
 }) {
   const [query, search] = useState('')
   const [drafts, setDrafts] = useState(false)
-  const [creating, setCreating] = useState(false)
   const filtered = posts.filter(post => (!drafts || post.draft) && `${post.title} ${post.path}`.toLowerCase().includes(query.trim().toLowerCase()))
 
   return <>
-    <div className="page-heading"><div><h1>文章</h1><p>{posts.length} 篇文章 · {posts.filter(post => post.draft).length} 篇草稿</p></div><button className="primary" onClick={() => setCreating(true)}><Plus size={18} /> 新建文章</button></div>
-    <div className="toolbar"><label className="search"><Search size={18} /><input value={query} onChange={event => search(event.target.value)} placeholder="搜索文章" aria-label="搜索文章" /></label><label className="checkbox"><input type="checkbox" checked={drafts} onChange={event => setDrafts(event.target.checked)} />仅看草稿</label></div>
+    <div className="page-heading"><div><h1>文章</h1><p>{posts.length} 篇文章 · {posts.filter(post => post.draft).length} 篇草稿</p></div><button className="primary" data-new-item aria-keyshortcuts="Control+N Meta+N" onClick={() => setCreating(true)}><Plus size={18} /> 新建文章</button></div>
+    <div className="toolbar">
+      <SearchField label="搜索文章" value={query} onChange={search} />
+      <div className="segments" role="radiogroup" aria-label="筛选文章">
+        <label><input name="post-filter" type="radio" checked={!drafts} onChange={() => setDrafts(false)} /><span>全部文章</span></label>
+        <label><input name="post-filter" type="radio" checked={drafts} onChange={() => setDrafts(true)} /><span>仅看草稿</span></label>
+      </div>
+    </div>
     {!typora && <p className="inline-note">当前未检测到 Typora。安装并加入 PATH 后，重新打开 Blog Studio。</p>}
     <div className="records">
       {filtered.map(post => <div className="record article" key={post.path}>
         <div className="article-icon"><FilePenLine size={21} /></div>
         <div className="record-text"><strong>{post.title}</strong><span>{post.date || post.path}</span></div>
-        {post.draft !== null && <button className={`pill ${post.draft ? 'amber' : ''}`} title={post.draft ? '设为可发布' : '设为草稿'} onClick={() => void run(async () => { await api.setDraft(post.path, !post.draft); await reload() }, post.draft ? '已设为可发布' : '已设为草稿')}>{post.draft ? '草稿' : '可发布'}</button>}
-        <button className="icon-button" title="预览文章" aria-label={`预览 ${post.title}`} disabled={!post.previewPath} onClick={() => openPreview(post.previewPath!)}><ArrowUpRight size={18} /></button>
-        <button className="icon-button" title="在文件夹中显示" aria-label={`在文件夹中显示 ${post.title}`} onClick={() => void run(() => api.showPost(post.path))}><FolderOpen size={18} /></button>
-        <button className="secondary small" disabled={!typora} onClick={() => void run(() => api.openPost(post.path))}><Pencil size={15} /> Typora</button>
+        <div className="record-actions">
+          {post.draft !== null && <button className={`pill ${post.draft ? 'amber' : ''}`} title={post.draft ? '设为可发布' : '设为草稿'} onClick={() => void run(async () => { await api.setDraft(post.path, !post.draft); await reload() }, post.draft ? '已设为可发布' : '已设为草稿')}>{post.draft ? '草稿' : '可发布'}</button>}
+          <button className="icon-button" title="预览文章" aria-label={`预览 ${post.title}`} disabled={!post.previewPath} onClick={() => openPreview(post.previewPath!)}><ArrowUpRight size={17} /></button>
+          <button className="icon-button" title="在文件夹中显示" aria-label={`在文件夹中显示 ${post.title}`} onClick={() => void run(() => api.showPost(post.path))}><FolderOpen size={17} /></button>
+          <button className="secondary small" disabled={!typora} onClick={() => void run(() => api.openPost(post.path))}><Pencil size={14} /> Typora</button>
+        </div>
       </div>)}
       {!filtered.length && <Empty>暂无符合条件的文章。</Empty>}
     </div>
@@ -50,9 +58,9 @@ function NewPost({ api, typora, close, onCreated }: { api: Api; typora: boolean;
     catch (failure) { setError(errorText(failure)) }
     finally { setBusy(false) }
   }
-  return <Modal title="新建文章" close={() => { if (!busy) close() }}>
+  return <Modal title="新建文章" close={close} busy={busy}>
     <form onSubmit={submit}>
-      <div className="fields"><label className="full">标题<input autoFocus required value={title} onChange={event => setTitle(event.target.value)} placeholder="输入文章标题" /></label>
+      <div className="fields"><label className="full">标题<input data-initial-focus required value={title} onChange={event => setTitle(event.target.value)} placeholder="输入文章标题" /></label>
         <label className="full">目录名<input required maxLength={100} value={effectiveSlug} onChange={event => setSlug(event.target.value)} placeholder="article-title" /></label></div>
       {error && <p className="error" role="alert">{error}</p>}
       <footer className="dialog-actions"><button className="secondary" type="button" disabled={busy} onClick={close}>取消</button><button className="primary" disabled={busy}>{busy ? '正在创建…' : typora ? '创建草稿并打开 Typora' : '创建草稿'}</button></footer>
@@ -68,6 +76,16 @@ export function PhotosView({ api, photos, reload, notify }: { api: Api; photos: 
   const [mode, setMode] = useState<'rename' | 'trash' | null>(null)
   const [busy, setBusy] = useState(false)
   const filtered = photos.filter(photo => photo.name.toLowerCase().includes(query.trim().toLowerCase()))
+  const selectedIndex = selected ? filtered.findIndex(photo => photo.name === selected.name) : -1
+  const previous = selectedIndex > 0 ? filtered[selectedIndex - 1] : undefined
+  const next = selectedIndex >= 0 ? filtered[selectedIndex + 1] : undefined
+
+  function viewPhoto(photo: Photo) {
+    select(photo)
+    setName(photo.name)
+    setMode(null)
+    setError('')
+  }
 
   async function importPhotos() {
     setBusy(true)
@@ -98,19 +116,30 @@ export function PhotosView({ api, photos, reload, notify }: { api: Api; photos: 
 
   return <>
     <div className="page-heading"><div><h1>时光胶囊</h1><p>{photos.length} 张图片</p></div><button className="primary" disabled={busy} onClick={() => void importPhotos()}><Upload size={17} /> 导入图片</button></div>
-    <div className="toolbar"><label className="search"><Search size={18} /><input value={query} onChange={event => search(event.target.value)} placeholder="搜索图片文件名" aria-label="搜索图片文件名" /></label></div>
-    {filtered.length ? <div className="gallery">{filtered.map(photo => <button className="photo-tile" key={photo.name} onClick={() => { select(photo); setName(photo.name); setMode(null); setError('') }}>
+    <div className="toolbar"><SearchField label="搜索图片文件名" value={query} onChange={search} /></div>
+    {filtered.length ? <div className="gallery">{filtered.map(photo => <button className="photo-tile" key={photo.name} onClick={() => viewPhoto(photo)}>
       <Picture src={asset('photos', photo.name)} label={photo.name} /><span title={photo.name}>{photo.name}</span>
     </button>)}</div> : <Empty><Images size={24} /> 暂无符合条件的图片。</Empty>}
-    {selected && <Modal title="查看图片" wide close={() => { if (!busy) select(null) }}>
+    {selected && <Modal title="查看图片" wide busy={busy} close={() => select(null)} onKeyDown={event => {
+      if (mode || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      const target = event.key === 'ArrowLeft' ? previous : event.key === 'ArrowRight' ? next : undefined
+      if (target) { event.preventDefault(); viewPhoto(target) }
+    }}>
       <div className="photo-preview"><Picture src={asset('photos', selected.name, true)} label={selected.name} eager /></div>
-      <p className="photo-caption"><strong>{selected.name}</strong><span>{(selected.size / (1024 * 1024)).toFixed(2)} MB</span></p>
+      <div className="photo-caption">
+        <div className="photo-info" aria-live="polite"><strong>{selected.name}</strong><span>{(selected.size / (1024 * 1024)).toFixed(2)} MB</span></div>
+        {!mode && filtered.length > 1 && <div className="photo-nav">
+          <button className="icon-button" aria-disabled={!previous} aria-label="上一张" title="上一张（←）" onClick={() => previous && viewPhoto(previous)}><ChevronLeft size={18} /></button>
+          <span>{selectedIndex + 1} / {filtered.length}</span>
+          <button className="icon-button" aria-disabled={!next} aria-label="下一张" title="下一张（→）" onClick={() => next && viewPhoto(next)}><ChevronRight size={18} /></button>
+        </div>}
+      </div>
       <form onSubmit={update}>
         {mode === 'rename' && <div className="fields"><label className="full">新文件名<input autoFocus value={name} required onChange={event => setName(event.target.value)} /></label></div>}
         {mode === 'trash' && <p className="error">将这张图片移到回收站，并从时光胶囊移除？</p>}
         {error && <p className="error" role="alert">{error}</p>}
         <footer className="dialog-actions">
-          {mode ? <><button type="button" className="secondary" disabled={busy} onClick={() => { setMode(null); setError('') }}><X size={16} />取消</button><button className={mode === 'trash' ? 'danger' : 'primary'} disabled={busy}>{mode === 'trash' ? '确认移到回收站' : '保存文件名'}</button></> :
+          {mode ? <><button type="button" className="secondary" disabled={busy} onClick={() => { setMode(null); setError('') }}>取消</button><button className={mode === 'trash' ? 'danger' : 'primary'} disabled={busy}>{mode === 'trash' ? '确认移到回收站' : '保存文件名'}</button></> :
             <><button type="button" className="danger left" onClick={() => setMode('trash')}><Trash2 size={17} /> 移到回收站</button><button type="button" className="secondary" onClick={() => setMode('rename')}><Pencil size={16} /> 重命名</button></>}
         </footer>
       </form>
@@ -164,10 +193,10 @@ export function GitView({ api, git, reload }: { api: Api; git?: GitState; reload
       </form>
     </div>
     {error && <p className="error" role="alert">{error}</p>}
-    {output && <pre className="output">{output}</pre>}
+    {output && <div className="git-output"><OutputDetails title="Git 操作输出"><pre className="output">{output}</pre></OutputDetails></div>}
     {confirmPush && <Modal title="推送到 origin/main" close={() => setConfirmPush(false)}>
       <p className="modal-copy">已提交的改动会推送到 GitHub，随后由现有工作流构建并发布网站。</p>
-      <footer className="dialog-actions"><button className="secondary" onClick={() => setConfirmPush(false)}>取消</button><button className="primary" onClick={() => {
+      <footer className="dialog-actions"><button className="secondary" data-initial-focus onClick={() => setConfirmPush(false)}>取消</button><button className="primary" onClick={() => {
         setConfirmPush(false)
         void perform(async () => { const result = await api.push(); await reload(); return `${result}\n\n推送命令已完成，可打开部署记录查看发布结果。` })
       }}>确认推送</button></footer>

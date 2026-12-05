@@ -30,7 +30,7 @@ export function DoubanDialog({ api, collection, close, onUpdate }: {
     finally { setBusy(false) }
   }
 
-  return <Modal title={`同步豆瓣${collection === 'books' ? '图书' : '影视'}标记`} wide close={() => { if (!busy) close() }}>
+  return <Modal title={`同步豆瓣${collection === 'books' ? '图书' : '影视'}标记`} wide close={close} busy={busy}>
     <form onSubmit={submit}>
       {preview ? <section className="script-output">
         <p>新增 {preview.items.length} 条，状态变化 {preview.updates.length} 条。跳过私密标记 {preview.privateCount} 条、资料不完整 {preview.incomplete} 条。</p>
@@ -55,7 +55,7 @@ export function DoubanDialog({ api, collection, close, onUpdate }: {
         </>}
       </section> : <>
         <p className="modal-copy">在已登录豆瓣的浏览器里，打开开发者工具的「网络」，从豆瓣请求头复制 Cookie。它只用于本次查询。</p>
-        <div className="fields"><label className="full">豆瓣 Cookie<input type="password" autoComplete="off" required disabled={busy} value={cookie} onChange={event => setCookie(event.target.value)} /></label></div>
+        <div className="fields"><label className="full">豆瓣 Cookie<input data-initial-focus type="password" autoComplete="off" required disabled={busy} value={cookie} onChange={event => setCookie(event.target.value)} /></label></div>
       </>}
       {error && <p className="error" role="alert">{error}</p>}
       <footer className="dialog-actions">

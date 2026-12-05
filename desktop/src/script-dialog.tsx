@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Download } from 'lucide-react'
 import type { ScriptKind, ScriptRequest, ScriptTask } from './shared'
-import { errorText, Modal } from './ui'
+import { errorText, Modal, OutputDetails } from './ui'
 
 export const scriptNames = { games: '下载 Steam 图片' }
 
@@ -40,8 +40,8 @@ export function ScriptDialog({ kind, task, start, close }: {
       {error && <p role="alert" className="error">{error}</p>}
       {task && <section aria-label="任务输出" className="script-output">
         <p role="status">{task.phase === 'running' ? '任务正在运行，关闭窗口后仍可在这里查看结果。' : task.phase === 'finished' ? '任务已完成。' : '任务结束，部分操作可能未成功，请查看输出。'}</p>
-        {task.log && <pre className="output">{task.log.trim()}</pre>}
-        {task.output && <pre className="output">{task.output.trim()}</pre>}
+        {task.log.trim() && <OutputDetails title="运行日志"><pre className="output">{task.log.trim()}</pre></OutputDetails>}
+        {task.output.trim() && <OutputDetails title="下载结果"><pre className="output">{task.output.trim()}</pre></OutputDetails>}
       </section>}
       <footer className="dialog-actions">
         <button type="button" className="secondary" onClick={close}>关闭</button>

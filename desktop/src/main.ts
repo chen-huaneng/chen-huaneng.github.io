@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, nativeImage, protocol, screen, shell } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, nativeImage, nativeTheme, protocol, screen, shell } from 'electron'
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
@@ -20,6 +20,8 @@ const photosDir = path.join(content, 'timecapsule', 'images')
 const postsDir = path.join(content, 'posts')
 const execute = promisify(execFile)
 const windows = process.platform === 'win32'
+const titleBarHeight = 54
+const smoothWindow = windows && Number(process.getSystemVersion().split('.')[2]) < 22000
 let window: BrowserWindow
 let siteProcess: ChildProcess | undefined
 let preview: Preview = { phase: 'stopped', log: '' }
@@ -27,6 +29,30 @@ let pendingPreview = 0
 let writeQueue = Promise.resolve()
 const pendingDouban = new Set<DoubanCollection>()
 const doubanPlans = new Map<DoubanCollection, { preview: DoubanPreview; revision: string }>()
+
+function titleBarColors() {
+  const dark = nativeTheme.shouldUseDarkColors
+  return { color: windowBackground(), symbolColor: dark ? '#d1d9eb' : '#394965' }
+}
+
+function windowBackground() {
+  return nativeTheme.shouldUseDarkColors ? '#101114' : '#f8faff'
+}
+
+function syncWindowAppearance() {
+  if (window.isDestroyed()) return
+  if (!smoothWindow) window.setBackgroundColor(windowBackground())
+  if (windows && !smoothWindow) window.setTitleBarOverlay({ ...titleBarColors(), height: titleBarHeight })
+}
+
+function syncWindowEdge() {
+  window.webContents.send('studio:flat-window-edge', window.isMaximized() || window.isFullScreen())
+}
+
+function toggleMaximize() {
+  if (window.isMaximized()) window.unmaximize()
+  else window.maximize()
+}
 
 function write<T>(action: () => Promise<T>) {
   const operation = writeQueue.then(action)
@@ -161,6 +187,19 @@ async function typoraLocation() {
 }
 
 const handlers: Studio = {
+  setAppearance: async appearance => {
+    if (appearance !== 'light' && appearance !== 'dark' && appearance !== 'system') throw new Error('未知的外观设置。')
+    nativeTheme.themeSource = appearance
+  },
+  windowAction: async action => {
+    if (!smoothWindow) throw new Error('此窗口由系统管理。')
+    switch (action) {
+      case 'minimize': window.minimize(); break
+      case 'toggleMaximize': toggleMaximize(); break
+      case 'close': setImmediate(() => { if (!window.isDestroyed()) window.close() }); break
+      default: throw new Error('未知的窗口操作。')
+    }
+  },
   info: async () => ({ root, typora: Boolean(await typoraLocation()) }),
   records: collection => records(root, collection),
   editRecord: (collection, edit) => write(() => records(root, collection, edit)),
@@ -307,11 +346,27 @@ else {
     const height = Math.min(800, Math.floor(area.height * 0.86))
     window = new BrowserWindow({
       title: 'Blog Studio', width, height,
+      icon: path.join(__dirname, 'studio-icon.png'),
+      ...(windows ? { roundedCorners: true, titleBarStyle: 'hidden' } : {}),
+      ...(windows && !smoothWindow ? { titleBarOverlay: { ...titleBarColors(), height: titleBarHeight } } : {}),
       x: area.x + Math.floor((area.width - width) / 2),
       y: area.y + Math.floor((area.height - height) / 2),
-      minWidth: Math.min(900, width), minHeight: Math.min(540, height), backgroundColor: '#f6f7f4',
-      autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },
+      minWidth: Math.min(900, width), minHeight: Math.min(540, height),
+      transparent: smoothWindow, backgroundColor: smoothWindow ? '#00000000' : windowBackground(),
+      autoHideMenuBar: true, webPreferences: {
+        preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false,
+        additionalArguments: smoothWindow ? ['--studio-smooth-corners'] : [],
+      },
     })
+    if (smoothWindow) {
+      window.on('maximize', syncWindowEdge)
+      window.on('unmaximize', syncWindowEdge)
+      window.on('enter-full-screen', syncWindowEdge)
+      window.on('leave-full-screen', syncWindowEdge)
+      window.webContents.on('did-finish-load', syncWindowEdge)
+    }
+    nativeTheme.on('updated', syncWindowAppearance)
+    window.once('closed', () => nativeTheme.off('updated', syncWindowAppearance))
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
     window.webContents.on('will-navigate', event => event.preventDefault())
     await window.loadFile(path.join(__dirname, 'index.html'))

@@ -1,13 +1,25 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { BookOpen, Clapperboard, Download, Gamepad2, Pencil, Plus, Search, Star, Trash2, Trophy } from 'lucide-react'
+import { CalendarDays, ChevronRight, Download, Film, Gamepad2, LibraryBig, ListFilter, Plus, Star, Trash2, Trophy, type LucideIcon } from 'lucide-react'
 import type { Collection, RecordData, RecordSnapshot } from './shared'
 import { changedFields, fields, fieldValues, recordStatus } from './fields'
 import { scriptNames } from './script-dialog'
 import { DoubanDialog } from './douban-dialog'
-import { asset, Empty, errorText, Modal, Picture } from './ui'
+import { asset, Empty, errorText, Modal, Picture, SearchField } from './ui'
 
 export const collectionNames = { books: '书架', movies: '影视', games: '游戏' }
-export const collectionIcons = { books: BookOpen, movies: Clapperboard, games: Gamepad2 }
+export const collectionIcons = { books: LibraryBig, movies: Film, games: Gamepad2 }
+
+function CollectionFilter({ icon: Icon, label, all, value, options, onChange }: {
+  icon: LucideIcon; label: string; all: string; value: string; options: string[]; onChange: (value: string) => void
+}) {
+  return <div className="filter-field">
+    <Icon size={15} aria-hidden="true" />
+    <select className="collection-filter" aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
+      <option value="">{all}</option>
+      {options.map(option => <option key={option} value={option}>{option}</option>)}
+    </select>
+  </div>
+}
 
 export function RecordsView({ api, collection, snapshot, onUpdate, openScript, scriptRunning, assetVersion }: {
   api: Window['studio']; collection: Collection; snapshot?: RecordSnapshot; onUpdate: (snapshot: RecordSnapshot, message: string) => void
@@ -29,12 +41,12 @@ export function RecordsView({ api, collection, snapshot, onUpdate, openScript, s
     <div className="page-heading"><div><h1>{collectionNames[collection]}</h1><p>{items.length} 条记录</p></div><div className="page-actions">
       {collection === 'games' && <button className="secondary" onClick={openScript}><Download size={17} />{scriptRunning ? '查看运行中的任务' : scriptNames.games}</button>}
       {collection !== 'games' && <button className="secondary" onClick={() => showDouban(true)}><Download size={17} /> 同步豆瓣标记</button>}
-      <button className="primary" disabled={!snapshot} onClick={() => edit(null)}><Plus size={18} /> 新建记录</button>
+      <button className="primary" data-new-item aria-keyshortcuts="Control+N Meta+N" disabled={!snapshot} onClick={() => edit(null)}><Plus size={18} /> 新建记录</button>
     </div></div>
     <div className="toolbar">
-      <label className="search"><Search size={18} /><input value={query} onChange={event => search(event.target.value)} placeholder={`搜索${collectionNames[collection]}`} aria-label={`搜索${collectionNames[collection]}`} /></label>
-      <select aria-label="筛选状态" value={status} onChange={event => filter(event.target.value)}><option value="">所有状态</option>{statuses.map(value => <option key={value}>{value}</option>)}</select>
-      {collection !== 'games' && <select aria-label="筛选年份" value={year} onChange={event => setYear(event.target.value)}><option value="">所有年份</option>{years.map(value => <option key={value}>{value}</option>)}</select>}
+      <SearchField label={`搜索${collectionNames[collection]}`} value={query} onChange={search} />
+      <CollectionFilter icon={ListFilter} label="筛选状态" all="所有状态" value={status} options={statuses} onChange={filter} />
+      {collection !== 'games' && <CollectionFilter icon={CalendarDays} label="筛选年份" all="所有年份" value={year} options={years} onChange={setYear} />}
     </div>
     {filtered.length ? <div className="records">
       {filtered.map(({ item, index }) => {
@@ -49,7 +61,7 @@ export function RecordsView({ api, collection, snapshot, onUpdate, openScript, s
             {item.rating != null && <span title="个人评分"><Star size={15} /> {String(item.rating)}</span>}
             {achievements?.total != null && <span title="成就进度"><Trophy size={15} /> {achievements.unlocked}/{achievements.total}</span>}
           </div>
-          <span className="pill">{recordStatus(collection, item)}</span><Pencil className="record-pencil" size={16} />
+          <span className="pill">{recordStatus(collection, item)}</span><ChevronRight className="record-chevron" size={16} />
         </button>
       })}
     </div> : <Empty>{snapshot ? '没有符合条件的记录。' : '正在读取记录。'}</Empty>}
@@ -84,7 +96,7 @@ function RecordEditor({ api, collection, index, snapshot, close, onUpdate }: {
     finally { setWorking(false) }
   }
 
-  return <Modal title={index === null ? '新建记录' : '编辑记录'} close={() => { if (!working) close() }}>
+  return <Modal title={index === null ? '新建记录' : '编辑记录'} close={close} busy={working}>
     <form onSubmit={save}>
       <div className="fields">
         {fields[collection].map(field => {
@@ -95,7 +107,7 @@ function RecordEditor({ api, collection, index, snapshot, close, onUpdate }: {
               field.kind === 'select' ? <select value={value} onChange={event => change(event.target.value)}>
                 <option value="">未填写</option>{field.options?.map(([key, label]) => <option value={key} key={key}>{label}</option>)}
                 {value && !field.options?.some(([key]) => key === value) && <option value={value}>{value}</option>}
-              </select> : <input required={field.required} type={field.kind === 'numeric' ? 'number' : 'text'} step={field.kind === 'numeric' ? 'any' : undefined} value={value} onChange={event => change(event.target.value)} />}
+              </select> : <input data-initial-focus={field.key === 'title' ? '' : undefined} required={field.required} type={field.kind === 'numeric' ? 'number' : 'text'} step={field.kind === 'numeric' ? 'any' : undefined} value={value} onChange={event => change(event.target.value)} />}
           </label>
         })}
       </div>

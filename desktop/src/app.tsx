@@ -1,27 +1,48 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Camera, Clapperboard, FilePenLine, Gamepad2, GitBranch, LayoutGrid, Play, RefreshCw, Square, X } from 'lucide-react'
-import { collectionNames, RecordsView } from './collections'
-import { collections, type Collection, type GitState, type Photo, type Post, type Preview, type RecordSnapshot, type ScriptKind, type ScriptRequest, type ScriptTasks, type Studio } from './shared'
+import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, X } from 'lucide-react'
+import { collectionIcons, collectionNames, RecordsView } from './collections'
+import { collections, type Appearance, type Collection, type GitState, type Photo, type Post, type Preview, type RecordSnapshot, type ScriptKind, type ScriptRequest, type ScriptTasks, type Studio } from './shared'
 import { ScriptDialog } from './script-dialog'
 import { PhotosView, PostsView, GitView } from './views'
-import { asset, Empty, errorText, Modal, Picture } from './ui'
+import { asset, Empty, errorText, Modal, OutputDetails, Picture } from './ui'
 import './style.css'
 
 declare global { interface Window { studio: Studio } }
 
 const api = window.studio
+const windowOverlay = (navigator as Navigator & { windowControlsOverlay?: { visible: boolean } }).windowControlsOverlay
 const sections = {
-  home: { label: '概览', icon: LayoutGrid }, posts: { label: '文章', icon: FilePenLine },
-  books: { label: '书架', icon: BookOpen }, movies: { label: '影视', icon: Clapperboard }, games: { label: '游戏', icon: Gamepad2 },
-  photos: { label: '时光胶囊', icon: Camera }, git: { label: 'Git 与发布', icon: GitBranch },
+  home: { label: '概览', icon: LayoutDashboard }, posts: { label: '文章', icon: NotebookPen },
+  books: { label: '书架', icon: collectionIcons.books }, movies: { label: '影视', icon: collectionIcons.movies }, games: { label: '游戏', icon: collectionIcons.games },
+  photos: { label: '时光胶囊', icon: Images }, git: { label: 'Git 与发布', icon: GitBranch },
 }
 type Page = keyof typeof sections
 const mediaNames: Collection[] = ['books', 'movies', 'games']
-const tones = { books: 'sage', movies: 'lilac', games: 'clay' }
+const appearances = {
+  light: { label: '浅色', icon: Sun },
+  dark: { label: '深色', icon: Moon },
+  system: { label: '跟随系统', icon: Monitor },
+}
+const appearanceOptions: Appearance[] = ['light', 'dark', 'system']
+const appearanceKey = 'blog-studio.appearance'
+
+function savedAppearance(): Appearance {
+  try {
+    const saved = localStorage.getItem(appearanceKey)
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch { /* Storage may be unavailable. */ }
+  return 'system'
+}
 
 function App() {
   const [page, setPage] = useState<Page>('home')
+  const [appearance, setAppearance] = useState(savedAppearance)
+  const [scrolled, setScrolled] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const sidebarToggle = useRef<HTMLButtonElement>(null)
+  const contentScroll = useRef<HTMLElement>(null)
+  const [creatingPost, setCreatingPost] = useState(false)
   const [info, setInfo] = useState<{ root: string; typora: boolean }>()
   const [library, setLibrary] = useState<Partial<Record<Collection, RecordSnapshot>>>({})
   const [posts, setPosts] = useState<Post[]>([])
@@ -33,7 +54,18 @@ function App() {
   const [scriptTasks, setScriptTasks] = useState<ScriptTasks>({})
   const handledScripts = useRef<Partial<Record<ScriptKind, number>>>({})
   const [booting, setBooting] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
   const [notice, setNotice] = useState<{ message: string; error: boolean } | null>(null)
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.appearance = appearance
+    void api.setAppearance(appearance).catch(error => console.error('无法同步窗口外观', error))
+  }, [appearance])
+  function changeAppearance(next: Appearance) {
+    setAppearance(next)
+    try { localStorage.setItem(appearanceKey, next) }
+    catch { /* Keep the active appearance for this session. */ }
+  }
 
   const notify = (message: string, error = false) => setNotice({ message, error })
   async function run(action: () => Promise<unknown>, success?: string) {
@@ -48,12 +80,14 @@ function App() {
     setLibrary(current => ({ ...current, [collection]: snapshot }))
   }
   async function refresh() {
+    setRefreshing(true)
     const results = await Promise.allSettled([
       api.info().then(setInfo), reloadPosts(), reloadPhotos(), reloadGit(), ...collections.map(reloadRecords),
     ])
     const errors = results.filter(result => result.status === 'rejected').map(result => errorText(result.reason))
     if (errors.length) notify(errors.join('\n'), true)
     setBooting(false)
+    setRefreshing(false)
   }
 
   useEffect(() => { void refresh() }, [])
@@ -81,12 +115,49 @@ function App() {
   }, [notice])
 
   function navigate(next: Page) {
+    if (next === page) return
+    setCreatingPost(false)
     setPage(next)
+    contentScroll.current?.scrollTo(0, 0)
+    setScrolled(false)
     if (next === 'posts') void run(reloadPosts)
     if (next === 'photos') void run(reloadPhotos)
     if (next === 'git') void run(reloadGit)
     if (next === 'books' || next === 'movies' || next === 'games') void run(() => reloadRecords(next))
   }
+
+  function newPost() {
+    navigate('posts')
+    setCreatingPost(true)
+  }
+
+  function focusSearch() {
+    const field = document.querySelector<HTMLInputElement>('main input[type="search"]')
+    field?.focus()
+    field?.select()
+  }
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.isComposing || !(event.ctrlKey || event.metaKey) ||
+          event.altKey || event.shiftKey || document.querySelector('dialog[open]')) return
+      if (event.repeat) return
+      const key = event.key.toLowerCase()
+      const newItem = document.querySelector<HTMLButtonElement>('main [data-new-item]:enabled')
+      if ((event.target as HTMLElement | null)?.matches('input, textarea, select, [contenteditable]') && key === 'b') return
+      if (key === 'b') {
+        if (document.activeElement?.closest('.sidebar')) sidebarToggle.current?.focus()
+        setSidebarOpen(open => !open)
+      }
+      else if (key === 'f' && document.querySelector('main input[type="search"]')) focusSearch()
+      else if (key === 'n' && page === 'home') newPost()
+      else if (key === 'n' && newItem) newItem.click()
+      else return
+      event.preventDefault()
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [page])
 
   async function startScript(request: ScriptRequest) {
     const task = await api.startScript(request)
@@ -106,32 +177,60 @@ function App() {
   const sidebarLink = (key: Page) => {
     const { icon: Icon, label } = sections[key]
     const count = key === 'posts' ? posts.length : key === 'books' || key === 'movies' || key === 'games' ? library[key]?.items.length : null
-    return <button className={`side-link${page === key ? ' active' : ''}`} aria-current={page === key ? 'page' : undefined} key={key} onClick={() => navigate(key)}><Icon size={18} /> <span>{label}</span>{count != null && <small>{count}</small>}</button>
+    return <button className={`side-link${page === key ? ' active' : ''}`} aria-current={page === key ? 'page' : undefined} key={key} onClick={() => navigate(key)}><span className="nav-icon"><Icon size={17} aria-hidden="true" /></span><span>{label}</span>{count != null && <small>{count}</small>}</button>
   }
 
-  return <div className="workspace">
-    <aside className="sidebar">
-      <button className="brand" onClick={() => navigate('home')}><span className="brand-mark"><span /><span /><span /></span><span><strong>Blog Studio</strong><small>博客工作台</small></span></button>
-      <nav aria-label="工作区">{sidebarLink('home')}{sidebarLink('posts')}<div className="nav-heading">内容管理</div>{mediaNames.map(sidebarLink)}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('git')}</nav>
-      <div className="sidebar-bottom"><span className="branch-icon"><GitBranch size={17} /></span><div><strong>Blog</strong><small title={info?.root}>{git?.branch || '本地工作区'}</small></div><span className="online" /></div>
+  return <div className={`workspace${sidebarOpen ? '' : ' sidebar-hidden'}${windowOverlay?.visible ? ' window-overlay' : ''}`}>
+    <aside className="sidebar" id="studio-sidebar" hidden={!sidebarOpen}>
+      <div className="sidebar-header"><button className="brand" onClick={() => navigate('home')}><img className="brand-mark" src="./studio-icon.png" alt="" /><strong>Blog Studio</strong></button></div>
+      <div className="sidebar-content">
+        <nav aria-label="工作区"><div className="nav-heading">工作区</div>{sidebarLink('home')}{sidebarLink('posts')}<div className="nav-heading">资料库</div>{mediaNames.map(sidebarLink)}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('git')}</nav>
+      </div>
+      <div className="sidebar-bottom"><span className="branch-icon"><GitBranch size={16} /></span><div><strong>Blog</strong><small title={info?.root}>{git?.branch || '本地工作区'}</small></div></div>
     </aside>
     <div className="right">
-      <header className="topbar"><span className="breadcrumb">工作区 <span>/</span> <strong>{sections[page].label}</strong></span>
-        <div className="top-actions"><button className="icon-button" aria-label="刷新工作区" title="刷新工作区" onClick={() => void refresh()}><RefreshCw size={17} /></button>
-          <button className="secondary small" onClick={() => preview.phase === 'stopped' ? void openPreview() : showPreview(true)}>{preview.phase === 'running' ? <span className="online" /> : <Play size={15} />}{preview.phase === 'running' ? '预览运行中' : '本地预览'}</button></div>
+      <header className={scrolled ? 'topbar is-scrolled' : 'topbar'}>
+        <div className="top-actions">
+          <button ref={sidebarToggle} className="icon-button" aria-label={sidebarOpen ? '隐藏侧边栏' : '显示侧边栏'} title={sidebarOpen ? '隐藏侧边栏' : '显示侧边栏'} aria-expanded={sidebarOpen} aria-controls="studio-sidebar" aria-keyshortcuts="Control+B Meta+B" onClick={() => setSidebarOpen(open => !open)}>{sidebarOpen ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}</button>
+          <span className="toolbar-title">{sections[page].label}</span>
+        </div>
+        <div className="top-actions">
+          {page !== 'home' && page !== 'git' && <button className="icon-button" aria-label="搜索当前页面" title="搜索当前页面" aria-keyshortcuts="Control+F Meta+F" onClick={focusSearch}><Search size={18} /></button>}
+          <button className="icon-button" aria-label={refreshing ? '正在刷新工作区' : '刷新工作区'} title="刷新工作区" disabled={refreshing} onClick={() => void refresh()}><RefreshCw className={refreshing ? 'spinning' : undefined} size={17} /></button>
+          <div className="appearance-control" role="group" aria-label="外观">
+            {appearanceOptions.map(option => {
+              const { label, icon: Icon } = appearances[option]
+              return <button type="button" key={option} aria-label={label} title={label} aria-pressed={appearance === option} onClick={() => changeAppearance(option)}><Icon size={15} aria-hidden="true" /></button>
+            })}
+          </div>
+          <button className="secondary small preview-button" onClick={() => preview.phase === 'stopped' ? void openPreview() : showPreview(true)}>{preview.phase === 'running' ? <span className="online" /> : <Play size={14} />}{preview.phase === 'running' ? '预览运行中' : preview.phase === 'starting' ? '正在启动预览' : '本地预览'}</button>
+          <div className="window-buttons" role="group" aria-label="窗口操作">
+            <button type="button" aria-label="最小化窗口" title="最小化" onClick={() => void run(() => api.windowAction('minimize'))}><Minus size={15} /></button>
+            <button type="button" aria-label="最大化或还原窗口" title="最大化或还原" onClick={() => void run(() => api.windowAction('toggleMaximize'))}><Square size={13} /><Copy size={13} className="restore-window-icon" /></button>
+            <button type="button" className="close-window" aria-label="关闭窗口" title="关闭" onClick={() => void run(() => api.windowAction('close'))}><X size={17} /></button>
+          </div>
+        </div>
       </header>
-      <main className="main" key={page}>
+      <main className="content-scroll" ref={contentScroll} tabIndex={0} aria-label={sections[page].label} onScroll={event => setScrolled(event.currentTarget.scrollTop > 0)}>
+        <div className={page === 'home' ? 'main overview' : 'main'} key={page}>
         {page === 'home' && <>
-          <div className="page-heading home-heading"><div><h1>博客工作台</h1><p>管理文章、收藏与照片。</p></div><span className="today">{new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'Asia/Shanghai' }).format()}</span></div>
-          <section className="hero">
-            <div className="hero-copy"><h2>开始写作</h2><p>新建 Hugo 草稿，在 Typora 里编辑。</p><button onClick={() => navigate('posts')} className="hero-button">打开文章 <ArrowRight size={17} /></button></div>
-            {photos.length > 0 && <button className="hero-photo" onClick={() => navigate('photos')} aria-label="打开时光胶囊"><Picture src={asset('photos', photos[0].name, true)} eager /><span><Camera size={15} /> 时光胶囊 <ArrowUpRight size={15} /></span></button>}
+          <section className="writing-card">
+            <div className="writing-copy">
+              <h1>博客工作台</h1>
+              <p>写文章、管理收藏和照片、预览博客。</p>
+              <button onClick={newPost} className="primary" aria-keyshortcuts="Control+N Meta+N"><Plus size={17} /> 新建文章</button>
+            </div>
           </section>
-          <div className="section-heading"><h2>内容收藏</h2></div>
+          <div className="section-heading"><h2>资料库</h2></div>
           <div className="stats">{mediaNames.map(key => {
             const Icon = sections[key].icon
-            return <button className="stat-card" onClick={() => navigate(key)} key={key}><span className={`stat-icon ${tones[key]}`}><Icon size={22} /></span><span className="stat-text"><strong>{library[key]?.items.length ?? '—'}</strong><span>{collectionNames[key]}</span></span><ArrowUpRight className="stat-arrow" size={17} /></button>
-          })}</div>
+            return <button className="stat-card" onClick={() => navigate(key)} key={key}><span className="stat-icon"><Icon size={19} /></span><span className="stat-text"><strong>{collectionNames[key]}</strong><span>{library[key] ? `${library[key].items.length} 条记录` : '正在读取'}</span></span><ChevronRight className="stat-arrow" size={15} /></button>
+          })}
+            <button className="stat-card" onClick={() => navigate('photos')}>
+              <span className="stat-icon">{photos.length > 0 ? <Picture src={asset('photos', photos[0].name)} eager /> : <Camera size={19} />}</span>
+              <span className="stat-text"><strong>时光胶囊</strong><span>{booting ? '正在读取' : `${photos.length} 张图片`}</span></span><ChevronRight className="stat-arrow" size={15} />
+            </button>
+          </div>
           <div className="home-bottom">
             <section className="panel recent"><div className="panel-heading"><h2>最近文章</h2><button className="text-button" onClick={() => navigate('posts')}>查看全部 <ArrowRight size={15} /></button></div>
               {posts.slice(0, 4).map(post => <button className="recent-row" key={post.path} onClick={() => navigate('posts')}><span className="article-icon"><FilePenLine size={17} /></span><strong>{post.title}</strong><span>{post.date}</span></button>)}
@@ -139,7 +238,7 @@ function App() {
             </section>
             <section className="panel site-card"><div className="panel-heading"><h2>发布状态</h2><span className="pill"><GitBranch size={14} /> {git?.branch || '—'}</span></div>
               <dl><div><dt>待提交文件</dt><dd>{git?.changes.length ?? '—'}</dd></div><div><dt>待推送提交</dt><dd>{git?.ahead ?? '—'}</dd></div></dl>
-              <button className="secondary" onClick={() => navigate('git')}>查看 Git 与发布 <ArrowDownRight size={16} /></button>
+              <button className="secondary" onClick={() => navigate('git')}>查看 Git 与发布 <ChevronRight size={16} /></button>
             </section>
           </div>
         </>}
@@ -150,21 +249,22 @@ function App() {
           onUpdate={(snapshot, message) => {
             setLibrary(current => ({ ...current, [page]: snapshot })); notify(message); void run(reloadGit)
           }} />}
-        {page === 'posts' && <PostsView api={api} posts={posts} reload={async () => { await Promise.all([reloadPosts(), reloadGit()]) }} run={run} openPreview={route => void openPreview(route)} typora={info?.typora ?? false} />}
+        {page === 'posts' && <PostsView api={api} posts={posts} reload={async () => { await Promise.all([reloadPosts(), reloadGit()]) }} run={run} openPreview={route => void openPreview(route)} typora={info?.typora ?? false} creating={creatingPost} setCreating={setCreatingPost} />}
         {page === 'photos' && <PhotosView api={api} photos={photos} reload={async () => { await Promise.all([reloadPhotos(), reloadGit()]) }} notify={notify} />}
         {page === 'git' && <GitView api={api} git={git} reload={reloadGit} />}
+        </div>
       </main>
     </div>
     {scriptOpen && <ScriptDialog key={scriptOpen} kind={scriptOpen} task={scriptTasks[scriptOpen]} start={startScript} close={() => showScript(null)} />}
     {previewOpen && <Modal title="本地预览" wide close={() => showPreview(false)}>
       <p className="modal-copy">{{ stopped: '预览已停止', starting: 'Hugo 正在构建站点…', running: preview.url, failed: 'Hugo 启动失败，请查看日志。' }[preview.phase]}</p>
-      {preview.log && <pre className="output preview-log">{preview.log}</pre>}
+      {preview.log && <div className="script-output"><OutputDetails title="Hugo 构建日志"><pre className="output">{preview.log}</pre></OutputDetails></div>}
       <footer className="dialog-actions">
         {(preview.phase === 'running' || preview.phase === 'starting') && <button className="secondary left" onClick={() => void run(async () => setPreview(await api.stopPreview()))}><Square size={15} /> 停止预览</button>}
         {preview.phase === 'running' ? <button className="primary" onClick={() => void run(() => api.openPreview())}>在浏览器打开 <ArrowUpRight size={16} /></button> : <button className="primary" disabled={preview.phase === 'starting'} onClick={() => void openPreview()}><Play size={16} /> 启动预览</button>}
       </footer>
     </Modal>}
-    {notice && <div role={notice.error ? 'alert' : 'status'} className={`toast${notice.error ? ' toast-error' : ''}`}><span>{notice.message}</span><button className="icon-button" aria-label="关闭提示" onClick={() => setNotice(null)}><X size={16} /></button></div>}
+    {notice && <div role={notice.error ? 'alert' : 'status'} className={`toast${notice.error ? ' toast-error' : ''}`}>{notice.error ? <CircleAlert size={19} /> : <CheckCircle2 size={19} />}<span>{notice.message}</span><button className="icon-button" aria-label="关闭提示" onClick={() => setNotice(null)}><X size={16} /></button></div>}
   </div>
 }
 

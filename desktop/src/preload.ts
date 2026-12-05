@@ -2,6 +2,8 @@ import { contextBridge, ipcRenderer } from 'electron'
 import type { Studio } from './shared'
 
 const api: Studio = {
+  setAppearance: appearance => ipcRenderer.invoke('setAppearance', appearance),
+  windowAction: action => ipcRenderer.invoke('windowAction', action),
   info: () => ipcRenderer.invoke('info'),
   records: collection => ipcRenderer.invoke('records', collection),
   editRecord: (collection, edit) => ipcRenderer.invoke('editRecord', collection, edit),
@@ -29,3 +31,12 @@ const api: Studio = {
 }
 
 contextBridge.exposeInMainWorld('studio', api)
+
+if (process.argv.includes('--studio-smooth-corners')) {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.classList.add('smooth-window')
+  })
+  ipcRenderer.on('studio:flat-window-edge', (_event, flat: boolean) => {
+    document.documentElement.classList.toggle('flat-window-edge', flat)
+  })
+}
