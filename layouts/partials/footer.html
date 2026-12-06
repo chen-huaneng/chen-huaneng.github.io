@@ -30,11 +30,23 @@
 </footer>
 {{- end }}
 
-{{- if (not site.Params.disableScrollToTop) }}
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+{{- if not site.Params.disableScrollToTop }}
+{{- $isPost := and .IsPage (eq .Section "posts") }}
+<a href="#top" id="top-link" class="top-link hidden{{ if $isPost }} post-top-link{{ end }}"
+   aria-label="{{ i18n "back_to_top" | default "Back to top" }}"
+   title="{{ i18n "back_to_top" | default "Back to top" }}" accesskey="g">
+    {{- if $isPost }}
+    <svg class="post-top-link__ring" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle class="post-top-link__track" cx="24" cy="24" r="21"></circle>
+        <circle class="post-top-link__progress" cx="24" cy="24" r="21" pathLength="1"></circle>
     </svg>
+    <svg class="post-top-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 11l6-6 6 6M12 5v14"></path>
+    </svg>
+    {{- else }}
+    <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden="true"><path d="M12 6H0l6-6z"></path></svg>
+    {{- end }}
 </a>
 {{- end }}
 
@@ -49,7 +61,7 @@
         }
     }
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]:not(#top-link)').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
@@ -70,22 +82,6 @@
 
 </script>
 
-{{- if (not site.Params.disableScrollToTop) }}
-<script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
-        }
-    };
-
-</script>
-{{- end }}
-
 {{- if (not site.Params.disableThemeToggle) }}
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
@@ -101,239 +97,42 @@
 </script>
 {{- end }}
 
-{{- if (and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (ne .Layout "links") (or (.Param "ShowCodeCopyButtons") (.Param "ShowMacDots") (.Param "ShowCodeLang"))) }}
-<style>
-    .code-toolbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 5px 10px;
-        background: #232323;
-        border-top-left-radius: 5px;
-        border-top-right-radius: 5px;
-        font-size: 0.8em;
-        position: relative;
-    }
-    .mac-dots {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background-color: #ff5f56;
-        box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f;
-        margin-right: 5px;
-    }
-    .lang-label {
-        flex-grow: 1;
-        text-align: center;
-        margin: 0 5px;
-        color: rgba(255,255,255,.8);
-    }
-    .toolbar-group {
-        display: flex;
-        align-items: center;
-    }
-    .copy-code {
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0 5px;
-    }
-    .highlight {
-        position: relative;
-        /* 确保代码块容器本身不限制横向滚动 */
-        overflow-x: auto;
-    }
-    .highlight pre {
-        margin-bottom: 0;
-        /* 移除pre的默认滚动限制 */
-        overflow: visible;
-    }
-    .highlight table {
-        margin-bottom: 0;
-        display: block;
-        width: 100%;
-    }
-    .post-content pre code {
-        overflow-x: auto;
-        display: block; /* 让code成为块级元素，确保滚动容器有效 */
-    }
-    .highlight table td:nth-child(2) {
-        width: 100%; /* 确保代码列占满剩余宽度 */
-    }
-</style>
-
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const codeBlocks = document.querySelectorAll('.highlight');
-        
-        codeBlocks.forEach((block) => {
-            const pre = block.querySelector('pre');
-            const code = pre.querySelector('code');
-            // 定义codeblock变量，用于新的复制逻辑
-            const codeblock = block;
-
-            // Determine if a toolbar is needed
-            let toolbarNeeded = false;
-            if ({{ .Param "ShowMacDots" }} || {{ .Param "ShowCodeLang" }}) {
-                toolbarNeeded = true;
-            }
-
-            if (toolbarNeeded) {
-                const toolbar = document.createElement('div');
-                toolbar.classList.add('code-toolbar');
-                block.insertBefore(toolbar, block.firstChild);
-
-                const leftGroup = document.createElement('div');
-                leftGroup.classList.add('toolbar-group');
-                toolbar.appendChild(leftGroup);
-
-                const rightGroup = document.createElement('div');
-                rightGroup.classList.add('toolbar-group');
-                toolbar.appendChild(rightGroup);
-
-                if ({{ .Param "ShowMacDots" }}) {
-                    const macDots = document.createElement('div');
-                    macDots.classList.add('mac-dots');
-                    leftGroup.appendChild(macDots);
-                }
-
-                if ({{ .Param "ShowCodeLang" }}) {
-                    let language = '';
-                    const possibleElements = [
-                        block,
-                        block.querySelector('code'),
-                        block.querySelector('pre > code'),
-                        block.querySelector('pre'),
-                        block.querySelector('td:nth-child(2) code')
-                    ];
-
-                    for (const element of possibleElements) {
-                        if (element && element.className) {
-                            const elementLanguageClass = element.className.split(' ').find(cls => cls.startsWith('language-'));
-                            if (elementLanguageClass) {
-                                language = elementLanguageClass.replace('language-', '');
-                                break;
-                            }
-                        }
-                    }
-
-                    if (language) {
-                        const langLabel = document.createElement('div');
-                        langLabel.classList.add('lang-label');
-                        langLabel.textContent = language;
-                        toolbar.insertBefore(langLabel, rightGroup);
-                    }
-                }
-
-                if ({{ .Param "ShowCodeCopyButtons" }}) {
-                    const copyButton = document.createElement('button');
-                    copyButton.classList.add('copy-code');
-                    copyButton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
-                    rightGroup.appendChild(copyButton);
-
-                    copyButton.addEventListener('click', () => {
-                        if ('clipboard' in navigator) {
-                            // 获取所有span元素
-                            let spans = codeblock.getElementsByTagName("span");
-                            let content = "";
-                            // 遍历所有span，只拼接class为"cl"的元素内容
-                            for (let i = 0; i < spans.length; ++i) {
-                                // 检查当前span是否包含class="cl"
-                                if (spans[i].classList.contains('cl')) {
-                                    content += spans[i].textContent;
-                                }
-                            }
-                            navigator.clipboard.writeText(content);
-                            copyingDone();
-                            return;
-                        }
-
-                        // 保留原有的备选复制方案
-                        let textToCopy = code.textContent;
-                        if (code.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
-                            textToCopy = Array.from(code.parentNode.parentNode.parentNode.querySelectorAll('td:nth-child(2)'))
-                                .map(td => td.textContent)
-                                .join('\n');
-                        }
-                        
-                        const textArea = document.createElement('textarea');
-                        textArea.value = textToCopy;
-                        document.body.appendChild(textArea);
-                        textArea.select();
-                        try {
-                            document.execCommand('copy');
-                            copyingDone();
-                        } catch (e) { };
-                        document.body.removeChild(textArea);
-                    });
-
-                    function copyingDone() {
-                        copyButton.innerHTML = '{{- i18n "code_copied" | default "copied!" }}';
-                        setTimeout(() => {
-                            copyButton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
-                        }, 2000);
-                    }
-                }
-            } else if ({{ .Param "ShowCodeCopyButtons" }}) {
-                const copyButton = document.createElement('button');
-                copyButton.classList.add('copy-code');
-                copyButton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
-                if (block.classList.contains("highlight")) {
-                    block.appendChild(copyButton);
-                } else if (block.parentNode.firstChild == block) {
-                    // td containing LineNos
-                } else if (code.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
-                    // table containing LineNos and code
-                    code.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copyButton);
-                } else {
-                    // code blocks not having highlight as parent class
-                    code.parentNode.appendChild(copyButton);
-                }
-
-                copyButton.addEventListener('click', () => {
-                    if ('clipboard' in navigator) {
-                        // 获取所有span元素
-                        let spans = codeblock.getElementsByTagName("span");
-                        let content = "";
-                        // 遍历所有span，只拼接class为"cl"的元素内容
-                        for (let i = 0; i < spans.length; ++i) {
-                            // 检查当前span是否包含class="cl"
-                            if (spans[i].classList.contains('cl')) {
-                                content += spans[i].textContent;
-                            }
-                        }
-                        navigator.clipboard.writeText(content);
-                        copyingDone();
-                        return;
-                    }
-
-                    // 保留原有的备选复制方案
-                    let textToCopy = code.textContent;
-                    if (code.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
-                        textToCopy = Array.from(code.parentNode.parentNode.parentNode.querySelectorAll('td:nth-child(2)'))
-                            .map(td => td.textContent)
-                            .join('\n');
-                    }
-                    
-                    const textArea = document.createElement('textarea');
-                    textArea.value = textToCopy;
-                    document.body.appendChild(textArea);
-                    textArea.select();
-                    try {
-                        document.execCommand('copy');
-                        copyingDone();
-                    } catch (e) { };
-                    document.body.removeChild(textArea);
-                });
-
-                function copyingDone() {
-                    copyButton.innerHTML = '{{- i18n "code_copied" | default "copied!" }}';
-                    setTimeout(() => {
-                        copyButton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
-                    }, 2000);
-                }
-            }
-        });
-    });
-</script>
+{{- if and .IsPage (not (in (slice "archives" "search" "links") .Layout)) (or (.Param "ShowCodeCopyButtons") (.Param "ShowMacDots") (.Param "ShowCodeLang")) }}
+<template id="code-toolbar-template" data-show-language="{{ if .Param "ShowCodeLang" }}true{{ end }}">
+    <div class="code-toolbar">
+        <div class="toolbar-group">
+            {{- if .Param "ShowMacDots" }}<span class="mac-dots" aria-hidden="true"></span>{{ end }}
+        </div>
+        <span class="lang-label"></span>
+        <div class="toolbar-group">
+            {{- if .Param "ShowCodeCopyButtons" }}
+            <button type="button" class="copy-code" aria-label="{{ i18n "code_copy" | default "Copy" }}">
+                <span class="copy-code__icon" aria-hidden="true">
+                    <svg class="copy-code__idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                        <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                    </svg>
+                    <svg class="copy-code__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 12 4 4L19 6" pathLength="1"></path>
+                    </svg>
+                    <svg class="copy-code__error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M12 5v9m0 4v1"></path>
+                    </svg>
+                </span>
+                <span class="copy-code__labels" aria-hidden="true">
+                    <span class="copy-code__idle">{{ i18n "code_copy" | default "Copy" }}</span>
+                    <span class="copy-code__check">{{ i18n "code_copied" | default "Copied" }}</span>
+                    <span class="copy-code__error">{{ i18n "code_copy_failed" | default "Copy failed" }}</span>
+                </span>
+            </button>
+            {{- end }}
+        </div>
+    </div>
+</template>
+{{- if .Param "ShowCodeCopyButtons" }}
+<span id="code-copy-status" class="article-control-status" role="status"></span>
 {{- end }}
+{{- end }}
+
+{{- $controls := resources.Get "js/article-controls.js" | minify | fingerprint }}
+<script defer src="{{ $controls.RelPermalink }}" integrity="{{ $controls.Data.Integrity }}"></script>

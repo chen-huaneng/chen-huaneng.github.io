@@ -35,5 +35,20 @@
 - id: code_copied
   translation: "已复制！"
 
+- id: code_copy_failed
+  translation: "复制失败"
+
+- id: back_to_top
+  translation: "回到顶部"
+
+- id: live_photo_play
+  translation: "播放实况照片"
+
+- id: live_photo_stop
+  translation: "停止播放实况照片"
+
+- id: live_photo_failed
+  translation: "实况片段无法播放"
+
 - id: new_tab
   translation: "在新标签页打开："

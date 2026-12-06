@@ -673,6 +673,48 @@ $$
 
 {{< figure src="test2.webp" title="绘梨衣" caption="Sakura & 绘梨衣 の Rilakkuma" >}}
 
+### 实况照片
+
+用 `live-photo` 短代码将一张静态照片和一段短片配在一起。页面打开后先显示封面，读者操作后才加载视频。
+
+#### 播放示例
+
+把鼠标移到图片上，或在触屏上按住图片，可以静音预览。移开鼠标或松手会恢复封面。点击或轻触 **LIVE** 可播放完整片段，如果短片含有音轨，这种方式可以播放声音。再次按下 **LIVE** 或播放结束后，画面回到封面。键盘也可以用 Tab 聚焦 **LIVE**，再按 Enter 或空格播放。
+
+{{< live-photo src="test3.jpg" video="live-photo-demo.mp4" alt="《鬼刀》中的海琴烟" caption="使用文章现有图片制作的 3 秒动态示例" >}}
+
+上面的短片用原图制作了一个 3 秒的缩放效果。把封面和短片与文章的 `index.md` 放在同一目录，就可以直接用文件名引用。
+
+```text
+2025-08-22-test/
+├── index.md
+├── test3.jpg
+└── live-photo-demo.mp4
+```
+
+```markdown
+{{</* live-photo src="test3.jpg" video="live-photo-demo.mp4" alt="《鬼刀》中的海琴烟" caption="使用文章现有图片制作的 3 秒动态示例" */>}}
+```
+
+#### 短代码参数
+
+| 参数 | 是否必填 | 用途 |
+| --- | --- | --- |
+| `src` | 是 | 静态封面。可使用 JPG、PNG 或 WebP 等浏览器支持的图片。 |
+| `video` | 是 | 配套短片。建议使用 H.264 编码的 MP4，方便在不同浏览器中播放。 |
+| `alt` | 否 | 封面的替代文本，简要描述画面。省略时使用 `caption`，两者都省略时为空。 |
+| `caption` | 否 | 显示在照片下方的纯文本图注，省略时隐藏。 |
+
+`src` 和 `video` 也可以填写站点根路径或完整的 HTTPS 网址。例如，共用素材放在 `static/images/live/` 后，在短代码里引用 `/images/live/still.jpg` 和 `/images/live/motion.mp4`。使用外链时，浏览器会从对应网址加载文件。
+
+#### 从手机导出实况照片
+
+1. **iPhone**：在 Mac 的「照片」应用中选中实况照片，通过「文件 → 导出 → 导出未修改的原片」取得一张静态图和一段视频。如果得到的是 HEIC 和 MOV，可以将两份文件一起交给 PicForge 的「iOS 实况照片」工具，导出 JPG 和 MP4。[Apple 照片使用手册](https://support.apple.com/zh-cn/guide/photos/pht6e157c5f/mac)、[PicForge](https://picforge.de/)
+2. **Android**：如果相机将动态照片保存为内嵌视频的 JPG，把原始文件交给 PicForge 的「Android 动态照片」工具，可拆出静态图和 MP4。如果手机已经导出了两个独立文件，可以直接使用。[PicForge](https://picforge.de/)
+3. 将得到的封面和短片放进文章目录，把文件名填入 `src` 和 `video`。两份素材最好使用相同的画面比例，否则播放时视频可能被裁切。
+
+浏览器启用「减少动态效果」时，鼠标悬停会保留静态封面，仍可主动点击 **LIVE** 播放。浏览器无法播放短片或 JavaScript 被禁用时，照片仍可作为静态图查看。
+
 ### 嵌入 PDF
 
 PDF 是根据相对于 Hugo 根目录解析的，比如放在 `/static/pdf/` 文件夹则 `src="/pdf/test.pdf"`，如果是放在 `/content/posts/2025/2025-08-22-test/` 文件夹则 `src="/posts/2025/2025-08-22-test/test.pdf"`

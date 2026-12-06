@@ -1,0 +1,38 @@
+{{- if not .IsNamedParams -}}
+  {{- errorf "live-photo requires named src and video parameters: %s" .Position -}}
+{{- else if not (and (.Get "src") (.Get "video")) -}}
+  {{- errorf "live-photo requires src and video: %s" .Position -}}
+{{- else -}}
+  {{- $src := .Get "src" -}}
+  {{- $video := .Get "video" -}}
+  {{- $image := .Page.Resources.Get (strings.TrimPrefix "./" $src) -}}
+  {{- with $image -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+  {{- with .Page.Resources.Get (strings.TrimPrefix "./" $video) -}}
+    {{- $video = .RelPermalink -}}
+  {{- end -}}
+  {{- $play := i18n "live_photo_play" | default "Play Live Photo" -}}
+  {{- $stop := i18n "live_photo_stop" | default "Stop Live Photo" -}}
+  {{- $hasDimensions := and $image (in (slice "jpeg" "png" "webp" "gif" "bmp" "tiff") $image.MediaType.SubType) -}}
+  <figure class="post-figure live-photo" data-live-photo{{ if $hasDimensions }} style="--live-photo-width:{{ $image.Width }}px"{{ end }}>
+    <div class="live-photo__frame">
+      <img src="{{ $src }}" alt="{{ .Get "alt" | default (.Get "caption") | default "" }}" loading="lazy" decoding="async" draggable="false"
+        {{- if $hasDimensions }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}>
+      <video data-src="{{ $video }}" preload="none" playsinline muted aria-hidden="true"></video>
+      <button class="live-photo__badge" type="button" aria-label="{{ $play }}" aria-pressed="false"
+              data-play="{{ $play }}" data-stop="{{ $stop }}" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <circle cx="12" cy="12" r="6.5"></circle>
+          <circle cx="12" cy="12" r="10" stroke-dasharray="2.2 2.1"></circle>
+        </svg>
+        <span aria-hidden="true">LIVE</span>
+      </button>
+    </div>
+    {{- with .Get "caption" }}
+    <figcaption class="post-figure__caption">{{ . }}</figcaption>
+    {{- end }}
+    <span class="live-photo__status" role="status" data-error="{{ i18n "live_photo_failed" | default "Live Photo playback unavailable" }}"></span>
+  </figure>
+{{- end -}}
