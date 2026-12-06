@@ -49,3 +49,5 @@ config.secret.json
 /yarn-error.log
 /build/
 /dist/
+/desktop/blog-studio-deps-*/
+/desktop/scripts/__pycache__/

@@ -39,6 +39,10 @@
 {{- end }}
 
 {{- /* Styles */}}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/wenkai-screen-1.530.0/critical.woff2" | relURL }}" crossorigin>
+{{- if and .IsPage (strings.Contains .Content "<code") }}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/maple-mono-nf-cn-7.9/latin.woff2" | relURL }}" crossorigin>
+{{- end }}
 
 {{- /* includes */}}
 {{- $includes := slice }}

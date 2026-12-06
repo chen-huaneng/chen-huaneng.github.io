@@ -16,5 +16,5 @@ thumbnailHoverEffect="enlarge"
 showExif=false 
 previewType="blur" 
 embedPreview=true 
-loadJQuery=false 
+loadJQuery=true
 >}}

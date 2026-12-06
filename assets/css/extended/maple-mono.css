@@ -1,0 +1,307 @@
+/* Maple Mono NF CN 7.9 Regular. See the accompanying OFL. */
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+0, U+D, U+20-7E, U+A0-AC, U+AE-17F, U+18F-190, U+192, U+19B, U+1A0-1A1, U+1AF-1B0, U+1CD-1D4, U+1D6, U+1D8, U+1DA, U+1DC, U+1E6-1E7, U+1EA-1EB, U+1F4-1F5, U+1FC-1FF, U+218-21B, U+21E-21F, U+232-233, U+237;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/common.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+2500, U+2502, U+2514, U+251C, U+258E, U+279C, U+3001-3002, U+3010-3011, U+4E00, U+4E03, U+4E09-4E0B, U+4E0D, U+4E2A, U+4E2D, U+4E3A-4E3B, U+4E49, U+4E4B, U+4E5D, U+4E5F, U+4E86, U+4E8C, U+4E8E, U+4E94, U+4EA4, U+4EAD-4EAE, U+4EC5, U+4ED3, U+4ED6, U+4EE3-4EE5, U+4EF6, U+4EFD, U+4F18, U+4F3C, U+4F46, U+4F53, U+4F5C, U+4F60, U+4F7F, U+4F8B, U+4F9B, U+4FA7, U+4FDD, U+4FE1, U+4FEE, U+500D, U+5019, U+503C, U+5143, U+5149, U+5165, U+5168, U+516B, U+516D, U+5173, U+5176-5177, U+5185, U+518C, U+5199, U+51FA, U+51FD, U+5206, U+520A, U+5217, U+521B, U+5230, U+5236, U+524D, U+529F-52A1, U+52A8, U+5305, U+5316, U+5339-533A, U+5341, U+5355, U+535A, U+539F, U+53BB, U+53C2, U+53CA, U+53D1, U+53D6, U+53D8, U+53E3, U+53EA, U+53EF-53F0, U+53F3, U+53F7, U+5408, U+540C-540E, U+5411, U+5426, U+542B, U+542F, U+547D, U+548C, U+552F, U+56DB, U+56DE, U+56F4, U+56FE, U+5728, U+5730, U+5750, U+5757, U+5760, U+578B, U+57DF, U+57FA, U+5883, U+5904, U+5907, U+590D, U+5927, U+597D, U+5982, U+59CB, U+5B50, U+5B57-5B58, U+5B66, U+5B89, U+5B8C, U+5B9A, U+5B9E, U+5BA2, U+5BB6, U+5BB9, U+5BC6, U+5BF8-5BF9, U+5C04, U+5C06, U+5C0F, U+5C31, U+5C3A, U+5C3D-5C3E, U+5C4F, U+5C55, U+5DE6, U+5E03, U+5E73-5E74, U+5E76, U+5E8F, U+5E93-5E94, U+5EA6-5EA7, U+5EFA, U+5F00, U+5F0F, U+5F15, U+5F52-5F53, U+5F55, U+5F62, U+5F84-5F85, U+5F97, U+5FEB, U+6001, U+6027, U+606F, U+610F, U+6210-6211, U+6216, U+624B, U+6253, U+6267, U+6269, U+627E, U+628A, U+62FC, U+6301, U+6307, U+6309, U+6362, U+636E, U+6377, U+6392, U+63A5, U+63A8, U+63D0, U+63D2, U+641C, U+652F, U+6539, U+653E, U+6548, U+6570, U+6574, U+6587, U+65B0, U+65B9, U+65E0, U+65E5, U+65F6, U+660E, U+6620, U+662F, U+663E, U+666E, U+667A, U+66F4, U+66FF-6700, U+6709, U+671F, U+672A, U+672C, U+672F, U+673A, U+6751, U+6761, U+6765, U+679C, U+67D0, U+67E5, U+6807, U+6838, U+683C, U+68C0, U+6A21, U+6B21, U+6B62-6B65, U+6BB5, U+6BCF, U+6BD4, U+6C42, U+6CA1, U+6CD5, U+6CE8, U+6D4B, U+6D77, U+6DFB, U+6E05, U+70B9, U+70DF, U+7136, U+7247-7248, U+72B6, U+732E, U+73AF-73B0, U+7406, U+751F, U+7528, U+753B, U+754C, U+7565, U+767B, U+767D, U+7684, U+76EE, U+76F4, U+76F8, U+770B, U+7801, U+7814, U+786E, U+793A, U+7981, U+79BB, U+79CD, U+79D2, U+79F0, U+79FB, U+7A0B, U+7A76, U+7A7A, U+7A97, U+7AE0, U+7AEF, U+7B14, U+7B26, U+7B2C, U+7B49, U+7B5B, U+7B97, U+7BA1, U+7BC7, U+7C7B, U+7CFB, U+7D22, U+7EB3, U+7EBF, U+7EC8, U+7ED3, U+7EDF, U+7F16, U+7F29, U+7F51, U+7F6E, U+8005, U+805A, U+80FD, U+811A, U+81EA, U+8272, U+8282, U+82B1, U+8303, U+83B7, U+83DC, U+843D, U+884C, U+8865, U+8868, U+88C5, U+8981, U+89C8, U+89E3, U+8BA1, U+8BA4, U+8BB0, U+8BBA, U+8BBE, U+8BCD, U+8BD5, U+8BED, U+8BEF, U+8BF4, U+8BF7, U+8BFB, U+8C03, U+8D8A, U+8DDD, U+8DEF, U+8DF3, U+8E2A, U+8F6C, U+8F7D, U+8F91, U+8F93, U+8FB9, U+8FC7, U+8FD0, U+8FD9, U+8FDB-8FDC, U+9001, U+9009, U+9012, U+901A, U+901F, U+90E8, U+914D, U+91CA, U+91CC-91CD, U+91CF, U+94FE, U+9519, U+952E, U+95EE, U+95F4, U+9646, U+9664, U+96C6, U+96EA, U+9700, U+9762, U+9875, U+9879, U+987E, U+9884, U+9898, U+989C, U+9996, U+9AA4, U+9AD8, U+9ED1, U+9ED8, U+9F50, U+FF01, U+FF08-FF09, U+FF0C, U+FF1A;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-01.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+251-252, U+254, U+258-259, U+25B-25C, U+261, U+26A, U+279, U+283, U+28A, U+28C, U+292, U+2B0, U+2B9-2BA, U+2BC, U+2C6-2C9, U+2CC, U+2D0-2D1, U+2D8-2DD, U+2F3, U+2F7, U+300-304, U+306-30C, U+30F, U+312, U+31B, U+323, U+325-328, U+336-338, U+374-375, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CF, U+3D5-3D7, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-493, U+496-497, U+49A-49B, U+4A2-4A3, U+4AE-4B3, U+4B6-4B7, U+4BA-4BB, U+4D4-4D5, U+4D8-4D9, U+4DC-4DF, U+4E4-4E9, U+4F4-4F5, U+4FD, U+4FF, U+AEA, U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+2001, U+200B, U+2010, U+2013-2014, U+2016, U+2018-2024, U+2026-2027, U+2030, U+2032-2034, U+2039-203A, U+203C-203F, U+2044-2046, U+204F, U+2070-2071, U+2074-2089, U+20A3, U+20A6, U+20A9, U+20AB-20AC, U+20B9-20BA, U+20BD, U+20BF, U+2103, U+2109, U+2113, U+2116, U+2122, U+212E, U+2140, U+2160-216B, U+2170-217B, U+218A-218B, U+2190-2199, U+219D-219E, U+21A0, U+21A2-21A7, U+21A9-21AA, U+21AD, U+21B0-21B3, U+21BE, U+21C4, U+21C6, U+21C9, U+21D0-21D4, U+21DA-21DB, U+21DE-21DF, U+21E4-21EA, U+2200, U+2202-2205, U+2208-220D, U+220F-2212, U+2215, U+2219-221A, U+221E, U+2223, U+2227-222B, U+2234-2236, U+2248, U+2260, U+2264-2265, U+2282-2285, U+2295-2299, U+22C0-22C3, U+2302, U+23BE-23BF, U+23CB-23CC, U+23FB-23FE, U+24BE, U+24E7, U+2501, U+2503-2513, U+2515-251B, U+251D-258D, U+258F-25A1, U+25AA-25AB, U+25B2-25CC, U+25CE-25CF, U+25D4-25D5, U+25E6-25EB, U+25EF, U+25F6, U+2610-2612, U+2630, U+2665, U+266D, U+266F, U+26A0-26A1, U+2713-2715, U+2717-2718, U+2736, U+276E-2771, U+2794, U+279D-279E, U+27C5-27C6, U+27DC, U+27E6-27EB, U+27F5-27F7, U+2800-28E1;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-02.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+28E2-28FF, U+2916, U+294A, U+2987-2988, U+2A00, U+2A05-2A06, U+2B58, U+3000, U+3003, U+3005-300F, U+3014-301C, U+3021-3029, U+3031-303B, U+3041-3096, U+3099-30FF, U+3105-312F, U+4E01-4E02, U+4E04-4E08, U+4E0C, U+4E0E-4E29, U+4E2B-4E2C, U+4E2E-4E39, U+4E3C-4E48, U+4E4A, U+4E4C-4E5C, U+4E5E, U+4E60-4E85, U+4E87-4E8B, U+4E8D, U+4E8F-4E93, U+4E95-4EA3, U+4EA5-4EAC, U+4EAF-4EC4, U+4EC6-4ED2, U+4ED4-4ED5, U+4ED7-4EE2, U+4EE6-4EF5, U+4EF7-4EFC, U+4EFE-4F17, U+4F19-4F3B, U+4F3D-4F45, U+4F47-4F52, U+4F54-4F5B, U+4F5D-4F5F, U+4F61-4F7E, U+4F80-4F8A, U+4F8C-4F9A, U+4F9C-4FA6, U+4FA8-4FDC, U+4FDE-4FE0, U+4FE2-4FED, U+4FEF-500C, U+500E-5018, U+501A-503B, U+503D-50F4;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-03.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+50F5-5142, U+5144-5148, U+514A-5164, U+5166-5167, U+5169-516A, U+516C, U+516E-5172, U+5174-5175, U+5178-5184, U+5186-518B, U+518D-5198, U+519A-51F9, U+51FB-51FC, U+51FE-5205, U+5207-5209, U+520B-5216, U+5218-521A, U+521C-522F, U+5231-5235, U+5237-524C, U+524E-529E, U+52A2-52A7, U+52A9-5304, U+5306-5315, U+5317-5338, U+533B-5340, U+5342-5354, U+5356-5359, U+535B-539E, U+53A0-53BA, U+53BC-53C1, U+53C3-53C9, U+53CB-53D0, U+53D2-53D5, U+53D7, U+53D9-53E2, U+53E4-53E9, U+53EB-53EE, U+53F1-53F2, U+53F4-53F6, U+53F8-5407, U+5409-540B, U+540F-5410, U+5412-5425, U+5427-542A, U+542C-542E, U+5430-547C, U+547E-548B, U+548D-552B;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-04.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+552C-552E, U+5530-56DA, U+56DC-56DD, U+56DF-56F3, U+56F5-56FD, U+56FF-5727, U+5729-572F, U+5731-574F, U+5751-5756, U+5758-575F, U+5761-578A, U+578C-57DE, U+57E0-57F9, U+57FB-5882, U+5884-5903, U+5905-5906, U+5908-590C, U+590E-5926, U+5928-593D;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-05.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+593E-597C, U+597E-5981, U+5983-59CA, U+59CC-5B4F, U+5B51-5B56, U+5B59-5B65, U+5B67-5B88, U+5B8A-5B8B, U+5B8D-5B99, U+5B9B-5B9D, U+5B9F-5BA1, U+5BA3-5BB5, U+5BB7-5BB8, U+5BBA-5BC5, U+5BC7-5BF7, U+5BFA-5C03, U+5C05, U+5C07-5C0E, U+5C10-5C30, U+5C32-5C39, U+5C3B-5C3C, U+5C3F-5C4E, U+5C50-5C54, U+5C56-5D57;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-06.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+5D58-5DE5, U+5DE7-5E02, U+5E04-5E72, U+5E75, U+5E77-5E8E, U+5E90-5E92, U+5E95-5EA5, U+5EA8-5EF9, U+5EFB-5EFF, U+5F01-5F0E, U+5F10-5F14, U+5F16-5F51, U+5F54, U+5F56-5F61, U+5F63-5F83, U+5F86-5F96, U+5F98-5FEA, U+5FEC-6000, U+6002-6026, U+6028-606E, U+6070-610E, U+6110-6171;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-07.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+6172-620F, U+6212-6215, U+6217-624A, U+624C-6252, U+6254-6266, U+6268, U+626A-627D, U+627F-6289, U+628B-62FB, U+62FD-6300, U+6302-6306, U+6308, U+630A-6361, U+6363-636D, U+636F-6376, U+6378-6391, U+6393-63A4, U+63A6-63A7, U+63A9-63CF, U+63D1, U+63D3-641B, U+641D-652E, U+6530-6538, U+653A-653D, U+653F-6547, U+6549-656F, U+6571-6573, U+6575-6586, U+6588-658E;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-08.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+658F-65AF, U+65B1-65B8, U+65BA-65DF, U+65E1-65E4, U+65E6-65F5, U+65F7-660D, U+660F-661F, U+6621-662E, U+6630-663D, U+663F-666D, U+666F-6679, U+667B-66F3, U+66F5-66FE, U+6701-6708, U+670A-671E, U+6720-6729, U+672B, U+672D-672E, U+6730-6739, U+673B-6750, U+6752-6760, U+6762-6764, U+6766-679B, U+679D-67CF, U+67D1-67E4, U+67E6-6806, U+6808-6837, U+6839-683B, U+683D-68BF, U+68C1-69AC;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-09.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+69AD-6A20, U+6A22-6B20, U+6B22-6B61, U+6B66-6BB4, U+6BB6-6BCE, U+6BD0-6BD3, U+6BD5-6C41, U+6C43-6CA0, U+6CA2-6CD4, U+6CD6-6CE7, U+6CE9-6D4A, U+6D4C-6D76, U+6D78-6DBB;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-10.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+6DBC-6DFA, U+6DFC-6E04, U+6E06-70B8, U+70BA-70DE, U+70E0-7135, U+7137-71C0;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-11.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+71C1-7246, U+7249-72B5, U+72B7-732D, U+732F-73AE, U+73B1-7405, U+7407-751E, U+7520-7527, U+7529-753A, U+753C-754B, U+754D-7564, U+7566-75CC;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-12.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+75CD-767A, U+767C, U+767E-7683, U+7685-76ED, U+76EF-76F3, U+76F5-76F7, U+76F9-770A, U+770C-7800, U+7802-7813, U+7815-786D, U+786F-7939, U+793B-7980, U+7982-79BA, U+79BC-79CC, U+79CE-79D1, U+79D3-79DB;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-13.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+79DC-79EF, U+79F1-79FA, U+79FC-7A0A, U+7A0C-7A75, U+7A77-7A79, U+7A7B-7A96, U+7A98-7ADF, U+7AE1-7AEE, U+7AF0-7B13, U+7B15-7B25, U+7B27-7B2B, U+7B2D-7B48, U+7B4A-7B5A, U+7B5C-7B96, U+7B98-7BA0, U+7BA2-7BC6, U+7BC8-7C7A, U+7C7C-7CFA, U+7CFC-7D21, U+7D23-7DEE;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-14.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+7DEF-7EB2, U+7EB4-7EBE, U+7EC0-7EC7, U+7EC9-7ED2, U+7ED4-7EDE, U+7EE0-7F15, U+7F17-7F28, U+7F2A-7F50, U+7F52-7F6D, U+7F6F-8004, U+8006-8059, U+805B-80FC, U+80FE-8119, U+811B-81E9, U+81EB-81FC;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-15.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+81FD-8271, U+8273-8281, U+8283-82B0, U+82B2-8302, U+8304-83B6, U+83B8-83DB, U+83DD-843C, U+843E-8603;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-16.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+8604-884B, U+884D-8864, U+8866-8867, U+8869-88C4, U+88C6-8980, U+8982-89C7, U+89C9-89E2, U+89E4-8A0A;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-17.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+8A0B-8BA0, U+8BA2-8BA3, U+8BA5-8BAF, U+8BB1-8BB9, U+8BBB-8BBD, U+8BBF-8BCC, U+8BCE-8BD4, U+8BD6-8BEC, U+8BEE, U+8BF0-8BF3, U+8BF5-8BF6, U+8BF8-8BFA, U+8BFC-8C02, U+8C04-8D89, U+8D8B-8DDC, U+8DDE-8DEE, U+8DF0-8DF2, U+8DF4-8E1B;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-18.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+8E1C-8E29, U+8E2B-8F6B, U+8F6D-8F7C, U+8F7E-8F90, U+8F92, U+8F94-8FB8, U+8FBA-8FC6, U+8FC8-8FCF, U+8FD1-8FD8, U+8FDA, U+8FDD-9000, U+9002-9008, U+900A-9011, U+9013-9019, U+901B-901E, U+9020-90E7, U+90E9-914C, U+914E-91C9, U+91CB, U+91CE, U+91D0-9231;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-19.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+9232-94FD, U+94FF-9518, U+951A-952D, U+952F-95ED, U+95EF-95F3, U+95F5-9636;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-20.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+9637-9645, U+9647-9663, U+9665-96C5, U+96C7-96E9, U+96EB-96FF, U+9701-9761, U+9763-9874, U+9876-9878, U+987A-987D, U+987F-9883, U+9885-9897, U+9899-989B, U+989D-9995, U+9997-9A43;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-21.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+9A44-9AA3, U+9AA5-9AD7, U+9AD9-9E45;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-22.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+9E46-9ED0, U+9ED2-9ED7, U+9ED9-9F4F, U+9F51-9FEF, U+E000-E00A, U+E0A0-E0A3, U+E0B0-E0C8, U+E0CA, U+E0CC-E0D2, U+E0D4, U+E0D6-E0D7, U+E200-E2A9, U+E300-E3E3, U+E5FA-E691;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-23.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+E692-E6B8, U+E700-E8EF, U+EA60-EA88, U+EA8A-EA8C, U+EA8F-EAC7, U+EAC9, U+EACC-EAFA, U+EAFC-EB09, U+EB0B-EB4E, U+EB50-EC1E, U+ED00-ED32;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-24.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+ED33-EFCE, U+F000-F163;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-25.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F164-F381, U+F400-F533, U+FE62, U+FEFF, U+FF0E, U+FF1B, U+FF1F, U+FF3B, U+FF3D, U+FF5B-FF5E, U+FFE0-FFE1, U+FFE5, U+FFEE, U+FFFD, U+1F850-1F859, U+F0001-F0094;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-26.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F0095-F0387, U+F0389-F043C, U+F043E-F0496;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-27.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F0497-F0508, U+F050A-F05FB, U+F05FD-F0764, U+F0767-F089A;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-28.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F089B-F08CF, U+F08D1-F0B38, U+F0B3A-F0C9C;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-29.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F0C9D, U+F0CA0-F1087, U+F1089-F108B, U+F108D-F1090, U+F1092-F10A1;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-30.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F10A2-F13A5, U+F13A7-F14A2;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-31.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F14A3-F189F, U+F18A1-F18A3;
+}
+
+@font-face {
+    font-family: "Maple Mono NF CN";
+    src: url("../../fonts/maple-mono-nf-cn-7.9/extra-32.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: fallback;
+    unicode-range: U+F18A4-F18EF, U+F18F1-F1AF0;
+}

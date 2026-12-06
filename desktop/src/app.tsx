@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, Package, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, X } from 'lucide-react'
 import { collectionIcons, collectionNames, RecordsView } from './collections'
 import { collections, type Appearance, type Collection, type GitState, type Photo, type Post, type Preview, type RecordSnapshot, type ScriptKind, type ScriptRequest, type ScriptTasks, type Studio } from './shared'
 import { ScriptDialog } from './script-dialog'
 import { PhotosView, PostsView, GitView } from './views'
+import { DependenciesView } from './dependencies-view'
 import { asset, Empty, errorText, Modal, OutputDetails, Picture } from './ui'
 import './style.css'
 
@@ -16,6 +17,7 @@ const sections = {
   home: { label: '概览', icon: LayoutDashboard }, posts: { label: '文章', icon: NotebookPen },
   books: { label: '书架', icon: collectionIcons.books }, movies: { label: '影视', icon: collectionIcons.movies }, games: { label: '游戏', icon: collectionIcons.games },
   photos: { label: '时光胶囊', icon: Images }, git: { label: 'Git 与发布', icon: GitBranch },
+  dependencies: { label: '依赖更新', icon: Package },
 }
 type Page = keyof typeof sections
 const mediaNames: Collection[] = ['books', 'movies', 'games']
@@ -197,7 +199,7 @@ function App() {
     <aside className="sidebar" id="studio-sidebar" hidden={!sidebarOpen}>
       <div className="sidebar-header"><button className="brand" onClick={() => navigate('home')}><img className="brand-mark" src="./studio-icon.png" alt="" /><strong>Blog Studio</strong></button></div>
       <div className="sidebar-content">
-        <nav aria-label="工作区"><div className="nav-heading">工作区</div>{sidebarLink('home')}{sidebarLink('posts')}<div className="nav-heading">资料库</div>{mediaNames.map(sidebarLink)}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('git')}</nav>
+        <nav aria-label="工作区"><div className="nav-heading">工作区</div>{sidebarLink('home')}{sidebarLink('posts')}<div className="nav-heading">资料库</div>{mediaNames.map(sidebarLink)}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('dependencies')}{sidebarLink('git')}</nav>
       </div>
       <div className="sidebar-bottom"><span className="branch-icon"><GitBranch size={16} /></span><div><strong>Blog</strong><small title={info?.root}>{git?.branch || '本地工作区'}</small></div></div>
     </aside>
@@ -208,7 +210,7 @@ function App() {
           <span className="toolbar-title">{sections[page].label}</span>
         </div>
         <div className="top-actions">
-          {page !== 'home' && page !== 'git' && <button className="icon-button" aria-label="搜索当前页面" title="搜索当前页面" aria-keyshortcuts="Control+F Meta+F" onClick={focusSearch}><Search size={18} /></button>}
+          {page !== 'home' && page !== 'git' && page !== 'dependencies' && <button className="icon-button" aria-label="搜索当前页面" title="搜索当前页面" aria-keyshortcuts="Control+F Meta+F" onClick={focusSearch}><Search size={18} /></button>}
           <button className="icon-button" aria-label={refreshing ? '正在刷新工作区' : '刷新工作区'} title="刷新工作区" disabled={refreshing} onClick={() => void refresh()}><RefreshCw className={refreshing ? 'spinning' : undefined} size={17} /></button>
           <div className="appearance-control" role="group" aria-label="外观">
             {appearanceOptions.map(option => {
@@ -268,6 +270,7 @@ function App() {
         {page === 'posts' && <PostsView api={api} posts={posts} reload={async () => { await Promise.all([reloadPosts(), reloadGit()]) }} run={run} openPreview={route => void openPreview(route)} typora={info?.typora ?? false} creating={creatingPost} setCreating={setCreatingPost} />}
         {page === 'photos' && <PhotosView api={api} photos={photos} reload={async () => { await Promise.all([reloadPhotos(), reloadGit()]) }} notify={notify} />}
         {page === 'git' && <GitView api={api} git={git} reload={reloadGit} reloadWorkspace={refresh} />}
+        {page === 'dependencies' && <DependenciesView api={api} reloadGit={reloadGit} />}
         </div>
       </main>
     </div>

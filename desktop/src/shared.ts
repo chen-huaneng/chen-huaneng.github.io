@@ -36,6 +36,22 @@ export type ScriptRequest = { kind: 'games'; ids: string[] }
 export type ScriptKind = ScriptRequest['kind']
 export type ScriptTask = { id: number; phase: 'running' | 'finished' | 'failed'; output: string; log: string }
 export type ScriptTasks = Partial<Record<ScriptKind, ScriptTask>>
+export type DependencyRow = {
+  id: string
+  name: string
+  group: string
+  source: string
+  current?: string
+  latest?: string | null
+  target?: string | null
+  crossTarget?: string | null
+  note?: string
+  error?: string
+}
+export type DependencyUpdate =
+  | { kind: 'sync' }
+  | { kind: 'version'; id: string; current: string; target: string; allowMajor?: boolean }
+export type DependencyTask = DependencyUpdate & { run: number; phase: 'running' | 'finished' | 'failed'; log: string }
 export type DoubanCollection = 'books' | 'movies'
 export type DoubanPreview = { token: string; items: RecordData[]; updates: { index: number; item: RecordData; status: string }[]; missing: { index: number; item: RecordData }[]; canDetectMissing: boolean; privateCount: number; incomplete: number }
 
@@ -50,6 +66,10 @@ export interface Studio {
   editRecord(collection: Collection, edit: RecordEdit): Promise<RecordSnapshot>
   scriptTasks(): Promise<ScriptTasks>
   startScript(request: ScriptRequest): Promise<ScriptTask>
+  dependencies(online: boolean): Promise<DependencyRow[]>
+  dependencyTask(): Promise<DependencyTask | null>
+  updateDependency(request: DependencyUpdate): Promise<DependencyTask>
+  openDependencySource(url: string): Promise<void>
   previewDouban(collection: DoubanCollection, cookie: string): Promise<DoubanPreview>
   importDouban(collection: DoubanCollection, token: string, removals: number[]): Promise<RecordSnapshot>
   photos(): Promise<Photo[]>

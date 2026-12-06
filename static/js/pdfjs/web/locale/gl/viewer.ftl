@@ -112,14 +112,6 @@ pdfjs-document-properties-size-kb = { NUMBER($kb, maximumSignificantDigits: 3) }
 #   $mb (Number) - the PDF file size in megabytes
 #   $b (Number) - the PDF file size in bytes
 pdfjs-document-properties-size-mb = { NUMBER($mb, maximumSignificantDigits: 3) } MB ({ $b } bytes)
-# Variables:
-#   $size_kb (Number) - the PDF file size in kilobytes
-#   $size_b (Number) - the PDF file size in bytes
-pdfjs-document-properties-kb = { $size_kb } KB ({ $size_b } bytes)
-# Variables:
-#   $size_mb (Number) - the PDF file size in megabytes
-#   $size_b (Number) - the PDF file size in bytes
-pdfjs-document-properties-mb = { $size_mb } MB ({ $size_b } bytes)
 pdfjs-document-properties-title = Título:
 pdfjs-document-properties-author = Autor:
 pdfjs-document-properties-subject = Asunto:
@@ -129,10 +121,6 @@ pdfjs-document-properties-modification-date = Data de modificación:
 # Variables:
 #   $dateObj (Date) - the creation/modification date and time of the PDF file
 pdfjs-document-properties-date-time-string = { DATETIME($dateObj, dateStyle: "short", timeStyle: "medium") }
-# Variables:
-#   $date (Date) - the creation/modification date of the PDF file
-#   $time (Time) - the creation/modification time of the PDF file
-pdfjs-document-properties-date-string = { $date }, { $time }
 pdfjs-document-properties-creator = Creado por:
 pdfjs-document-properties-producer = Xenerador do PDF:
 pdfjs-document-properties-version = Versión de PDF:
@@ -178,23 +166,6 @@ pdfjs-printing-not-ready = Aviso: O PDF non se cargou completamente para imprimi
 
 ## Tooltips and alt text for side panel toolbar buttons
 
-pdfjs-toggle-sidebar-button =
-    .title = Amosar/agochar a barra lateral
-pdfjs-toggle-sidebar-notification-button =
-    .title = Alternar barra lateral (o documento contén esquema/anexos/capas)
-pdfjs-toggle-sidebar-button-label = Amosar/agochar a barra lateral
-pdfjs-document-outline-button =
-    .title = Amosar a estrutura do documento (dobre clic para expandir/contraer todos os elementos)
-pdfjs-document-outline-button-label = Estrutura do documento
-pdfjs-attachments-button =
-    .title = Amosar anexos
-pdfjs-attachments-button-label = Anexos
-pdfjs-layers-button =
-    .title = Mostrar capas (prema dúas veces para restaurar todas as capas o estado predeterminado)
-pdfjs-layers-button-label = Capas
-pdfjs-thumbs-button =
-    .title = Amosar miniaturas
-pdfjs-thumbs-button-label = Miniaturas
 pdfjs-current-outline-item-button =
     .title = Atopar o elemento delimitado actualmente
 pdfjs-current-outline-item-button-label = Elemento delimitado actualmente
@@ -207,18 +178,14 @@ pdfjs-additional-layers = Capas adicionais
 
 # Variables:
 #   $page (Number) - the page number
-pdfjs-thumb-page-title =
-    .title = Páxina { $page }
-# Variables:
-#   $page (Number) - the page number
 pdfjs-thumb-page-canvas =
     .aria-label = Miniatura da páxina { $page }
 
 ## Find panel button title and messages
 
 pdfjs-find-input =
-    .title = Atopar
     .placeholder = Atopar no documento…
+    .title = Atopar
 pdfjs-find-previous-button =
     .title = Atopar a anterior aparición da frase
 pdfjs-find-previous-button-label = Anterior
@@ -275,10 +242,6 @@ pdfjs-rendering-error = Produciuse un erro ao representar a páxina.
 
 ## Annotations
 
-# Variables:
-#   $date (Date) - the modification date of the annotation
-#   $time (Time) - the modification time of the annotation
-pdfjs-annotation-date-string = { $date }, { $time }
 # .alt: This is used as a tooltip.
 # Variables:
 #   $type (String) - an annotation type from a list defined in the PDF spec
@@ -313,8 +276,8 @@ pdfjs-editor-highlight-button =
     .title = Destacar
 pdfjs-editor-highlight-button-label = Destacar
 pdfjs-highlight-floating-button1 =
-    .title = Destacar
     .aria-label = Destacar
+    .title = Destacar
 pdfjs-highlight-floating-button-label = Destacar
 pdfjs-editor-signature-button =
     .title = Engadir sinatura
@@ -378,20 +341,12 @@ pdfjs-editor-add-saved-signature-button =
 pdfjs-free-text2 =
     .aria-label = Editor de texto
     .default-content = Empeza a escribir...
-pdfjs-free-text =
-    .aria-label = Editor de texto
-pdfjs-free-text-default-content = Comezar a teclear…
-pdfjs-ink =
-    .aria-label = Editor de debuxos
-pdfjs-ink-canvas =
-    .aria-label = Imaxe creada por unha usuaria
 
 ## Alt-text dialog
 
 pdfjs-editor-alt-text-button-label = Texto alternativo
 pdfjs-editor-alt-text-edit-button =
     .aria-label = Editar o texto alternativo
-pdfjs-editor-alt-text-edit-button-label = Editar o texto alternativo
 pdfjs-editor-alt-text-dialog-label = Escoller unha opción
 pdfjs-editor-alt-text-dialog-description = O texto alternativo (texto alt) axuda cando as persoas non poden ver a imaxe ou cando non se carga.
 pdfjs-editor-alt-text-add-description-label = Engadir unha descrición
@@ -411,14 +366,6 @@ pdfjs-editor-alt-text-button =
 ## Editor resizers
 ## This is used in an aria label to help to understand the role of the resizer.
 
-pdfjs-editor-resizer-label-top-left = Esquina superior esquerda: cambia o tamaño
-pdfjs-editor-resizer-label-top-middle = Medio superior: cambia o tamaño
-pdfjs-editor-resizer-label-top-right = Esquina superior dereita: cambia o tamaño
-pdfjs-editor-resizer-label-middle-right = Medio dereito: cambia o tamaño
-pdfjs-editor-resizer-label-bottom-right = Esquina inferior dereita: cambia o tamaño
-pdfjs-editor-resizer-label-bottom-middle = Abaixo medio: cambia o tamaño
-pdfjs-editor-resizer-label-bottom-left = Esquina inferior esquerda: cambia o tamaño
-pdfjs-editor-resizer-label-middle-left = Medio esquerdo: cambia o tamaño
 pdfjs-editor-resizer-top-left =
     .aria-label = Esquina superior esquerda: cambia o tamaño
 pdfjs-editor-resizer-top-middle =
@@ -512,17 +459,18 @@ pdfjs-editor-alt-text-settings-dialog-label = Configuración do texto alternativ
 pdfjs-editor-alt-text-settings-automatic-title = Texto alternativo automático
 pdfjs-editor-alt-text-settings-create-model-button-label = Crear texto alternativo automaticamente
 pdfjs-editor-alt-text-settings-create-model-description = Suxire descricións para axudar ás persoas que non poden ver a imaxe ou cando a imaxe non se carga.
-# Variables:
-#   $totalSize (Number) - the total size (in MB) of the AI model.
-pdfjs-editor-alt-text-settings-download-model-label = Modelo de IA de texto alternativo ({ $totalSize } MB)
-pdfjs-editor-alt-text-settings-ai-model-description = Funciona localmente no teu dispositivo para que os teus datos se manteñan privados. Necesario para o texto alternativo automático.
-pdfjs-editor-alt-text-settings-delete-model-button = Eliminar
-pdfjs-editor-alt-text-settings-download-model-button = Descargar
-pdfjs-editor-alt-text-settings-downloading-model-button = Descargando…
 pdfjs-editor-alt-text-settings-editor-title = Editor de texto alternativo
 pdfjs-editor-alt-text-settings-show-dialog-button-label = Mostrar o editor de texto alternativo inmediatamente ao engadir unha imaxe
 pdfjs-editor-alt-text-settings-show-dialog-description = Axúdache a asegurarte de que todas as túas imaxes teñan texto alternativo.
 pdfjs-editor-alt-text-settings-close-button = Pechar
+
+## Accessibility labels (announced by screen readers) for objects added to the editor.
+
+pdfjs-editor-highlight-added-alert = Resaltado engadido
+pdfjs-editor-freetext-added-alert = Texto engadido
+pdfjs-editor-ink-added-alert = Debuxo engadido
+pdfjs-editor-stamp-added-alert = Imaxe engadida
+pdfjs-editor-signature-added-alert = Sinatura engadida
 
 ## "Annotations removed" bar
 
