@@ -2,15 +2,15 @@ import { app, BrowserWindow, dialog, ipcMain, nativeImage, nativeTheme, protocol
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
-import { copyFile, link, readdir, stat, unlink } from 'node:fs/promises'
+import { copyFile, link, lstat, readdir, stat, unlink } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import path from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import { promisify } from 'node:util'
 import { allPosts, syncRecords, exists, imageExtensions, inside, postInfo, records, updatePost } from './content'
 import { compareDouban, doubanInterests } from './douban'
-import { RepositoryScripts } from './scripts'
-import { collections, defaultCommitMessage, type DoubanCollection, type DoubanPreview, type GitState, type Preview, type Studio } from './shared'
+import { findPython, RepositoryScripts } from './scripts'
+import { canDiscard, canStage, collections, defaultCommitMessage, isStaged, type DoubanCollection, type DoubanPreview, type GitChange, type GitState, type Preview, type Studio } from './shared'
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'studio', privileges: { standard: true, secure: true } }])
 const root = path.resolve(app.getAppPath(), '..')
@@ -60,12 +60,13 @@ function write<T>(action: () => Promise<T>) {
   return operation
 }
 
-async function command(program: string, args: string[], timeout = 120_000) {
+async function command(program: string, args: string[], timeout = 120_000, acceptedExitCode?: number) {
   try {
     const { stdout, stderr } = await execute(program, args, { cwd: root, timeout, windowsHide: true, maxBuffer: 8 * 1024 * 1024 })
     return { stdout, stderr }
   } catch (error) {
-    const failure = error as Error & { stderr?: string; stdout?: string; code?: string }
+    const failure = error as Error & { stderr?: string; stdout?: string; code?: string | number }
+    if (acceptedExitCode !== undefined && failure.code === acceptedExitCode) return { stdout: failure.stdout ?? '', stderr: failure.stderr ?? '' }
     if (failure.code === 'ENOENT') throw new Error(`找不到 ${program}。请确认它已安装并加入 PATH。`)
     throw new Error(failure.stderr?.trim() || failure.stdout?.trim() || failure.message)
   }
@@ -92,19 +93,43 @@ async function gitState(): Promise<GitState> {
     command('git', ['status', '--porcelain=v2', '--branch', '-z', '--untracked-files=all', '--no-renames']),
     command('git', ['remote']),
   ])
-  const state: GitState = { branch: '', tracking: '', ahead: 0, behind: 0, remote: remotes.stdout.split(/\r?\n/).includes('origin'), changes: [] }
+  const state: GitState = { branch: '', tracking: '', ahead: 0, behind: 0, remote: remotes.stdout.split(/\r?\n/).includes('origin'), unborn: false, changes: [] }
+  const changes = new Map<string, GitChange>()
   for (const entry of stdout.split('\0')) {
+    if (entry === '# branch.oid (initial)') state.unborn = true
     if (entry.startsWith('# branch.head ')) state.branch = entry.slice(14)
     if (entry.startsWith('# branch.upstream ')) state.tracking = entry.slice(18)
     const counts = /^# branch\.ab \+(\d+) -(\d+)/.exec(entry)
     if (counts) [state.ahead, state.behind] = [Number(counts[1]), Number(counts[2])]
-    if (entry.startsWith('? ')) state.changes.push({ path: entry.slice(2), code: '??' })
-    const tracked = /^1 (\S+) (?:\S+ ){6}([\s\S]+)$/.exec(entry)
+    if (entry.startsWith('? ')) {
+      const file = entry.slice(2)
+      const tracked = changes.get(file)
+      changes.set(file, tracked ? { ...tracked, code: tracked.code[0] + '?' } : { path: file, code: '??' })
+    }
+    const tracked = /^1 (\S+) (\S+) (\S+) (\S+) (?:\S+ ){3}([\s\S]+)$/.exec(entry)
     const conflict = /^u (\S+) (?:\S+ ){8}([\s\S]+)$/.exec(entry)
-    if (tracked) state.changes.push({ code: tracked[1], path: tracked[2] })
-    if (conflict) state.changes.push({ code: 'UU', path: conflict[2] })
+    if (tracked) {
+      const [, code, flags, headMode, indexMode, file] = tracked
+      changes.set(file, { code, path: file, submodule: flags.startsWith('S') || headMode === '160000' || indexMode === '160000' })
+    }
+    if (conflict) changes.set(conflict[2], { code: 'UU', path: conflict[2] })
   }
+  state.changes = [...changes.values()]
   return state
+}
+
+function selectedGitChanges(state: GitState, paths: string[]) {
+  if (!Array.isArray(paths) || !paths.length) throw new Error('请先选择文件。')
+  const changes = new Map(state.changes.map(change => [change.path, change]))
+  return [...new Set(paths)].map(file => {
+    const change = changes.get(file)
+    if (!change) throw new Error('文件状态已变化，请刷新 Git 状态。')
+    return change
+  })
+}
+
+function gitOutput(result: { stdout: string; stderr: string }) {
+  return [result.stdout.trim(), result.stderr.trim()].filter(Boolean).join('\n')
 }
 
 function appendLog(message: string) {
@@ -234,7 +259,7 @@ const handlers: Studio = {
   },
   importPhotos: () => write(async () => {
     const result = await dialog.showOpenDialog(window, { properties: ['openFile', 'multiSelections'], filters: [{ name: '图片', extensions: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'bmp', 'tif', 'tiff'] }] })
-    const report = { imported: 0, skipped: [] as string[] }
+    const report: Awaited<ReturnType<Studio['importPhotos']>> = { imported: 0, skipped: [] }
     for (const file of result.filePaths) {
       const name = path.basename(file)
       try {
@@ -244,6 +269,15 @@ const handlers: Studio = {
       } catch (error) {
         const failure = error as NodeJS.ErrnoException
         report.skipped.push(`${name}（${failure.code === 'EEXIST' ? '同名文件已存在' : failure.message}）`)
+      }
+    }
+    if (report.imported) {
+      try {
+        const { program, prefix } = await findPython(root)
+        const { stdout } = await command(program, [...prefix, '-X', 'utf8', 'scripts/update-timecapsule.py'])
+        report.newDates = JSON.parse(stdout).newDates
+      } catch (error) {
+        report.footprintError = error instanceof Error ? error.message.split(/\r?\n/).at(-1) || error.message : String(error)
       }
     }
     return report
@@ -292,13 +326,92 @@ const handlers: Studio = {
     await shell.openExternal(url.href)
   },
   git: gitState,
+  gitFetch: () => write(async () => {
+    if (!(await gitState()).remote) throw new Error('请先配置 origin 远程仓库。')
+    return gitOutput(await command('git', ['fetch', 'origin'])) || '远程引用已是最新。'
+  }),
+  gitPull: () => write(async () => {
+    const state = await gitState()
+    if (!state.tracking) throw new Error('请先为当前分支设置跟踪分支。')
+    if (state.changes.some(change => change.code !== '??')) throw new Error('请先处理已跟踪文件的改动，再拉取远程更新。')
+    return gitOutput(await command('git', ['pull', '--ff-only', '--no-rebase', '--no-autostash']))
+  }),
+  gitHistory: async () => {
+    if ((await gitState()).unborn) return []
+    const { stdout } = await command('git', ['log', '-25', '--no-show-signature', '--date=short', '-z', '--format=%h%x00%ad%x00%an%x00%s', 'HEAD', '--'])
+    const fields = stdout.split('\0')
+    const commits = []
+    for (let index = 0; index + 3 < fields.length; index += 4) {
+      const [hash, date, author, subject] = fields.slice(index, index + 4)
+      commits.push({ hash, date, author, subject })
+    }
+    return commits
+  },
+  gitDiff: async file => {
+    const state = await gitState()
+    const [{ code }] = selectedGitChanges(state, [file])
+    const diffArgs = ['--no-ext-diff', '--no-textconv', '--no-color']
+    const [staged, unstaged] = await Promise.all([
+      isStaged({ code, path: file }) ? command('git', ['--literal-pathspecs', 'diff', '--cached', ...diffArgs, '--', file]) : undefined,
+      code[1] === '?' ? command('git', ['diff', '--no-index', ...diffArgs, '--', '/dev/null', path.resolve(root, file)], 120_000, 1)
+        : code[1] !== '.' ? command('git', ['--literal-pathspecs', 'diff', ...diffArgs, '--', file]) : undefined,
+    ])
+    return { staged: staged?.stdout ?? '', unstaged: unstaged?.stdout ?? '' }
+  },
+  gitStage: (paths, stage) => write(async () => {
+    if (typeof stage !== 'boolean') throw new Error('无效的暂存操作。')
+    const state = await gitState()
+    const changes = selectedGitChanges(state, paths)
+    if (!changes.every(stage ? canStage : isStaged)) throw new Error('暂存状态已变化，请刷新 Git 状态。')
+    const files = changes.map(change => change.path)
+    const args = stage ? ['add'] : state.unborn ? ['rm', '--cached', '-f'] : ['restore', '--staged']
+    await command('git', ['--literal-pathspecs', ...args, '--', ...files])
+    return stage ? `已暂存 ${files.length} 个文件。` : `已取消暂存 ${files.length} 个文件。`
+  }),
+  gitDiscard: requested => write(async () => {
+    if (!Array.isArray(requested)) throw new Error('请先选择文件。')
+    const expected = new Map(requested.map(change => [change.path, change.code]))
+    const changes = selectedGitChanges(await gitState(), [...expected.keys()])
+    if (!changes.every(change => canDiscard(change) && change.code === expected.get(change.path))) {
+      throw new Error('文件状态已变化，请刷新后重新确认。')
+    }
+    const tracked: string[] = []
+    const untracked: { file: string; local: string }[] = []
+    for (const { path: file, code } of changes) {
+      const local = path.resolve(root, file)
+      const info = await lstat(local).catch(error => {
+        if (error.code === 'ENOENT') return undefined
+        throw error
+      })
+      if (info?.isDirectory()) throw new Error(`路径现在是目录，请先手动处理：${file}`)
+      if (code[1] === '?') {
+        if (!info) throw new Error(`文件已移动或删除：${file}`)
+        const parent = path.dirname(file)
+        const directory = parent === '.' ? root : await inside(root, parent)
+        untracked.push({ file, local: path.join(directory, path.basename(file)) })
+      } else tracked.push(file)
+    }
+    if (tracked.length) await command('git', ['--literal-pathspecs', 'restore', '--worktree', '--no-recurse-submodules', '--', ...tracked])
+    let discarded = tracked.length
+    for (const { file, local } of untracked) {
+      try { await shell.trashItem(local) }
+      catch (failure) { throw new Error(`已丢弃 ${discarded} 个文件的改动，无法将 ${file} 移到回收站：${(failure as Error).message}`) }
+      discarded++
+    }
+    return `已丢弃 ${discarded} 个文件的工作区改动。`
+  }),
+  commitStaged: message => write(async () => {
+    const state = await gitState()
+    if (state.changes.some(change => change.code === 'UU')) throw new Error('请先解决合并冲突。')
+    if (!state.changes.some(isStaged)) throw new Error('暂存区没有待提交的改动。')
+    return gitOutput(await command('git', ['commit', '-m', message.trim() || defaultCommitMessage()]))
+  }),
   commit: (paths, message) => write(async () => {
     const state = await gitState()
-    const selected = [...new Set(paths)]
-    if (!selected.length) throw new Error('请选择要提交的文件。')
     if (state.changes.some(change => change.code === 'UU')) throw new Error('请先解决合并冲突。')
-    if (selected.some(file => !state.changes.some(change => change.path === file))) throw new Error('文件状态已变化，请刷新 Git 状态。')
-    const newFiles = selected.filter(file => state.changes.some(change => change.path === file && change.code === '??'))
+    const changes = selectedGitChanges(state, paths)
+    const selected = changes.map(change => change.path)
+    const newFiles = changes.filter(change => change.code[1] === '?').map(change => change.path)
     if (newFiles.length) await command('git', ['--literal-pathspecs', 'add', '--', ...newFiles])
     const result = await command('git', ['--literal-pathspecs', 'commit', '--only', '-m', message.trim() || defaultCommitMessage(), '--', ...selected])
     return result.stdout.trim()

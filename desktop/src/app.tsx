@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, X } from 'lucide-react'
 import { collectionIcons, collectionNames, RecordsView } from './collections'
@@ -33,6 +33,19 @@ function savedAppearance(): Appearance {
     if (saved === 'light' || saved === 'dark') return saved
   } catch { /* Storage may be unavailable. */ }
   return 'system'
+}
+
+function moveTitleSpotlight(event: PointerEvent<HTMLHeadingElement>) {
+  if (event.pointerType === 'touch') return
+  const title = event.currentTarget
+  const bounds = title.getBoundingClientRect()
+  title.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`)
+  title.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`)
+  title.dataset.spotlight = 'visible'
+}
+
+function hideTitleSpotlight(event: PointerEvent<HTMLHeadingElement>) {
+  delete event.currentTarget.dataset.spotlight
 }
 
 function App() {
@@ -216,7 +229,10 @@ function App() {
         {page === 'home' && <>
           <section className="writing-card">
             <div className="writing-copy">
-              <h1>博客工作台</h1>
+              <h1 className="writing-title" onPointerEnter={moveTitleSpotlight} onPointerMove={moveTitleSpotlight}
+                onPointerLeave={hideTitleSpotlight} onPointerCancel={hideTitleSpotlight}>
+                <span>博客工作台</span>
+              </h1>
               <p>写文章、管理收藏和照片、预览博客。</p>
               <button onClick={newPost} className="primary" aria-keyshortcuts="Control+N Meta+N"><Plus size={17} /> 新建文章</button>
             </div>
@@ -251,7 +267,7 @@ function App() {
           }} />}
         {page === 'posts' && <PostsView api={api} posts={posts} reload={async () => { await Promise.all([reloadPosts(), reloadGit()]) }} run={run} openPreview={route => void openPreview(route)} typora={info?.typora ?? false} creating={creatingPost} setCreating={setCreatingPost} />}
         {page === 'photos' && <PhotosView api={api} photos={photos} reload={async () => { await Promise.all([reloadPhotos(), reloadGit()]) }} notify={notify} />}
-        {page === 'git' && <GitView api={api} git={git} reload={reloadGit} />}
+        {page === 'git' && <GitView api={api} git={git} reload={reloadGit} reloadWorkspace={refresh} />}
         </div>
       </main>
     </div>

@@ -1,0 +1,49 @@
+{{- define "main" }}
+{{- $cities := hugo.Data.timecapsule }}
+<article>
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <section class="capsule-map" aria-labelledby="capsule-map-title">
+    <div class="capsule-map-header">
+      <h2 id="capsule-map-title">城市足迹</h2>
+      {{- with $cities }}<p>{{ len . }} 座城市</p>{{ end }}
+    </div>
+    {{- with $cities }}
+    <div class="capsule-map-frame">
+      <div id="capsule-map" class="capsule-map-canvas" role="region" aria-label="城市足迹地图" data-cities="{{ . | jsonify }}" hidden></div>
+      <button id="capsule-map-reset" class="capsule-map-reset" type="button" aria-controls="capsule-map" hidden>查看全部</button>
+      <details id="capsule-map-attribution" class="capsule-map-attribution" hidden>
+        <summary>地图来源</summary>
+        <div>
+          <a href="https://openfreemap.org/">OpenFreeMap</a> ·
+          <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> ·
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        </div>
+      </details>
+    </div>
+    <p id="capsule-map-status" class="capsule-map-status" role="status" hidden></p>
+    <details class="capsule-city-list">
+      <summary>城市与日期</summary>
+      <ul class="capsule-city-entries">
+        {{- range . }}
+        <li>
+          <strong>{{ .name }}</strong>
+          <div class="capsule-city-dates">
+            {{- range .dates }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+    </details>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" integrity="sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs=" crossorigin="anonymous"></script>
+    {{- $script := resources.Get "js/timecapsule-map.js" | js.Build (dict "minify" true) | fingerprint "sha256" }}
+    <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+    {{- else }}
+    <p class="capsule-map-status">还没有城市足迹记录。</p>
+    {{- end }}
+  </section>
+  <div class="post-content">{{ .Content }}</div>
+</article>
+{{- end }}

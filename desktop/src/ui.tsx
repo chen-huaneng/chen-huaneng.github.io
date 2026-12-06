@@ -56,7 +56,7 @@ export function Modal({ title, children, close, wide = false, busy = false, onKe
     event.preventDefault()
     if (!busy) close()
   }}>
-    <header><h2 id={titleId}>{title}</h2><button className="icon-button dialog-close" aria-label="关闭" title="关闭" disabled={busy} onClick={close}><X size={15} /></button></header>
+    <header><h2 id={titleId}>{title}</h2><button type="button" className="icon-button dialog-close" aria-label="关闭" title="关闭" disabled={busy} onClick={close}><X size={15} /></button></header>
     {children}
   </dialog>
 }

@@ -4,7 +4,7 @@
 
 - Git 用于克隆仓库和提交改动。PaperMod 通过 Git 子模块管理。
 - Hugo 和 Go 用于构建网站。时光胶囊的图库通过 Hugo Modules 加载。
-- Node.js 和 npm 用于运行 Blog Studio。Typora 可选，用来直接打开文章。下载 Steam 图片另需 Python 3。
+- Node.js 和 npm 用于运行 Blog Studio。Typora 可选，用来直接打开文章。下载 Steam 图片和自动同步城市足迹需要 Python 3.11 或更新版本。
 
 ```powershell
 git clone --recurse-submodules https://github.com/chen-huaneng/chen-huaneng.github.io.git Blog
@@ -42,6 +42,7 @@ npm.cmd start
 | `data/books.yaml`、`data/movies.yaml`、`data/games.yaml` | 书籍、影视和游戏记录。新增时可参考各文件开头的字段说明与现有条目。 |
 | `content/books/covers/`、`content/movies/posters/`、`content/games/covers/` | 书籍封面、影视海报和游戏图片。资源路径写在对应条目的 `cover` 或 `poster` 字段中。 |
 | `content/timecapsule/images/` | 时光胶囊照片。图库会读取该目录，按文件名倒序展示。 |
+| `data/timecapsule.json` | 城市足迹。每条记录包含城市名称、城市中心坐标和到访日期。 |
 | `hugo.yaml`、`layouts/`、`assets/` | 站点配置、模板和样式。`layouts/shortcodes/` 存放文章用的短代码。 |
 
 创建文章时，可以让 Hugo 使用仓库的 `post` 模板。在下面的示例中，把年份、日期和目录名换成自己的值。打开生成的 `index.md`，在顶部元数据中填写 `title` 并添加 `draft: true`。发布前再将 `draft` 改为 `false`。
@@ -49,6 +50,12 @@ npm.cmd start
 ```powershell
 hugo new content content/posts/2026/2026-12-06-my-post/index.md -k post
 ```
+
+### 更新城市足迹
+
+通过 Blog Studio 导入照片后，程序会自动读取 JPEG、PNG 和 WebP 的 EXIF GPS 与拍摄日期，将识别出的城市和日期合并到 `data/timecapsule.json`，同一城市同一天只记一次。把照片直接放进目录也可以，GitHub Pages 构建时会自动扫描。若要在命令行提前更新本地预览，可在仓库根目录运行 `python scripts/update-timecapsule.py`。
+
+没有 GPS 的照片仍会出现在图库，城市足迹会跳过该照片。缺少 EXIF 日期时，会尝试从文件名读取 `YYYYMMDD` 日期。境外地点、未能匹配城市或日期的照片可以手动补录 `data/timecapsule.json`。自动识别使用 [DataV GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector) 的行政区划，地图标记使用城市中心坐标。脚本在运行环境中读取照片，只向数据源请求行政区划文件。
 
 ## 预览与发布
 

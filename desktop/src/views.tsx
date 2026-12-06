@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, FilePenLine, FolderOpen, GitBranch, GitCommitHorizontal, Images, Pencil, Plus, Trash2, Upload } from 'lucide-react'
-import { defaultCommitMessage, type GitState, type Photo, type Post } from './shared'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Download, ExternalLink, FileDiff, FilePenLine, FolderOpen, GitBranch, GitCommitHorizontal, History, Images, Pencil, Plus, RefreshCw, Trash2, Upload } from 'lucide-react'
+import { canDiscard, canStage, defaultCommitMessage, isStaged, type GitChange, type GitCommit, type GitDiff, type GitState, type Photo, type Post } from './shared'
 import { asset, Empty, errorText, Modal, OutputDetails, Picture, SearchField } from './ui'
 
 type Api = Window['studio']
@@ -93,7 +93,12 @@ export function PhotosView({ api, photos, reload, notify }: { api: Api; photos: 
       const result = await api.importPhotos()
       if (result.imported || result.skipped.length) {
         await reload()
-        notify(`已导入 ${result.imported} 张${result.skipped.length ? `，跳过 ${result.skipped.length} 张：${result.skipped.join('、')}` : ''}`)
+        const imported = `已导入 ${result.imported} 张${result.skipped.length ? `，跳过 ${result.skipped.length} 张：${result.skipped.join('、')}` : ''}`
+        if (result.footprintError) {
+          notify(`${imported}。城市足迹同步失败：${result.footprintError}`, true)
+        } else {
+          notify(result.newDates === undefined ? imported : `${imported}，城市足迹新增 ${result.newDates} 条到访日期`)
+        }
       }
     } catch (failure) { notify(errorText(failure), true) }
     finally { setBusy(false) }
@@ -147,23 +152,54 @@ export function PhotosView({ api, photos, reload, notify }: { api: Api; photos: 
   </>
 }
 
-export function GitView({ api, git, reload }: { api: Api; git?: GitState; reload: () => Promise<void> }) {
+export function GitView({ api, git, reload, reloadWorkspace }: { api: Api; git?: GitState; reload: () => Promise<void>; reloadWorkspace: () => Promise<void> }) {
   const [selected, select] = useState<string[]>([])
   const [message, setMessage] = useState('')
   const [output, setOutput] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [confirmPush, setConfirmPush] = useState(false)
+  const [confirmDiscard, setConfirmDiscard] = useState<GitChange[] | null>(null)
+  const [history, setHistory] = useState<GitCommit[] | null>(null)
+  const [diff, setDiff] = useState<{ file: string; changes: GitDiff } | null>(null)
   const changes = git?.changes ?? []
-  const checked = selected.filter(file => changes.some(change => change.path === file))
+  const checked = changes.filter(change => selected.includes(change.path))
+  const stageable = checked.filter(canStage)
+  const discardable = checked.filter(canDiscard)
+  const staged = checked.filter(isStaged)
+  const stagedCount = changes.filter(isStaged).length
+  const conflicts = changes.some(change => change.code === 'UU')
+  const hasTrackedChanges = changes.some(change => change.code !== '??')
   const canPush = git?.branch === 'main' && git.remote
 
   async function perform(operation: () => Promise<string | void>) {
     setBusy(true)
     setError('')
+    setOutput('')
     try { const result = await operation(); if (result) setOutput(result) }
     catch (failure) { setError(errorText(failure)) }
     finally { setBusy(false) }
+  }
+
+  async function updateGit(operation: () => Promise<string>, refresh = reload) {
+    return perform(async () => {
+      try {
+        const result = await operation()
+        await refresh()
+        return result
+      } catch (failure) {
+        await refresh().catch(() => undefined)
+        throw failure
+      }
+    })
+  }
+
+  function commit(staged: boolean) {
+    void updateGit(async () => {
+      const result = staged ? await api.commitStaged(message) : await api.commit(checked.map(change => change.path), message)
+      select([]); setMessage('')
+      return result
+    })
   }
 
   return <>
@@ -173,27 +209,67 @@ export function GitView({ api, git, reload }: { api: Api; git?: GitState; reload
       <div className="panel"><span className="muted">待推送提交</span><strong>{git?.ahead ?? '—'}</strong><span className="muted">落后远程 {git?.behind ?? 0} 个提交</span></div>
       <div className="panel git-links"><button className="secondary" onClick={() => void perform(() => api.openSite('actions'))}>部署记录 <ExternalLink size={15} /></button><button className="secondary" onClick={() => void perform(() => api.openSite('live'))}>打开博客 <ExternalLink size={15} /></button></div>
     </div>
+    <div className="git-toolbar" aria-label="仓库操作">
+      <button className="secondary" disabled={!git?.remote || busy} onClick={() => void updateGit(api.gitFetch)}><RefreshCw size={16} /> 获取远程更新</button>
+      <button className="secondary" disabled={!git?.tracking || hasTrackedChanges || busy} title={hasTrackedChanges ? '处理已跟踪文件的改动后可拉取' : git?.tracking ? `从 ${git.tracking} 快进拉取` : '当前分支未设置跟踪分支'} onClick={() => void updateGit(api.gitPull, reloadWorkspace)}><Download size={16} /> 拉取（仅快进）</button>
+      <button className="secondary" disabled={!git || busy} onClick={() => void perform(async () => setHistory(await api.gitHistory()))}><History size={16} /> 提交历史</button>
+      {busy && <span role="status">Git 操作进行中…</span>}
+    </div>
     <div className="panel git-files">
       <div className="panel-heading"><h2>工作区改动</h2><button className="secondary small" disabled={busy} onClick={() => void perform(reload)}>刷新状态</button></div>
       {changes.length > 0 ? <>
-        <label className="file-row select-all"><input type="checkbox" checked={checked.length === changes.length} onChange={event => select(event.target.checked ? changes.map(change => change.path) : [])} />选择全部 <span>{checked.length} / {changes.length}</span></label>
-        <div className="file-list">{changes.map(change => <label className="file-row" key={change.path}>
-          <input type="checkbox" checked={checked.includes(change.path)} onChange={event => select(event.target.checked ? [...checked, change.path] : checked.filter(file => file !== change.path))} />
-          <span className="file-path">{change.path}</span><code>{change.code}</code>
-        </label>)}</div>
+        <div className="git-toolbar git-selection">
+          <button className="secondary small" disabled={!stageable.length || busy} onClick={() => void updateGit(() => api.gitStage(stageable.map(change => change.path), true))}>暂存所选{stageable.length > 0 && `（${stageable.length}）`}</button>
+          <button className="secondary small" disabled={!staged.length || busy} onClick={() => void updateGit(() => api.gitStage(staged.map(change => change.path), false))}>取消暂存{staged.length > 0 && `（${staged.length}）`}</button>
+          <button className="danger small" disabled={!discardable.length || busy} title="丢弃选中文件的未暂存改动" onClick={() => setConfirmDiscard(discardable)}><Trash2 size={15} /> 丢弃修改{discardable.length > 0 && `（${discardable.length}）`}</button>
+          <span>已暂存 {stagedCount} 个文件</span>
+        </div>
+        <label className="file-row select-all"><input type="checkbox" disabled={busy} checked={checked.length === changes.length} onChange={event => select(event.target.checked ? changes.map(change => change.path) : [])} />选择全部 <span>{checked.length} / {changes.length}</span></label>
+        <div className="file-list">{changes.map(change => <div className="file-row" key={change.path}>
+          <label>
+            <input type="checkbox" disabled={busy} checked={selected.includes(change.path)} onChange={event => select(event.target.checked ? [...checked.map(file => file.path), change.path] : selected.filter(file => file !== change.path))} />
+            <span className="file-path">{change.path}</span>
+          </label>
+          <code title={change.code === 'UU' ? '合并冲突' : change.code === '??' ? '未跟踪' : '左列表示暂存区，右列表示工作区'}>{change.code}</code>
+          <button className="icon-button" type="button" aria-label={`查看 ${change.path} 的差异`} title="查看差异" disabled={busy} onClick={() => void perform(async () => setDiff({ file: change.path, changes: await api.gitDiff(change.path) }))}><FileDiff size={16} /></button>
+        </div>)}</div>
       </> : <Empty>{git ? '工作区没有待提交的改动。' : '正在读取 Git 状态。'}</Empty>}
       <form className="commit-form" onSubmit={event => {
-        event.preventDefault(); void perform(async () => {
-          const result = await api.commit(checked, message)
-          select([]); setMessage(''); await reload(); return result
-        })
+        event.preventDefault()
+        if (checked.length && !busy && !conflicts) commit(false)
       }}>
-        <input aria-label="提交说明（留空使用默认格式）" placeholder={defaultCommitMessage()} value={message} onChange={event => setMessage(event.target.value)} />
-        <button className="secondary" disabled={!checked.length || busy}><GitCommitHorizontal size={18} /> 提交所选文件</button>
+        <input aria-label="提交说明（留空使用默认格式）" placeholder={defaultCommitMessage()} value={message} disabled={busy} onChange={event => setMessage(event.target.value)} />
+        <button className="secondary" disabled={!checked.length || busy || conflicts} title="提交所选文件在工作区中的当前版本"><GitCommitHorizontal size={18} /> 提交所选文件</button>
+        <button type="button" className="secondary" disabled={!stagedCount || busy || conflicts} title="提交暂存区中的全部改动" onClick={() => commit(true)}>提交暂存区</button>
       </form>
     </div>
     {error && <p className="error" role="alert">{error}</p>}
     {output && <div className="git-output"><OutputDetails title="Git 操作输出"><pre className="output">{output}</pre></OutputDetails></div>}
+    {history && <Modal title="当前分支的最近 25 条提交" close={() => setHistory(null)} wide>
+      {history.length ? <ol className="git-history">{history.map(entry => <li key={entry.hash}>
+        <strong>{entry.subject || '（无提交说明）'}</strong><span><code>{entry.hash}</code> · {entry.author} · {entry.date}</span>
+      </li>)}</ol> : <Empty>当前分支还没有提交。</Empty>}
+    </Modal>}
+    {diff && <Modal title="文件差异" close={() => setDiff(null)} wide>
+      <div className="git-diff">
+        <p className="git-diff-path">{diff.file}</p>
+        {diff.changes.staged && <section><h3>已暂存</h3><DiffPatch patch={diff.changes.staged} /></section>}
+        {diff.changes.unstaged && <section><h3>未暂存</h3><DiffPatch patch={diff.changes.unstaged} /></section>}
+        {!diff.changes.staged && !diff.changes.unstaged && <Empty>该文件暂无可显示的差异。</Empty>}
+      </div>
+    </Modal>}
+    {confirmDiscard && <Modal title="丢弃工作区修改" close={() => setConfirmDiscard(null)}>
+      {confirmDiscard.some(change => change.code[1] !== '?') && <p className="modal-copy">所选已跟踪文件将恢复为 Git 暂存区中的版本，未暂存的修改将丢弃。</p>}
+      {confirmDiscard.some(change => change.code[1] === '?') && <p className="modal-copy">所选未跟踪文件将移到回收站。</p>}
+      <ul className="git-discard-files">{confirmDiscard.map(change => <li key={change.path}>{change.path}</li>)}</ul>
+      <footer className="dialog-actions">
+        <button className="secondary" data-initial-focus onClick={() => setConfirmDiscard(null)}>取消</button>
+        <button className="danger" onClick={() => {
+          setConfirmDiscard(null)
+          void updateGit(() => api.gitDiscard(confirmDiscard), reloadWorkspace)
+        }}>确认丢弃</button>
+      </footer>
+    </Modal>}
     {confirmPush && <Modal title="推送到 origin/main" close={() => setConfirmPush(false)}>
       <p className="modal-copy">已提交的改动会推送到 GitHub，随后由现有工作流构建并发布网站。</p>
       <footer className="dialog-actions"><button className="secondary" data-initial-focus onClick={() => setConfirmPush(false)}>取消</button><button className="primary" onClick={() => {
@@ -202,4 +278,12 @@ export function GitView({ api, git, reload }: { api: Api; git?: GitState; reload
       }}>确认推送</button></footer>
     </Modal>}
   </>
+}
+
+function DiffPatch({ patch }: { patch: string }) {
+  return <pre className="output diff-patch">{patch.replace(/\r?\n$/, '').split(/\r?\n/).map((line, index) => {
+    const added = line.startsWith('+') && !line.startsWith('+++ ')
+    const removed = line.startsWith('-') && !line.startsWith('--- ')
+    return <span className={added ? 'diff-added' : removed ? 'diff-removed' : undefined} key={index}>{line}</span>
+  })}</pre>
 }

@@ -12,7 +12,7 @@ function argumentsFor(request: ScriptRequest) {
   return [...new Set(request.ids)]
 }
 
-async function findPython(root: string) {
+export async function findPython(root: string) {
   const candidates = process.platform === 'win32' ? [['python'], ['py', '-3'], ['python3']] : [['python3'], ['python']]
   for (const [program, ...prefix] of candidates) {
     try {
