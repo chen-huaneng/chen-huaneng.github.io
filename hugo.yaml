@@ -57,9 +57,8 @@ params:
     disableHLJS: true  # 不使用 PaperMod 主题的 highlight.js
 
   label:
-    text: "Abel"
-    icon: "/images/apple-touch-icon.png"
-    iconHeight: 30
+    text: "Abel's Blog"
+    wordmark: "images/blog-wordmark.svg"
 
   # home-info mode
   homeInfoParams:
@@ -96,7 +95,7 @@ params:
   fuseOpts:
     ignoreLocation: true
     minMatchCharLength: 0
-    keys: ["title", "permalink", "summary", "content"]
+    keys: ["title", "permalink", "content"]
     limit: 10  # refer: https://www.fusejs.io/api/methods.html#search
 
 menu:

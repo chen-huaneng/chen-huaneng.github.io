@@ -1,7 +1,6 @@
 ---
 date: '2025-12-26T16:09:27+08:00'
 title: '【Helix】使用的小技巧'
-description: "收集一些使用 Helix 中用到的小技巧。"
 tags: [Helix, ]
 categories: [Helix]
 math: false
