@@ -12,7 +12,7 @@ from tempfile import NamedTemporaryFile, gettempdir
 from urllib.request import urlopen
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BOUNDARY_SOURCE = 'https://geo.datav.aliyun.com/areas_v3/bound'
 CITY_REGIONS = {110000, 120000, 310000, 500000, 810000, 820000}
 EXIF_HEADER = b'Exif\x00\x00'

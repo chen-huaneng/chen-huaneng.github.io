@@ -81,7 +81,7 @@ jobs:
             hugo-
       - name: Build the site
         run: |
-          if ! python3 scripts/update-timecapsule.py; then
+          if ! python3 desktop/scripts/update-timecapsule.py; then
             echo "::warning::Could not update city footprints from photos. The site will use the committed records."
           fi
           hugo \

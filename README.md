@@ -53,7 +53,7 @@ hugo new content content/posts/2026/2026-12-06-my-post/index.md -k post
 
 ### 更新城市足迹
 
-通过 Blog Studio 导入照片后，程序会自动读取 JPEG、PNG 和 WebP 的 EXIF GPS 与拍摄日期，将识别出的城市和日期合并到 `data/timecapsule.json`，同一城市同一天只记一次。把照片直接放进目录也可以，GitHub Pages 构建时会自动扫描。若要在命令行提前更新本地预览，可在仓库根目录运行 `python scripts/update-timecapsule.py`。
+通过 Blog Studio 导入照片后，程序会自动读取 JPEG、PNG 和 WebP 的 EXIF GPS 与拍摄日期，将识别出的城市和日期合并到 `data/timecapsule.json`，同一城市同一天只记一次。把照片直接放进目录也可以，GitHub Pages 构建时会调用 Blog Studio 的同一脚本自动扫描。若要在命令行提前更新本地预览，可在仓库根目录运行 `python desktop/scripts/update-timecapsule.py`。
 
 没有 GPS 的照片仍会出现在图库，城市足迹会跳过该照片。缺少 EXIF 日期时，会尝试从文件名读取 `YYYYMMDD` 日期。境外地点、未能匹配城市或日期的照片可以手动补录 `data/timecapsule.json`。自动识别使用 [DataV GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector) 的行政区划，地图标记使用城市中心坐标。脚本在运行环境中读取照片，只向数据源请求行政区划文件。
 

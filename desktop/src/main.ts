@@ -274,7 +274,8 @@ const handlers: Studio = {
     if (report.imported) {
       try {
         const { program, prefix } = await findPython(root)
-        const { stdout } = await command(program, [...prefix, '-X', 'utf8', 'scripts/update-timecapsule.py'])
+        const script = path.join(root, 'desktop', 'scripts', 'update-timecapsule.py')
+        const { stdout } = await command(program, [...prefix, '-X', 'utf8', script])
         report.newDates = JSON.parse(stdout).newDates
       } catch (error) {
         report.footprintError = error instanceof Error ? error.message.split(/\r?\n/).at(-1) || error.message : String(error)
