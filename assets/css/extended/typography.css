@@ -361,6 +361,53 @@ body.dark {
    7. 脚注
    正文段落加了 1.5rem 边距，脚注里必须收紧，否则会撑成一大段空白
    ========================================================================== */
+:root {
+    --footnote-color: #7254a1;
+    --footnote-hover: #523581;
+}
+
+:root[data-theme="dark"] {
+    --footnote-color: #c2a7ef;
+    --footnote-hover: #e0caff;
+}
+
+.post-content a:is(.footnote-ref, .footnote-backref) {
+    color: var(--footnote-color);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.post-content a:is(.footnote-ref, .footnote-backref):is(:hover, :focus-visible, [aria-describedby="footnote-preview"]) {
+    color: var(--footnote-hover);
+}
+
+.post-content a:is(.footnote-ref, .footnote-backref):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.footnote-preview {
+    position: fixed;
+    z-index: 50;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(24rem, calc(100vw - 24px));
+    max-height: min(16rem, var(--footnote-available-height, 100vh));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid color-mix(in oklab, var(--footnote-color) 28%, var(--border));
+    border-radius: 0.625rem;
+    background: var(--entry);
+    color: var(--primary);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 16%);
+    font: 0.875rem/1.6 "Source Han Sans CN", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
 .post-content .footnotes {
     margin-top: 3rem;                          /* mt-12 */
     padding-top: 1.25rem;                      /* pt-5 */

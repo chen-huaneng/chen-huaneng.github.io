@@ -37,11 +37,11 @@
 }
 
 /* 选择器说明（下文复用同一套排除条件）：
-   :not(.anchor)         排除标题旁自动生成的 # 锚点
+   :not(.anchor, .footnote-ref, .footnote-backref) 排除标题锚点和脚注跳转
    :not([data-fancybox]) 与 :not(:has(img)) 排除图片灯箱链接 */
 
 /* ---------- 1. 默认态：正文蓝 + 虚线长下划线 ---------- */
-.post-content a:not(.anchor):not([data-fancybox]):not(:has(img)) {
+.post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)) {
     color: var(--post-link-color);
     font-weight: var(--post-link-font-weight);
     overflow-wrap: break-word; /* 对应 break-words，避免长链接撑破版面 */
@@ -60,8 +60,8 @@
 }
 
 /* ---------- 2. 悬停 / 键盘聚焦态：文字转墨绿 + 点线 + 下划线滑动 ---------- */
-.post-content a:not(.anchor):not([data-fancybox]):not(:has(img)):hover,
-.post-content a:not(.anchor):not([data-fancybox]):not(:has(img)):focus-visible {
+.post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)):hover,
+.post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)):focus-visible {
     color: var(--post-link-color-hover);
     text-decoration-style: var(--post-link-underline-style-hover);
     text-underline-offset: var(--post-link-underline-offset-hover);
@@ -69,7 +69,7 @@
 
 /* ---------- 3. 尊重系统「减少动态效果」偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
-    .post-content a:not(.anchor):not([data-fancybox]):not(:has(img)) {
+    .post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)) {
         transition: none;
     }
 }

@@ -225,6 +225,115 @@ function initLivePhotos() {
     });
 }
 
+function initFootnotePreviews() {
+    const references = document.querySelectorAll('.post-content a.footnote-ref[href^="#"]');
+    if (!references.length) return;
+
+    const preview = document.createElement('div');
+    preview.id = 'footnote-preview';
+    preview.className = 'footnote-preview';
+    preview.setAttribute('role', 'tooltip');
+    preview.hidden = true;
+    document.body.append(preview);
+
+    let active;
+    let closeTimer;
+
+    function close() {
+        clearTimeout(closeTimer);
+        if (!active) return;
+        const { reference, description } = active;
+        if (description === null) reference.removeAttribute('aria-describedby');
+        else reference.setAttribute('aria-describedby', description);
+        active = undefined;
+        preview.hidden = true;
+    }
+
+    function position() {
+        if (!active) return;
+        const gutter = 12;
+        const gap = 8;
+        const anchor = active.reference.getBoundingClientRect();
+        const { clientWidth: width, clientHeight: height } = document.documentElement;
+        if (anchor.bottom < 0 || anchor.top > height) {
+            close();
+            return;
+        }
+
+        const above = anchor.top - gap - gutter;
+        const below = height - anchor.bottom - gap - gutter;
+        preview.style.removeProperty('--footnote-available-height');
+        const placeAbove = preview.offsetHeight <= above || above > below;
+        preview.style.setProperty('--footnote-available-height', `${Math.max(0, placeAbove ? above : below)}px`);
+        const left = (anchor.left + anchor.right - preview.offsetWidth) / 2;
+        const top = placeAbove ? anchor.top - gap - preview.offsetHeight : anchor.bottom + gap;
+        preview.style.left = `${Math.max(gutter, Math.min(left, width - preview.offsetWidth - gutter))}px`;
+        preview.style.top = `${top}px`;
+    }
+
+    function scheduleClose() {
+        clearTimeout(closeTimer);
+        if (active && !active.tapped && !active.reference.matches(':focus-visible')) {
+            closeTimer = setTimeout(close, 180);
+        }
+    }
+
+    for (const reference of references) {
+        const note = document.getElementById(reference.hash.slice(1));
+        if (!note?.closest('.footnotes')) continue;
+        const copy = note.cloneNode(true);
+        copy.querySelectorAll('.footnote-backref').forEach((backlink) => backlink.remove());
+        const text = [...copy.childNodes].map((node) => node.textContent.trim()).filter(Boolean).join('\n\n');
+        if (!text) continue;
+
+        function open(tapped = false) {
+            clearTimeout(closeTimer);
+            if (active?.reference === reference && active.tapped === tapped) return;
+            close();
+            const description = reference.getAttribute('aria-describedby');
+            active = { reference, description, tapped };
+            preview.textContent = text;
+            preview.hidden = false;
+            reference.setAttribute('aria-describedby', [description, preview.id].filter(Boolean).join(' '));
+            preview.scrollTop = 0;
+            position();
+        }
+
+        reference.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') open();
+        });
+        reference.addEventListener('pointerleave', scheduleClose);
+        reference.addEventListener('focus', () => {
+            if (reference.matches(':focus-visible')) open();
+        });
+        reference.addEventListener('blur', () => {
+            if (active?.reference === reference && !active.tapped) close();
+        });
+        reference.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            const tapped = event.pointerType === 'touch' || event.pointerType === 'pen';
+            if (tapped && !(active?.reference === reference && active.tapped)) {
+                event.preventDefault();
+                open(true);
+            } else {
+                close();
+            }
+        });
+    }
+
+    preview.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+    preview.addEventListener('pointerleave', scheduleClose);
+    document.addEventListener('pointerdown', (event) => {
+        if (active && !active.reference.contains(event.target) && !preview.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && active) close();
+    });
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, { passive: true });
+}
+
 initBackToTop();
 initCodeToolbars();
 initLivePhotos();
+initFootnotePreviews();
