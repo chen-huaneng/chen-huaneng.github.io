@@ -1,7 +1,15 @@
 {{- $index := slice -}}
 {{- range site.RegularPages -}}
   {{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
-    {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink) -}}
+    {{- $date := "" -}}
+    {{- if not .Date.IsZero -}}
+      {{- $date = .Date.Format "2006-01-02" -}}
+    {{- end -}}
+    {{- $tags := slice -}}
+    {{- range .GetTerms (site.Language.Params.Taxonomies.tag | default "tags") -}}
+      {{- $tags = $tags | append .LinkTitle -}}
+    {{- end -}}
+    {{- $index = $index | append (dict "title" .Title "content" (.Plain | htmlUnescape) "permalink" .Permalink "date" $date "tags" $tags) -}}
   {{- end -}}
 {{- end -}}
 {{- $index | jsonify -}}
