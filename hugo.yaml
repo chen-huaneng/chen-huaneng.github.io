@@ -18,6 +18,10 @@ buildDrafts: false
 buildFuture: false
 buildExpired: false
 
+privacy:
+  vimeo:
+    disable: true
+
 minify:
   disableXML: true
   minifyOutput: true
@@ -79,14 +83,6 @@ params:
       url: "images/wechat-qrcode.jpg"
     - name: "rss"
       url: "/index.xml"
-
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
 
   cover:
     responsiveImages: false

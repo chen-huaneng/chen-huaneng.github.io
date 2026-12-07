@@ -22,6 +22,7 @@
         {{- block "main" . }}{{ end }}
     </main>
     {{ partialCached "footer.html" . .Layout .Kind .Section (.Param "hideFooter") (.Param "ShowCodeCopyButtons") (.Param "ShowMacDots") (.Param "ShowCodeLang") -}}
+    {{- partial "extend_footer.html" . }}
 </body>
 
 </html>

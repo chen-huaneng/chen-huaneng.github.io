@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { CalendarDays, ChevronRight, Download, Film, Gamepad2, LibraryBig, ListFilter, Plus, Star, Trash2, Trophy, type LucideIcon } from 'lucide-react'
-import type { Collection, RecordData, RecordSnapshot } from './shared'
+import type { Collection, RecordSnapshot } from './shared'
 import { changedFields, fields, fieldValues, recordStatus } from './fields'
 import { scriptNames } from './script-dialog'
 import { DoubanDialog } from './douban-dialog'

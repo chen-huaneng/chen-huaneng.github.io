@@ -49,9 +49,6 @@ CATALOG = {
     "fontawesome": Dependency("Font Awesome", "页面组件", NPM + "@fortawesome/fontawesome-free", EXTEND_HEAD,
                               r'font-awesome/([^/]+)/css/all\.min\.css', "npm", "@fortawesome/fontawesome-free", major=7,
                               assets=("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/{version}/css/all.min.css",)),
-    "jquery": Dependency("jQuery", "页面组件", NPM + "jquery", EXTEND_HEAD,
-                         r'jquery@([^/]+)/dist/jquery\.min\.js', "npm", "jquery", major=3,
-                         assets=("https://cdn.jsdelivr.net/npm/jquery@{version}/dist/jquery.min.js",)),
     "fancybox": Dependency("Fancybox", "页面组件", NPM + "@fancyapps/ui", EXTEND_HEAD,
                            r'(?:fancybox|@fancyapps/ui)@([^/]+)/dist/(?:jquery\.fancybox\.min\.(?:css|js)|fancybox/fancybox\.(?:css|umd\.js))',
                            "npm", "@fancyapps/ui", major=3,
@@ -76,8 +73,6 @@ CATALOG = {
                            "github", "adityatelange/hugo-PaperMod", "theme"),
     "hugo": Dependency("Hugo（部署）", "Hugo", GITHUB + "gohugoio/hugo/releases", ".github/workflows/hugo.yaml",
                        r'(?m)^[ \t]+HUGO_VERSION:[ \t]*"?([0-9.]+)', "github", "gohugoio/hugo", "pin", major=0),
-    "sass": Dependency("Dart Sass（部署）", "Hugo", GITHUB + "sass/dart-sass/releases", ".github/workflows/hugo.yaml",
-                       r'(?m)^[ \t]+DART_SASS_VERSION:[ \t]*"?([0-9.]+)', "github", "sass/dart-sass", "pin", major=1),
     "go": Dependency("Go（部署）", "Hugo", "https://go.dev/dl/", ".github/workflows/hugo.yaml",
                      r'(?m)^[ \t]+GO_VERSION:[ \t]*"?([0-9.]+)', "go-toolchain", "go", "pin", major=1),
     "node": Dependency("Node.js（部署）", "Hugo", "https://nodejs.org/en/download", ".github/workflows/hugo.yaml",
@@ -87,7 +82,7 @@ CATALOG = {
 UNVERSIONED = (
     ("gallery-external", "相册外链脚本", "https://immmmm.com/", "相册瀑布流、图片状态和预览脚本使用的是无版本 URL。"),
     ("openfreemap", "OpenFreeMap", "https://openfreemap.org/", "地图瓦片和样式由服务端提供，无本地版本。"),
-    ("embeds", "外部嵌入服务", "", "Steam、Bilibili、Google Maps 等在线嵌入由服务商更新。"),
+    ("embeds", "外部嵌入服务", "", "Steam、Bilibili、YouTube 等在线嵌入由服务商更新。"),
 )
 VERSION = re.compile(r"v?(\d+(?:\.\d+){0,2})\Z")
 MIB = 1024 * 1024
@@ -610,8 +605,6 @@ def update(root, cache, key, expected, target, allow_major=False):
             elif dependency.strategy == "pin":
                 if key == "hugo":
                     verify_pin_asset(entry, f"hugo_{target}_linux-amd64.tar.gz")
-                elif key == "sass":
-                    verify_pin_asset(entry, f"dart-sass-{target}-linux-x64.tar.gz")
                 elif key == "go" and not any(file["filename"] == f"go{target}.linux-amd64.tar.gz"
                                              for file in entry["files"]):
                     raise ValueError("该 Go 版本没有 Linux amd64 安装包。")

@@ -647,10 +647,6 @@ $$
 
 {{< youtube hjD9jTi_DQ4 >}}
 
-### Vimeo
-
-{{< vimeo 152985022 >}}
-
 ###  代码高亮
 
 {{< highlight html >}}
@@ -740,25 +736,15 @@ PDF 是根据相对于 Hugo 根目录解析的，比如放在 `/static/pdf/` 文
 
 ### 图片瀑布流
 
-可以引入外链图片，也可以引入本地图片，默认路径为 `/static/`。
+可以引用和文章放在同一目录的图片，也可以使用外链图片。
 
 <gallery>
-    <img src="/images/showcase/test.jpg">
-    <img src="/images/showcase/test2.webp">
-    <img src="/images/showcase/test3.jpg">
-    <img src="/images/showcase/test4.jpg">
+    <img src="test.jpg" alt="">
+    <img src="test2.webp" alt="">
+    <img src="test3.jpg" alt="">
+    <img src="test4.jpg" alt="">
     <img src="https://images.unsplash.com/photo-1702382930514-9759f4ca5469">
 </gallery>
-
-### 图片橱窗
-
-图片地址默认仍然是博客根目录下 `static` 文件夹，或者引入外链图片也可以。
-
-{{< image-showcase "/images/showcase/test.jpg" "/images/showcase/test2.webp" "/images/showcase/test3.jpg" "/images/showcase/test4.jpg">}}
-
-### 嵌入谷歌地图
-
-{{< google-map width="800" height="500" >}}
 
 ## 参考
 
