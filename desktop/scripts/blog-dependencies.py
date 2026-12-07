@@ -43,12 +43,10 @@ EXTEND_HEAD = "layouts/partials/extend_head.html"
 WORKFLOW = ".github/workflows/hugo.yaml"
 GALLERY = "github.com/mfg92/hugo-shortcode-gallery"
 CATALOG = {
-    "wenkai": Dependency("霞鹜文楷 Screen", "字体", NPM + "lxgw-wenkai-screen-web", HEAD,
-                         r'fonts/wenkai-screen-([^/]+)/critical\.woff2', "npm", "lxgw-wenkai-screen-web", "wenkai"),
     "maple": Dependency("Maple Mono NF CN", "字体", GITHUB + "subframe7536/Maple-font/releases", HEAD,
                         r'fonts/maple-mono-nf-cn-([^/]+)/latin\.woff2', "github", "subframe7536/Maple-font", "maple"),
     "sourcehan": Dependency("思源黑体 CN", "字体", GITHUB + "adobe-fonts/source-han-sans/releases",
-                            "assets/css/extended/typography.css", r'fonts/source-han-sans-cn-([^/]+)/',
+                            "assets/css/extended/blank.css", r'fonts/source-han-sans-cn-([^/]+)/',
                             "source-han", "adobe-fonts/source-han-sans", "manual"),
     "fontawesome": Dependency("Font Awesome", "页面组件", NPM + "@fortawesome/fontawesome-free", EXTEND_HEAD,
                               r'font-awesome/([^/]+)/css/all\.min\.css', "npm", "@fortawesome/fontawesome-free", major=7,
@@ -87,9 +85,8 @@ CATALOG = {
 }
 
 USAGE = {
-    "wenkai": "站点基础字体，由管理器生成本地 WOFF2 子集",
     "maple": "代码块与行内代码，由管理器生成本地 WOFF2 子集",
-    "sourcehan": "文章正文排版，手动替换 static/fonts 中的地区子集、许可证和 CSS 引用",
+    "sourcehan": "站点默认字体，手动替换 static/fonts 中的地区子集、许可证和 CSS 引用",
     "fontawesome": "页脚、社交链接和站点图标",
     "fancybox": "文章与相册的图片灯箱",
     "swiper": "文章图片轮播",
@@ -281,7 +278,7 @@ def cross_target(dependency, latest, baseline):
 
 def inspect(root, key, online):
     dependency = CATALOG[key]
-    method = {"wenkai": "local", "maple": "local", "pdfjs": "local"}.get(dependency.strategy, dependency.strategy)
+    method = {"maple": "local", "pdfjs": "local"}.get(dependency.strategy, dependency.strategy)
     row = {"id": key, "name": dependency.name, "group": dependency.group, "source": dependency.source,
            "path": dependency.file, "method": method, "usage": USAGE[key]}
     try:
@@ -513,45 +510,30 @@ def font_tools(cache):
                 "--target", str(cache), "fonttools>=4.55,<5", "brotli>=1.1,<2", timeout=240)
         import importlib
         importlib.invalidate_caches()
-    from dependency_fonts import prepare_maple, prepare_wenkai
-    return prepare_maple, prepare_wenkai
+    from dependency_fonts import prepare_maple
+    return prepare_maple
 
 
-def prepare_fonts(root, stage, cache, dependency, entry, source, current, target):
-    maple = dependency.strategy == "maple"
-    prepare_maple, prepare_wenkai = font_tools(cache)
-    directory = "maple-mono-nf-cn" if maple else "wenkai-screen"
-    css_name = "maple-mono" if maple else "wenkai-screen"
+def prepare_maple_update(root, stage, cache, dependency, entry, source, current, target):
+    prepare_maple = font_tools(cache)
+    directory = "maple-mono-nf-cn"
     old_directory = root / "static/fonts" / f"{directory}-{current}"
     output = stage / f"{directory}-{target}"
     if not old_directory.is_dir() or (old_directory.parent / output.name).exists():
         raise ValueError("字体目录已经变动，或目标版本目录已存在。")
     pages = stage / "reference"
     run_hugo(root, pages)
-    css = stage / f"{css_name}.css"
-    license_name = "Maple-Mono-OFL.txt" if maple else "WenKai-Screen-OFL.txt"
+    css = stage / "maple-mono.css"
+    license_name = "Maple-Mono-OFL.txt"
     license_output = stage / license_name
-    if maple:
-        url, digest = release_asset(entry, "MapleMono-NF-CN-unhinted.zip")
-        archive = stage / "maple.zip"
-        download(url, archive, 220 * MIB, digest)
-        font = stage / "MapleMono-NF-CN-Regular.ttf"
-        with ZipFile(archive) as package:
-            extract_member(package, font.name, font)
-        prepare_maple(font, output, css, target, pages)
-        license_url = f"https://raw.githubusercontent.com/{dependency.package}/{entry['tag_name']}/OFL.txt"
-    else:
-        archive = stage / "wenkai.tgz"
-        download(entry["dist"]["tarball"], archive, 120 * MIB)
-        integrity = entry["dist"].get("integrity", "")
-        if integrity.startswith("sha512-"):
-            with archive.open("rb") as stream:
-                actual = base64.b64encode(hashlib.file_digest(stream, "sha512").digest()).decode("ascii")
-            if integrity != "sha512-" + actual:
-                raise ValueError("文楷安装包的 SHA-512 校验失败。")
-        prepare_wenkai(archive, output, css, target, pages)
-        upstream = ".".join(target.split(".")[:2])
-        license_url = f"https://raw.githubusercontent.com/lxgw/LxgwWenKai-Screen/v{upstream}/OFL.txt"
+    url, digest = release_asset(entry, "MapleMono-NF-CN-unhinted.zip")
+    archive = stage / "maple.zip"
+    download(url, archive, 220 * MIB, digest)
+    font = stage / "MapleMono-NF-CN-Regular.ttf"
+    with ZipFile(archive) as package:
+        extract_member(package, font.name, font)
+    prepare_maple(font, output, css, target, pages)
+    license_url = f"https://raw.githubusercontent.com/{dependency.package}/{entry['tag_name']}/OFL.txt"
     download(license_url, license_output, 128 * 1024)
     if b"SIL OPEN FONT LICENSE" not in license_output.read_bytes():
         raise ValueError("未获取到字体许可文件。")
@@ -703,8 +685,8 @@ def update(root, cache, key, expected, target, allow_major=False):
         if dependency.strategy == "theme":
             output = apply_theme(root, stage, dependency, entry, expected)
         else:
-            if dependency.strategy in ("maple", "wenkai"):
-                changes = prepare_fonts(root, stage, cache, dependency, entry, source, current, target)
+            if dependency.strategy == "maple":
+                changes = prepare_maple_update(root, stage, cache, dependency, entry, source, current, target)
             elif dependency.strategy == "pdfjs":
                 if command(root, "git", "status", "--porcelain", "--", "static/js/pdfjs"):
                     raise ValueError("PDF.js 目录有未提交的改动，请先在「Git 与发布」查看差异。")

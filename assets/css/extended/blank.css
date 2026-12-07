@@ -1,5 +1,13 @@
+@font-face {
+    font-family: "Source Han Sans CN";
+    src: url("../../fonts/source-han-sans-cn-2.005/SourceHanSansCN-VF.otf.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 250 900;
+    font-display: swap;
+}
+
 body {
-    font-family: "LXGW WenKai Screen", "Kaiti SC", STKaiti, KaiTi, "Microsoft YaHei", system-ui, sans-serif;
+    font-family: "Source Han Sans CN", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
 }
 
 .post-content pre,

@@ -1,19 +1,13 @@
 from collections import Counter
 from html.parser import HTMLParser
-from io import BytesIO
-from pathlib import Path
-import re
-import tarfile
 
 from fontTools import subset
-from fontTools.merge import Merger
 from fontTools.ttLib import TTFont
 
 
 class PageText(HTMLParser):
-    def __init__(self, code_only=False):
+    def __init__(self):
         super().__init__()
-        self.code_only = code_only
         self.body = False
         self.code = 0
         self.hidden = 0
@@ -36,7 +30,7 @@ class PageText(HTMLParser):
             self.hidden -= 1
 
     def handle_data(self, text):
-        if self.body and not self.hidden and (self.code > 0) == self.code_only:
+        if self.body and not self.hidden and self.code > 0:
             self.counts.update(ord(character) for character in text if character.isprintable())
 
 
@@ -76,7 +70,7 @@ def write_font(font, destination):
 
 
 def prepare_maple(source, output, css, version, pages):
-    parser = PageText(code_only=True)
+    parser = PageText()
     for page in (pages / "posts").rglob("index.html"):
         parser.feed(page.read_text(encoding="utf-8"))
     with TTFont(source) as original:
@@ -106,52 +100,4 @@ def prepare_maple(source, output, css, version, pages):
             subset_font(font, codepoints, options)
             write_font(font, output / filename)
         rules.append(css_face("Maple Mono NF CN", output.name, filename, codepoints))
-    css.write_text("\n\n".join(rules) + "\n", encoding="utf-8")
-
-
-def prepare_wenkai(source, output, css, version, pages):
-    parser = PageText()
-    parser.feed((pages / "index.html").read_text(encoding="utf-8"))
-    desired = set(parser.counts) | set(range(0x20, 0x7F))
-    components, shards = [], []
-    critical = set()
-    options = subset.Options()
-    prefix = "package/lxgwwenkaiscreen/"
-    with tarfile.open(source) as package:
-        original_css = package.extractfile(prefix + "result.css").read().decode()
-        for rule in re.findall(r"@font-face\s*\{[^}]+\}", original_css):
-            filename = re.search(r'url\("\./(\d+\.woff2)"\)', rule).group(1)
-            declared = re.search(r"unicode-range:\s*([^;}]*)", rule).group(1)
-            coverage = {cp for a, b in re.findall(r"U\+([0-9a-f]+)(?:-([0-9a-f]+))?", declared, re.I)
-                        for cp in range(int(a, 16), int(b or a, 16) + 1)}
-            data = package.extractfile(prefix + filename).read()
-            if data[:4] != b"wOF2":
-                raise ValueError(f"文楷子集 {filename} 不是有效的 WOFF2 文件。")
-            selected = (coverage & desired) - critical
-            if selected:
-                with TTFont(BytesIO(data)) as font:
-                    selected &= set(font.getBestCmap())
-                    if selected:
-                        subset_font(font, selected, options)
-                        font.flavor = None
-                        component = BytesIO()
-                        font.save(component)
-                        component.seek(0)
-                        components.append(component)
-                        critical.update(selected)
-            shards.append((filename, coverage, data))
-    if not set(map(ord, "Abel首页归档最近文章")) <= critical:
-        raise ValueError("文楷安装包缺少首页必需字形。")
-    output.mkdir()
-    merged = Merger().merge(components)
-    if set(merged.getBestCmap()) != critical:
-        raise ValueError("首页文楷子集覆盖范围不完整。")
-    write_font(merged, output / "critical.woff2")
-    rules = [f"/* LXGW WenKai Screen web v{version}. See the accompanying OFL. */",
-             css_face("LXGW WenKai Screen", output.name, "critical.woff2", critical)]
-    for filename, coverage, data in shards:
-        remaining = coverage - critical
-        if remaining:
-            (output / filename).write_bytes(data)
-            rules.append(css_face("LXGW WenKai Screen", output.name, filename, remaining))
     css.write_text("\n\n".join(rules) + "\n", encoding="utf-8")
