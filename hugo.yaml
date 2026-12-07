@@ -159,6 +159,9 @@ markup:
 
   goldmark:
     extensions:
+      extras:
+        mark:
+          enable: true
       passthrough:
         delimiters: # https://gohugo.io/content-management/mathematics/
           block:

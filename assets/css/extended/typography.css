@@ -51,6 +51,10 @@
     --post-inline-code-bg: rgb(255 159 178 / 20%);
     --post-inline-code-color: var(--post-primary-400);
 
+    /* 荧光笔 */
+    --post-marker-color: rgb(255 220 94 / 70%);
+    --post-marker-edge: rgb(255 232 143 / 52%);
+
     /* 分隔线 */
     --post-hr-color: var(--post-primary-300);
 
@@ -69,6 +73,8 @@ body.dark {
     --post-table-cell-bg: #1f2937;             /* dark:bg-gray-light */
     --post-table-shadow: 0 4px 6px -1px rgb(0 0 0 / 40%), 0 2px 4px -2px rgb(0 0 0 / 40%);
     --post-inline-code-color: var(--post-primary-200); /* dark:text-primary-200 */
+    --post-marker-color: rgb(207 163 49 / 36%);
+    --post-marker-edge: rgb(224 184 72 / 23%);
 }
 
 /* ==========================================================================
@@ -313,6 +319,20 @@ body.dark {
 /* SuzuBlog 的 strong 为 font-semibold：字体缺 600 时浏览器会自动回退到 700 */
 .post-content strong {
     font-weight: 600;
+}
+
+.post-content mark {
+    color: inherit;
+    margin-inline: -0.08em;
+    padding-inline: 0.16em;
+    border-radius: 0.35em 0.75em 0.45em 0.6em / 0.65em 0.35em 0.7em 0.4em;
+    background:
+        linear-gradient(102deg, transparent, var(--post-marker-color) 0.42em,
+            var(--post-marker-color) calc(100% - 0.48em), transparent) 0 90% / 100% 0.83em no-repeat,
+        linear-gradient(96deg, transparent, var(--post-marker-edge) 0.8em,
+            transparent 65%) 0 43% / 100% 0.54em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 /* 尊重系统「减少动态效果」偏好 */
