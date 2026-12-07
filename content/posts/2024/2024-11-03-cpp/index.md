@@ -2,7 +2,6 @@
 date: '2024-11-03 16:57:13'
 title: '【C++】（零）学习路径及参考资料'
 tags: ["C++"]
-categories: ["C++"]
 math: false
 ---
 

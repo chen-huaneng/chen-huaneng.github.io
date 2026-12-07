@@ -61,16 +61,10 @@
     </h2>
   </header>
   <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
-  {{- $categories := .GetTerms "categories" }}
-  {{- $meta := "" }}
   {{- if not (.Param "hideMeta") }}
-    {{- $meta = partial "post_meta.html" . }}
+  {{- with partial "post_meta.html" . }}
+  <footer class="entry-footer">{{ . }}</footer>
   {{- end }}
-  {{- if or $meta $categories }}
-  <footer class="entry-footer post-meta-row">
-    {{- with $meta }}<span>{{ . }}</span>{{ end }}
-    {{- partial "entry_topics.html" $categories }}
-  </footer>
   {{- end }}
 </article>
 {{- end }}

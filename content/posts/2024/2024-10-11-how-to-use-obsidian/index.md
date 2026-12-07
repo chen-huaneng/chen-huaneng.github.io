@@ -2,7 +2,6 @@
 date: '2024-10-11 19:09:23'
 title: '【Obsidian】How To Use Obsidian'
 tags: [Obsidian]
-categories: [Obsidian]
 math: false
 ---
 

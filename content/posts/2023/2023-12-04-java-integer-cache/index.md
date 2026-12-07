@@ -2,7 +2,6 @@
 date: '2023-12-04 17:50:22'
 title: '【Java】Integer Cache'
 tags: [Java, "Integer Cache"]
-categories: [Java]
 math: false
 ---
 

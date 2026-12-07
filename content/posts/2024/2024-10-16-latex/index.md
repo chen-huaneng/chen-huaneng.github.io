@@ -2,7 +2,6 @@
 date: '2024-10-16 16:55:30'
 title: '【LaTeX】（一）简单入门'
 tags: [LaTeX]
-categories: [LaTeX]
 math: true
 ---
 

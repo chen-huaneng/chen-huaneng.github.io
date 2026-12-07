@@ -20,36 +20,35 @@
     <ul id="searchResults" aria-label="search results"></ul>
 </div>
 
-<!-- 显示分类： -->
-{{- $taxonomies := .Site.Taxonomies.categories }}
-{{- if gt (len $taxonomies) 0 }}
-<h1 style="margin-top: 32px">{{- (.Param "categoriesTitle") | default "分类" }}</h1>
-<ul class="terms-tags">
-    {{- range $name, $value := $taxonomies }}
-    {{- $count := .Count }}
-    {{- with site.GetPage (printf "/categories/%s" $name) }}
-    <li>
-        <a href="{{ .Permalink }}">{{ .Name }} <sup><strong><sup>{{ $count }}</sup></strong></sup> </a>
-    </li>
-    {{- end }}
-    {{- end }}
-</ul>
+{{- with .Site.Taxonomies.tags }}
+{{- $groups := newScratch }}
+{{- range .Alphabetical }}
+    {{- $initial := delimit (findRE `^[A-Z]` (upper .Page.LinkTitle) 1) "" | default "#" }}
+    {{- $groups.Add $initial (slice .) }}
 {{- end }}
-
-<!-- 显示标签： -->
-{{- $taxonomies := .Site.Taxonomies.tags }}
-{{- if gt (len $taxonomies) 0 }}
-<h1 style="margin-top: 32px">{{- (.Param "tagsTitle") | default "标签" }}</h1>
-<ul class="terms-tags">
-    {{- range $name, $value := $taxonomies }}
-    {{- $count := .Count }}
-    {{- with site.GetPage (printf "/tags/%s" $name) }}
-    <li>
-        <a href="{{ .Permalink }}">{{ .Name }} <sup><strong><sup>{{ $count }}</sup></strong></sup> </a>
-    </li>
-    {{- end }}
-    {{- end }}
-</ul>
+<section class="search-tags" aria-labelledby="search-tags-title">
+    <h2 id="search-tags-title">{{ $.Param "tagsTitle" | default "标签" }}</h2>
+    <div class="search-tags-index">
+        {{- range $initial := split "ABCDEFGHIJKLMNOPQRSTUVWXYZ#" "" }}
+        {{- with $groups.Get $initial }}
+        <div class="search-tags-group">
+            <h3>{{ $initial }}</h3>
+            <ul role="list">
+                {{- range . }}
+                <li>
+                    <a href="{{ .Page.RelPermalink }}">
+                        <span class="search-tag-name">{{ .Page.LinkTitle }}</span>
+                        <span class="search-tag-leader" aria-hidden="true"></span>
+                        <span class="search-tag-count">{{ .Count }}</span>
+                    </a>
+                </li>
+                {{- end }}
+            </ul>
+        </div>
+        {{- end }}
+        {{- end }}
+    </div>
+</section>
 {{- end }}
 
 {{- end }}{{/* end main */}}

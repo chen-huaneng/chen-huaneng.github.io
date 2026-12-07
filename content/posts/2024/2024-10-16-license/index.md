@@ -1,8 +1,7 @@
 ---
 date: '2024-10-16 10:02:56'
 title: '【License】常见开源协议介绍'
-tags: [Open Source License, ]
-categories: [Blog]
+tags: [Open Source License, "Blog"]
 math: false
 ---
 

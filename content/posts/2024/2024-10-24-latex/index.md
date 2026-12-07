@@ -2,7 +2,6 @@
 date: '2024-10-24 09:11:37'
 title: '【LaTeX】（二）如何安装LaTeX'
 tags: [LaTeX, ]
-categories: [LaTeX]
 math: true
 ---
 

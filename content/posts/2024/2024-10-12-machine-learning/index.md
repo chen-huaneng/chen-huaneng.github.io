@@ -2,7 +2,6 @@
 date: '2024-10-12 10:00:29'
 title: '【Data Mining】数据挖掘环境配置'
 tags: [Machine Learning, Data Mining]
-categories: [Machine Learning]
 math: true
 ---
 

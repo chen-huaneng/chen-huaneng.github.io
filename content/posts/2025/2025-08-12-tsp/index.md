@@ -2,7 +2,6 @@
 date: '2025-08-12 09:39:29'
 title: '【TSP】精确算法和启发式算法'
 tags: [TSP, Algorithm, Heuristic, Concorde, LKH]
-categories: [TSP,]
 math: false
 ---
 

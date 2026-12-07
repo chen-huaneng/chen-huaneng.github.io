@@ -4,6 +4,8 @@ hasCJKLanguage: true # 自动检测是否包含中文日文韩文
 title: "Abel"
 theme: ["PaperMod"]
 pagination.pagerSize: 15 # 每页文章数量
+taxonomies:
+  tag: tags
 languages:
   zh:
     # RFC 5646 语言标记, Hugo 使用此值填充内置 RSS 模板中的语言元素和内置别名模板中 html 元素的 lang 属性

@@ -2,7 +2,6 @@
 date: '2024-03-29 17:31:24'
 title: '【Python】Python Tkinter'
 tags: [Python, Tkinter, GUI]
-categories: [Python]
 math: false
 ---
 

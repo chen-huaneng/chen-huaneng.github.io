@@ -38,7 +38,7 @@ npm.cmd start
 
 | 文件或目录 | 管理内容 |
 | --- | --- |
-| `content/posts/<年份>/<日期>-<文章名>/index.md` | 文章正文及标题、日期、分类、标签等元数据。配图等资源可放在同一文章目录。 |
+| `content/posts/<年份>/<日期>-<文章名>/index.md` | 文章正文及标题、日期、标签等元数据。配图等资源可放在同一文章目录。 |
 | `data/books.yaml`、`data/movies.yaml`、`data/games.yaml` | 书籍、影视和游戏记录。新增时可参考各文件开头的字段说明与现有条目。 |
 | `content/books/covers/`、`content/movies/posters/`、`content/games/covers/` | 书籍封面、影视海报和游戏图片。资源路径写在对应条目的 `cover` 或 `poster` 字段中。 |
 | `content/timecapsule/images/` | 时光胶囊照片。图库会读取该目录，按文件名倒序展示。 |

@@ -2,7 +2,6 @@
 date: '2025-03-23 11:21:02'
 title: '【Python】Gurobi求解器'
 tags: [Python, Gurobi, ]
-categories: [Python]
 math: true
 ---
 

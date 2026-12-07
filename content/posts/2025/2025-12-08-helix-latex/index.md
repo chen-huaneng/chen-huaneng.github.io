@@ -2,7 +2,6 @@
 date: '2025-12-08T23:03:38+08:00'
 title: '【Helix】支持 LaTeX 编译和正反向搜索'
 tags: ["Helix", "LaTeX"]
-categories: ["Helix"]
 math: false
 ---
 

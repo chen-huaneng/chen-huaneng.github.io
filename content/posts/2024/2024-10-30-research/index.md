@@ -2,7 +2,6 @@
 date: '2024-10-30 18:50:24'
 title: '【Academic】初入学术殿堂'
 tags: [Academic]
-categories: [Academic]
 math: true
 ---
 

@@ -2,7 +2,6 @@
 date: '2023-12-02 21:34:22'
 title: '【Hexo】如何使用Hexo框架的Fluid主题发布一篇Blog'
 tags: ["Hexo", "Fluid", Website]
-categories: ["Hexo"]
 math: true
 ---
 

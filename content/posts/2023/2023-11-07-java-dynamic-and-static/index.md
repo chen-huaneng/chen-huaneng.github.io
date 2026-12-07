@@ -2,7 +2,6 @@
 date: '2023-11-07 18:12:22'
 title: '【Java】Dynamic And Static in Java'
 tags: ["Java", "Polymorphism"]
-categories: ["Java"]
 math: false
 ---
 

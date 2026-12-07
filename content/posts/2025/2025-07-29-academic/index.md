@@ -2,7 +2,6 @@
 date: '2025-07-29 11:17:28'
 title: '【Academic】搭建学术主页'
 tags: [Hexo, Academic, Fluid, Jekyll, Website]
-categories: [Academic]
 math: false
 ---
 

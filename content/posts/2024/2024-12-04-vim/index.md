@@ -2,7 +2,6 @@
 date: '2024-12-04 11:54:58'
 title: '【Neovim】编辑器的使用技巧'
 tags: [Vim, Neovim]
-categories: [Neovim]
 math: true
 ---
 

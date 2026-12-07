@@ -2,7 +2,6 @@
 date: '2025-08-11 18:52:27'
 title: '【C++】（一）输入和输出'
 tags: [C++, ]
-categories: [C++,]
 math: false
 ---
 
