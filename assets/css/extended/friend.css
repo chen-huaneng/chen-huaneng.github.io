@@ -1,84 +1,88 @@
-.pe-friend {
-    overflow: auto;
-    height: 7rem;
-    width: 33%;
-    display: inline-block !important;
-    border-radius: .5rem;
-    background: var(--entry);
-    border-radius: var(--radius);
-    margin-right: .1rem;
-    margin-bottom: -.3rem;
-    border: 1px solid var(--border);
+.friends-page {
+    --friend-accent: #7254a1;
+    --friend-border: color-mix(in srgb, var(--primary) 36%, var(--theme));
+    width: min(100%, 46rem);
+    margin-inline: auto;
 }
 
-.dark .pe-friend:hover {
+:root[data-theme="dark"] .friends-page {
+    --friend-accent: #c2a7ef;
+}
+
+.friends-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+}
+
+.friend-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--friend-border);
+    border-radius: 0.75rem;
+    color: var(--primary);
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.friend-card:is(:hover, :focus-visible) {
+    border-color: color-mix(in srgb, var(--friend-accent) 55%, var(--friend-border));
+    background-color: color-mix(in srgb, var(--friend-accent) 6%, var(--theme));
+}
+
+.friend-card:focus-visible {
+    outline: 2px solid var(--friend-accent);
+    outline-offset: 3px;
+}
+
+.friend-avatar {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
     background: var(--code-bg);
+    object-fit: cover;
 }
 
-.pe-friend:hover {
-    background: rgb(214, 214, 214);
+.friend-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 0.125rem;
+    overflow-wrap: anywhere;
 }
 
-.pe-friend-logo-wrap {
-    width: 5rem;
-    float: left;
-}
-
-.pe-friend-logo {
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50% !important;
-    padding: 0rem;
-    margin-top: 1.2rem !important;
-    margin-left: .4rem !important;
-    background-color: #fff;
-}
-
-.pe-friend-info {
-    margin-top: 1rem;
-}
-
-.pe-friend-name {
-    text-overflow: ellipsis;
+.friend-name {
     font-size: 1rem;
-    font-weight: 600;
-    color: var(--primary);
+    font-weight: 650;
+    line-height: 1.4;
 }
 
-.pe-friend-description {
-    text-overflow: ellipsis;
-    font-size: .8em;
-    color: var(--primary);
+.friend-description {
+    color: var(--secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
 }
 
-@media screen and (max-width: 60rem) {
-    .pe-friend {
-        overflow: auto;
-        height: 5rem;
-        width: 49%;
-        display: inline-block !important;
-        border-radius: .5rem;
-        background: var(--entry);
-        border-radius: var(--radius);
-        border: 1px solid var(--border);
-    }
-    .pe-friend-info {
-        height: 100%;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+.friend-card:is(:hover, :focus-visible) .friend-name {
+    color: var(--friend-accent);
+}
 
-    .pe-friend-name {
-        font-size: 1rem;
+@media (max-width: 36rem) {
+    .friends-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.625rem;
     }
+}
 
-    .pe-friend-description {
-        display: none;
-    }
-
-    .pe-friend-logo {
-        display: none;
+@media (prefers-reduced-motion: reduce) {
+    .friend-card {
+        transition: none;
     }
 }
