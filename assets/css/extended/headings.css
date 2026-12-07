@@ -214,6 +214,40 @@ body.dark {
 /* ==========================================================================
    细节
    ========================================================================== */
+.post-article .post-content h1 {
+    margin-block: 2.25rem 0.875rem;
+    font-size: 1.875rem;
+    font-weight: 700;
+}
+
+.post-article .post-content h2 {
+    margin-block: 2rem 0.75rem;
+    font-size: clamp(1.5rem, 1.25rem + 0.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.post-article .post-content h3 {
+    margin-block: 1.625rem 0.625rem;
+    font-size: clamp(1.25rem, 1.125rem + 0.4vw, 1.375rem);
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.post-article .post-content :is(h4, h5, h6) {
+    margin-block: 1.25rem 0.5rem;
+    line-height: 1.4;
+}
+
+.post-article .post-content h4 {
+    font-size: 1.1875rem;
+}
+
+.post-article .post-content :is(h5, h6) {
+    font-size: 1em;
+    font-weight: 600;
+}
+
 /* 移动端略微收紧标题的外边距，避免小屏留白过多 */
 @media screen and (max-width: 640px) {
     .post-content h2 {
@@ -222,6 +256,14 @@ body.dark {
 
     .post-content h3 {
         margin: 1rem 0;
+    }
+
+    .post-article .post-content h2 {
+        margin-block-start: 1.75rem;
+    }
+
+    .post-article .post-content h3 {
+        margin-block-start: 1.375rem;
     }
 }
 

@@ -1,6 +1,6 @@
 {{- define "main" }}
 
-<article class="post" autonumbering>
+<article class="post{{ if eq .Section "posts" }} post-article{{ end }}" autonumbering>
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title entry-hint-parent">
