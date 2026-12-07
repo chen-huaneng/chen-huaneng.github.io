@@ -101,6 +101,27 @@ body,
     font-variant-numeric: tabular-nums;
 }
 
+.post-header .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+}
+
+.post-meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    min-inline-size: 0;
+    list-style: none;
+}
+
+.post-meta .post-meta-tags a {
+    color: var(--primary);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
 .archive-header-link {
     padding: 0.2em 0.4em;
     margin-inline: -0.4em;
@@ -112,7 +133,7 @@ body,
     color: var(--link-highlight-ink);
 }
 
-:is(.recent-posts-header a, .recent-posts-title a, .archive-entry-title a):is(:hover, :focus-visible) {
+:is(.recent-posts-header a, .recent-posts-title a, .archive-entry-title a, .post-meta-tags a):is(:hover, :focus-visible) {
     color: var(--link-highlight-ink);
 }
 

@@ -1,7 +1,19 @@
 {{- $scratch := newScratch }}
+{{- $page := . }}
+{{- $plainDate := false }}
+{{- if reflect.IsMap . }}
+{{- $page = .page }}
+{{- $plainDate = .plainDate }}
+{{- end }}
 
+{{- with $page }}
 {{- if not .Date.IsZero -}}
-{{- $scratch.Add "meta" (slice (printf "<i class='fa-solid fa-calendar-days'></i>&nbsp;发布时间:&nbsp;<span title='%s'>%s</span>" (.Date) (.Date | time.Format (default "January 2, 2006" site.Params.DateFormat)))) }}
+{{- $date := .Date | time.Format (default "January 2, 2006" site.Params.DateFormat) }}
+{{- if $plainDate }}
+{{- $scratch.Add "meta" (slice (printf "<time datetime='%s'>%s</time>" (.Date.Format "2006-01-02T15:04:05Z07:00") $date)) }}
+{{- else }}
+{{- $scratch.Add "meta" (slice (printf "<i class='fa-solid fa-calendar-days'></i>&nbsp;发布时间:&nbsp;<span title='%s'>%s</span>" .Date $date)) }}
+{{- end }}
 {{- end }}
 
 {{- if (.Param "ShowReadingTime") -}}
@@ -15,6 +27,7 @@
 {{- if not (.Param "hideAuthor") -}}
 {{- with (partial "author.html" .) }}
 {{- $scratch.Add "meta" (slice .) }}
+{{- end }}
 {{- end }}
 {{- end }}
 

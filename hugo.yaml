@@ -34,7 +34,6 @@ params:
   disableThemeToggle: true # 是否禁用主题切换
 
   ShowFullTextinRSS: true # 是否在 RSS 中展示全文，方便订阅 RSS 的人在 RSS 阅读器中浏览
-  ShowPostNavLinks: true # Adds a Previous / Next post suggestion under a single post
   ShowRssButtonInSectionTermList: true
   hideAuthor: true # 在文章页隐藏作者
 
