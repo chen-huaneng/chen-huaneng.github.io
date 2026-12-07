@@ -50,14 +50,14 @@ def css_ranges(codepoints):
     return ", ".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in ranges)
 
 
-def css_face(family, directory, filename, display, codepoints):
+def css_face(family, directory, filename, codepoints):
     return (
         '@font-face {\n'
         f'    font-family: "{family}";\n'
         f'    src: url("../../fonts/{directory}/{filename}") format("woff2");\n'
         '    font-style: normal;\n'
         '    font-weight: 400;\n'
-        f'    font-display: {display};\n'
+        '    font-display: swap;\n'
         f'    unicode-range: {css_ranges(codepoints)};\n'
         '}'
     )
@@ -105,7 +105,7 @@ def prepare_maple(source, output, css, version, pages):
         with TTFont(source) as font:
             subset_font(font, codepoints, options)
             write_font(font, output / filename)
-        rules.append(css_face("Maple Mono NF CN", output.name, filename, "fallback", codepoints))
+        rules.append(css_face("Maple Mono NF CN", output.name, filename, codepoints))
     css.write_text("\n\n".join(rules) + "\n", encoding="utf-8")
 
 
@@ -148,10 +148,10 @@ def prepare_wenkai(source, output, css, version, pages):
         raise ValueError("首页文楷子集覆盖范围不完整。")
     write_font(merged, output / "critical.woff2")
     rules = [f"/* LXGW WenKai Screen web v{version}. See the accompanying OFL. */",
-             css_face("LXGW WenKai Screen", output.name, "critical.woff2", "optional", critical)]
+             css_face("LXGW WenKai Screen", output.name, "critical.woff2", critical)]
     for filename, coverage, data in shards:
         remaining = coverage - critical
         if remaining:
             (output / filename).write_bytes(data)
-            rules.append(css_face("LXGW WenKai Screen", output.name, filename, "optional", remaining))
+            rules.append(css_face("LXGW WenKai Screen", output.name, filename, remaining))
     css.write_text("\n\n".join(rules) + "\n", encoding="utf-8")
