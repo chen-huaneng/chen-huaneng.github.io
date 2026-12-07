@@ -1,8 +1,3 @@
-export const collections = ['books', 'movies', 'games'] as const
-export type Collection = typeof collections[number]
-export type RecordData = Record<string, unknown> & { title: string }
-export type RecordSnapshot = { revision: string; items: RecordData[] }
-export type RecordEdit = { revision: string; index: number | null; changes: Record<string, unknown> | null }
 export type Photo = { name: string; size: number }
 export type Post = { path: string; title: string; date: string; draft: boolean | null; previewPath?: string }
 export type Preview = { phase: 'stopped' | 'starting' | 'running' | 'failed'; url?: string; log: string }
@@ -32,10 +27,6 @@ export function defaultCommitMessage(date = new Date()) {
   const { year, month, day, hour, minute, second } = Object.fromEntries(commitTime.formatToParts(date).map(part => [part.type, part.value]))
   return `Auto commit at ${year}-${month}-${day} ${hour}:${minute}:${second}`
 }
-export type ScriptRequest = { kind: 'games'; ids: string[] }
-export type ScriptKind = ScriptRequest['kind']
-export type ScriptTask = { id: number; phase: 'running' | 'finished' | 'failed'; output: string; log: string }
-export type ScriptTasks = Partial<Record<ScriptKind, ScriptTask>>
 export type DependencyRow = {
   id: string
   name: string
@@ -56,9 +47,6 @@ export type DependencyUpdate =
   | { kind: 'sync' }
   | { kind: 'version'; id: string; current: string; target: string; allowMajor?: boolean }
 export type DependencyTask = DependencyUpdate & { run: number; phase: 'running' | 'finished' | 'failed'; log: string }
-export type DoubanCollection = 'books' | 'movies'
-export type DoubanPreview = { token: string; items: RecordData[]; updates: { index: number; item: RecordData; status: string }[]; missing: { index: number; item: RecordData }[]; canDetectMissing: boolean; privateCount: number; incomplete: number }
-
 export type Appearance = 'light' | 'dark' | 'system'
 export type WindowAction = 'minimize' | 'toggleMaximize' | 'close'
 
@@ -66,16 +54,10 @@ export interface Studio {
   setAppearance(appearance: Appearance): Promise<void>
   windowAction(action: WindowAction): Promise<void>
   info(): Promise<{ root: string; typora: boolean }>
-  records(collection: Collection): Promise<RecordSnapshot>
-  editRecord(collection: Collection, edit: RecordEdit): Promise<RecordSnapshot>
-  scriptTasks(): Promise<ScriptTasks>
-  startScript(request: ScriptRequest): Promise<ScriptTask>
   dependencies(online: boolean): Promise<DependencyRow[]>
   dependencyTask(): Promise<DependencyTask | null>
   updateDependency(request: DependencyUpdate): Promise<DependencyTask>
   openDependencySource(url: string): Promise<void>
-  previewDouban(collection: DoubanCollection, cookie: string): Promise<DoubanPreview>
-  importDouban(collection: DoubanCollection, token: string, removals: number[]): Promise<RecordSnapshot>
   photos(): Promise<Photo[]>
   importPhotos(): Promise<{ imported: number; skipped: string[]; newDates?: number; footprintError?: string }>
   renamePhoto(name: string, nextName: string): Promise<void>

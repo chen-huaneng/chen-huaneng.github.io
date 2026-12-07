@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Download, ExternalLink, FileDiff, FilePenLine, FolderOpen, GitBranch, GitCommitHorizontal, History, Images, Pencil, Plus, RefreshCw, Trash2, Upload } from 'lucide-react'
 import { canDiscard, canStage, defaultCommitMessage, isStaged, type GitChange, type GitCommit, type GitDiff, type GitState, type Photo, type Post } from './shared'
-import { asset, Empty, errorText, Modal, OutputDetails, Picture, SearchField } from './ui'
+import { photoAsset, Empty, errorText, Modal, OutputDetails, Picture, SearchField } from './ui'
 
 type Api = Window['studio']
 type Run = (action: () => Promise<unknown>, success?: string) => Promise<void>
@@ -123,14 +123,14 @@ export function PhotosView({ api, photos, reload, notify }: { api: Api; photos: 
     <div className="page-heading"><div><h1>时光胶囊</h1><p>{photos.length} 张图片</p></div><button className="primary" disabled={busy} onClick={() => void importPhotos()}><Upload size={17} /> 导入图片</button></div>
     <div className="toolbar"><SearchField label="搜索图片文件名" value={query} onChange={search} /></div>
     {filtered.length ? <div className="gallery">{filtered.map(photo => <button className="photo-tile" key={photo.name} onClick={() => viewPhoto(photo)}>
-      <Picture src={asset('photos', photo.name)} label={photo.name} /><span title={photo.name}>{photo.name}</span>
+      <Picture src={photoAsset(photo.name)} label={photo.name} /><span title={photo.name}>{photo.name}</span>
     </button>)}</div> : <Empty><Images size={24} /> 暂无符合条件的图片。</Empty>}
     {selected && <Modal title="查看图片" wide busy={busy} close={() => select(null)} onKeyDown={event => {
       if (mode || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       const target = event.key === 'ArrowLeft' ? previous : event.key === 'ArrowRight' ? next : undefined
       if (target) { event.preventDefault(); viewPhoto(target) }
     }}>
-      <div className="photo-preview"><Picture src={asset('photos', selected.name, true)} label={selected.name} eager /></div>
+      <div className="photo-preview"><Picture src={photoAsset(selected.name, true)} label={selected.name} eager /></div>
       <div className="photo-caption">
         <div className="photo-info" aria-live="polite"><strong>{selected.name}</strong><span>{(selected.size / (1024 * 1024)).toFixed(2)} MB</span></div>
         {!mode && filtered.length > 1 && <div className="photo-nav">

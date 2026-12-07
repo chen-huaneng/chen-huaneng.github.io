@@ -1,11 +1,8 @@
 import { useId, useLayoutEffect, useRef, type KeyboardEventHandler, type ReactNode } from 'react'
 import { ChevronRight, ImageOff, Search, Terminal, X } from 'lucide-react'
-import type { Collection } from './shared'
 
-export function asset(section: Collection | 'photos', file: string, large = false, version?: number) {
-  if (section !== 'photos' && /^https:\/\//i.test(file)) return file
-  const local = file.replace(new RegExp(`^/${section}/`), '')
-  return `studio://asset/${section}?file=${encodeURIComponent(local)}${large ? '&large' : ''}${version ? `&v=${version}` : ''}`
+export function photoAsset(file: string, large = false) {
+  return `studio://asset/photos?file=${encodeURIComponent(file)}${large ? '&large' : ''}`
 }
 
 export function Picture({ src, label = '', eager = false }: { src?: string; label?: string; eager?: boolean }) {

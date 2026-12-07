@@ -1,20 +1,16 @@
 import { app, BrowserWindow, dialog, ipcMain, nativeImage, nativeTheme, protocol, screen, shell } from 'electron'
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
-import { randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
 import { copyFile, link, lstat, readdir, stat, unlink } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import path from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import { promisify } from 'node:util'
-import { allPosts, syncRecords, exists, imageExtensions, inside, postInfo, records, updatePost } from './content'
-import { compareDouban, doubanInterests } from './douban'
-import { findPython, RepositoryScripts } from './scripts'
-import { canDiscard, canStage, collections, defaultCommitMessage, isStaged, type DependencyRow, type DependencyTask, type DependencyUpdate, type DoubanCollection, type DoubanPreview, type GitChange, type GitState, type Preview, type Studio } from './shared'
+import { allPosts, exists, imageExtensions, inside, postInfo, updatePost } from './content'
+import { canDiscard, canStage, defaultCommitMessage, isStaged, type DependencyRow, type DependencyTask, type DependencyUpdate, type GitChange, type GitState, type Preview, type Studio } from './shared'
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'studio', privileges: { standard: true, secure: true } }])
 const root = path.resolve(app.getAppPath(), '..')
-const scripts = new RepositoryScripts(root)
 const content = path.join(root, 'content')
 const photosDir = path.join(content, 'timecapsule', 'images')
 const postsDir = path.join(content, 'posts')
@@ -29,8 +25,19 @@ let pendingPreview = 0
 let writeQueue = Promise.resolve()
 let dependencyTask: DependencyTask | null = null
 let dependencySequence = 0
-const pendingDouban = new Set<DoubanCollection>()
-const doubanPlans = new Map<DoubanCollection, { preview: DoubanPreview; revision: string }>()
+
+async function findPython() {
+  const candidates = process.platform === 'win32' ? [['python'], ['py', '-3'], ['python3']] : [['python3'], ['python']]
+  for (const [program, ...prefix] of candidates) {
+    try {
+      const result = await execute(program, [...prefix, '--version'], { cwd: root, timeout: 5000, windowsHide: true })
+      if (/Python 3\./.test(result.stdout || result.stderr)) return { program, prefix }
+    } catch {
+      // Try the next Python launcher.
+    }
+  }
+  throw new Error('找不到 Python 3。请安装 Python，将它加入 PATH，然后重试。')
+}
 
 function titleBarColors() {
   const dark = nativeTheme.shouldUseDarkColors
@@ -75,7 +82,7 @@ async function command(program: string, args: string[], timeout = 120_000, accep
 }
 
 async function dependencyCommand(args: string[]) {
-  const { program, prefix } = await findPython(root)
+  const { program, prefix } = await findPython()
   return { program, args: [
     ...prefix, '-X', 'utf8', '-B', '-u', path.join(root, 'desktop', 'scripts', 'blog-dependencies.py'),
     '--cache', path.join(app.getPath('userData'), 'font-tools'), ...args,
@@ -271,10 +278,6 @@ const handlers: Studio = {
     }
   },
   info: async () => ({ root, typora: Boolean(await typoraLocation()) }),
-  records: collection => records(root, collection),
-  editRecord: (collection, edit) => write(() => records(root, collection, edit)),
-  scriptTasks: async () => scripts.tasks,
-  startScript: async request => scripts.start(request, writeQueue),
   dependencies: async online => {
     const invocation = await dependencyCommand([online === true ? 'check' : 'list'])
     const { stdout } = await command(invocation.program, invocation.args, 120_000)
@@ -290,29 +293,6 @@ const handlers: Studio = {
     }
     await shell.openExternal(url.href)
   },
-  previewDouban: async (collection, cookie) => {
-    if (collection !== 'books' && collection !== 'movies') throw new Error('未知的豆瓣记录分类。')
-    if (pendingDouban.has(collection)) throw new Error('正在读取此分类的豆瓣标记。')
-    pendingDouban.add(collection)
-    doubanPlans.delete(collection)
-    try {
-      const result = await doubanInterests(collection, cookie)
-      const snapshot = await records(root, collection)
-      const preview = { token: randomUUID(), ...compareDouban(collection, snapshot.items, result) }
-      doubanPlans.set(collection, { preview, revision: snapshot.revision })
-      return preview
-    } finally {
-      pendingDouban.delete(collection)
-    }
-  },
-  importDouban: (collection, token, removals) => write(async () => {
-    const plan = doubanPlans.get(collection)
-    if (!plan || plan.preview.token !== token) throw new Error('请重新获取导入预览。')
-    if (!Array.isArray(removals) || removals.some(index => !plan.preview.missing.some(row => row.index === index))) throw new Error('请选择预览中列出的待移除记录。')
-    const snapshot = await syncRecords(root, collection, plan.revision, plan.preview.items, plan.preview.updates, [...new Set(removals)])
-    doubanPlans.delete(collection)
-    return snapshot
-  }),
   photos: async () => {
     const files = (await readdir(photosDir, { withFileTypes: true })).filter(entry => entry.isFile() && imageExtensions.test(entry.name))
     return Promise.all(files.sort((a, b) => b.name.localeCompare(a.name, 'zh-CN', { numeric: true })).map(async entry => ({ name: entry.name, size: (await stat(path.join(photosDir, entry.name))).size })))
@@ -333,7 +313,7 @@ const handlers: Studio = {
     }
     if (report.imported) {
       try {
-        const { program, prefix } = await findPython(root)
+        const { program, prefix } = await findPython()
         const script = path.join(root, 'desktop', 'scripts', 'update-timecapsule.py')
         const { stdout } = await command(program, [...prefix, '-X', 'utf8', script])
         report.newDates = JSON.parse(stdout).newDates
@@ -496,12 +476,9 @@ else {
     protocol.handle('studio', async request => {
       try {
         const url = new URL(request.url)
-        const [, section] = url.pathname.split('/')
         const file = url.searchParams.get('file') ?? ''
-        if (url.hostname !== 'asset' || !imageExtensions.test(file)) return new Response(null, { status: 404 })
-        const local = section === 'photos' ? await photoFile(file) :
-          collections.find(collection => collection === section) ? await inside(path.join(content, section), file) : null
-        if (!local) return new Response(null, { status: 404 })
+        if (url.hostname !== 'asset' || url.pathname !== '/photos' || !imageExtensions.test(file)) return new Response(null, { status: 404 })
+        const local = await photoFile(file)
         const large = url.searchParams.has('large')
         const image = await nativeImage.createThumbnailFromPath(local, { width: large ? 1440 : 400, height: large ? 1080 : 300 })
         return new Response(new Uint8Array(image.toJPEG(85)), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=60' } })
@@ -545,6 +522,6 @@ else {
     window.webContents.on('will-navigate', event => event.preventDefault())
     await window.loadFile(path.join(__dirname, 'index.html'))
   })
-  app.on('before-quit', () => { stopPreview(); scripts.stop() })
+  app.on('before-quit', () => { stopPreview() })
   app.on('window-all-closed', () => app.quit())
 }

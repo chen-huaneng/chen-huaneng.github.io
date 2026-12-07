@@ -1,12 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, Package, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, X } from 'lucide-react'
-import { collectionIcons, collectionNames, RecordsView } from './collections'
-import { collections, type Appearance, type Collection, type GitState, type Photo, type Post, type Preview, type RecordSnapshot, type ScriptKind, type ScriptRequest, type ScriptTasks, type Studio } from './shared'
-import { ScriptDialog } from './script-dialog'
+import type { Appearance, GitState, Photo, Post, Preview, Studio } from './shared'
 import { PhotosView, PostsView, GitView } from './views'
 import { DependenciesView } from './dependencies-view'
-import { asset, Empty, errorText, Modal, OutputDetails, Picture } from './ui'
+import { photoAsset, Empty, errorText, Modal, OutputDetails, Picture } from './ui'
 import './style.css'
 
 declare global { interface Window { studio: Studio } }
@@ -15,12 +13,10 @@ const api = window.studio
 const windowOverlay = (navigator as Navigator & { windowControlsOverlay?: { visible: boolean } }).windowControlsOverlay
 const sections = {
   home: { label: '概览', icon: LayoutDashboard }, posts: { label: '文章', icon: NotebookPen },
-  books: { label: '书架', icon: collectionIcons.books }, movies: { label: '影视', icon: collectionIcons.movies }, games: { label: '游戏', icon: collectionIcons.games },
   photos: { label: '时光胶囊', icon: Images }, git: { label: 'Git 与发布', icon: GitBranch },
   dependencies: { label: '依赖更新', icon: Package },
 }
 type Page = keyof typeof sections
-const mediaNames: Collection[] = ['books', 'movies', 'games']
 const appearances = {
   light: { label: '浅色', icon: Sun },
   dark: { label: '深色', icon: Moon },
@@ -59,15 +55,11 @@ function App() {
   const contentScroll = useRef<HTMLElement>(null)
   const [creatingPost, setCreatingPost] = useState(false)
   const [info, setInfo] = useState<{ root: string; typora: boolean }>()
-  const [library, setLibrary] = useState<Partial<Record<Collection, RecordSnapshot>>>({})
   const [posts, setPosts] = useState<Post[]>([])
   const [photos, setPhotos] = useState<Photo[]>([])
   const [git, setGit] = useState<GitState>()
   const [preview, setPreview] = useState<Preview>({ phase: 'stopped', log: '' })
   const [previewOpen, showPreview] = useState(false)
-  const [scriptOpen, showScript] = useState<ScriptKind | null>(null)
-  const [scriptTasks, setScriptTasks] = useState<ScriptTasks>({})
-  const handledScripts = useRef<Partial<Record<ScriptKind, number>>>({})
   const [booting, setBooting] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [notice, setNotice] = useState<{ message: string; error: boolean } | null>(null)
@@ -90,14 +82,10 @@ function App() {
   const reloadPosts = async () => setPosts(await api.posts())
   const reloadPhotos = async () => setPhotos(await api.photos())
   const reloadGit = async () => setGit(await api.git())
-  const reloadRecords = async (collection: Collection) => {
-    const snapshot = await api.records(collection)
-    setLibrary(current => ({ ...current, [collection]: snapshot }))
-  }
   async function refresh() {
     setRefreshing(true)
     const results = await Promise.allSettled([
-      api.info().then(setInfo), reloadPosts(), reloadPhotos(), reloadGit(), ...collections.map(reloadRecords),
+      api.info().then(setInfo), reloadPosts(), reloadPhotos(), reloadGit(),
     ])
     const errors = results.filter(result => result.status === 'rejected').map(result => errorText(result.reason))
     if (errors.length) notify(errors.join('\n'), true)
@@ -109,20 +97,11 @@ function App() {
   useEffect(() => {
     function poll() {
       void api.preview().then(setPreview).catch(() => undefined)
-      void api.scriptTasks().then(setScriptTasks).catch(() => undefined)
     }
     poll()
     const timer = window.setInterval(poll, 800)
     return () => window.clearInterval(timer)
   }, [])
-  useEffect(() => {
-    const task = scriptTasks.games
-    if (!task || task.phase === 'running' || handledScripts.current.games === task.id) return
-    handledScripts.current.games = task.id
-    void run(async () => { await Promise.all([reloadRecords('games'), reloadGit()]) })
-    if (task.phase === 'failed') notify('Steam 任务有未完成的操作，请查看任务输出。', true)
-    else notify('Steam 图片任务完成')
-  }, [scriptTasks])
   useEffect(() => {
     if (!notice || notice.error) return
     const timer = window.setTimeout(() => setNotice(null), 6500)
@@ -138,7 +117,6 @@ function App() {
     if (next === 'posts') void run(reloadPosts)
     if (next === 'photos') void run(reloadPhotos)
     if (next === 'git') void run(reloadGit)
-    if (next === 'books' || next === 'movies' || next === 'games') void run(() => reloadRecords(next))
   }
 
   function newPost() {
@@ -174,11 +152,6 @@ function App() {
     return () => window.removeEventListener('keydown', shortcut)
   }, [page])
 
-  async function startScript(request: ScriptRequest) {
-    const task = await api.startScript(request)
-    setScriptTasks(current => ({ ...current, [request.kind]: task }))
-  }
-
   async function openPreview(route = '/') {
     showPreview(true)
     if (preview.phase === 'starting') return
@@ -191,7 +164,7 @@ function App() {
 
   const sidebarLink = (key: Page) => {
     const { icon: Icon, label } = sections[key]
-    const count = key === 'posts' ? posts.length : key === 'books' || key === 'movies' || key === 'games' ? library[key]?.items.length : null
+    const count = key === 'posts' ? posts.length : null
     return <button className={`side-link${page === key ? ' active' : ''}`} aria-current={page === key ? 'page' : undefined} key={key} onClick={() => navigate(key)}><span className="nav-icon"><Icon size={17} aria-hidden="true" /></span><span>{label}</span>{count != null && <small>{count}</small>}</button>
   }
 
@@ -199,7 +172,7 @@ function App() {
     <aside className="sidebar" id="studio-sidebar" hidden={!sidebarOpen}>
       <div className="sidebar-header"><button className="brand" onClick={() => navigate('home')}><img className="brand-mark" src="./studio-icon.png" alt="" /><strong>Blog Studio</strong></button></div>
       <div className="sidebar-content">
-        <nav aria-label="工作区"><div className="nav-heading">工作区</div>{sidebarLink('home')}{sidebarLink('posts')}<div className="nav-heading">资料库</div>{mediaNames.map(sidebarLink)}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('dependencies')}{sidebarLink('git')}</nav>
+        <nav aria-label="工作区"><div className="nav-heading">工作区</div>{sidebarLink('home')}{sidebarLink('posts')}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('dependencies')}{sidebarLink('git')}</nav>
       </div>
       <div className="sidebar-bottom"><span className="branch-icon"><GitBranch size={16} /></span><div><strong>Blog</strong><small title={info?.root}>{git?.branch || '本地工作区'}</small></div></div>
     </aside>
@@ -235,20 +208,14 @@ function App() {
                 onPointerLeave={hideTitleSpotlight} onPointerCancel={hideTitleSpotlight}>
                 <span>博客工作台</span>
               </h1>
-              <p>写文章、管理收藏和照片、预览博客。</p>
+              <p>写文章、管理照片、预览博客。</p>
               <button onClick={newPost} className="primary" aria-keyshortcuts="Control+N Meta+N"><Plus size={17} /> 新建文章</button>
             </div>
           </section>
-          <div className="section-heading"><h2>资料库</h2></div>
-          <div className="stats">{mediaNames.map(key => {
-            const Icon = sections[key].icon
-            return <button className="stat-card" onClick={() => navigate(key)} key={key}><span className="stat-icon"><Icon size={19} /></span><span className="stat-text"><strong>{collectionNames[key]}</strong><span>{library[key] ? `${library[key].items.length} 条记录` : '正在读取'}</span></span><ChevronRight className="stat-arrow" size={15} /></button>
-          })}
-            <button className="stat-card" onClick={() => navigate('photos')}>
-              <span className="stat-icon">{photos.length > 0 ? <Picture src={asset('photos', photos[0].name)} eager /> : <Camera size={19} />}</span>
-              <span className="stat-text"><strong>时光胶囊</strong><span>{booting ? '正在读取' : `${photos.length} 张图片`}</span></span><ChevronRight className="stat-arrow" size={15} />
-            </button>
-          </div>
+          <button className="stat-card" onClick={() => navigate('photos')}>
+            <span className="stat-icon">{photos.length > 0 ? <Picture src={photoAsset(photos[0].name)} eager /> : <Camera size={19} />}</span>
+            <span className="stat-text"><strong>时光胶囊</strong><span>{booting ? '正在读取' : `${photos.length} 张图片`}</span></span><ChevronRight className="stat-arrow" size={15} />
+          </button>
           <div className="home-bottom">
             <section className="panel recent"><div className="panel-heading"><h2>最近文章</h2><button className="text-button" onClick={() => navigate('posts')}>查看全部 <ArrowRight size={15} /></button></div>
               {posts.slice(0, 4).map(post => <button className="recent-row" key={post.path} onClick={() => navigate('posts')}><span className="article-icon"><FilePenLine size={17} /></span><strong>{post.title}</strong><span>{post.date}</span></button>)}
@@ -260,13 +227,6 @@ function App() {
             </section>
           </div>
         </>}
-        {(page === 'books' || page === 'movies' || page === 'games') && <RecordsView api={api} collection={page} snapshot={library[page]}
-          openScript={() => showScript('games')}
-          scriptRunning={page === 'games' && scriptTasks.games?.phase === 'running'}
-          assetVersion={page === 'games' && scriptTasks.games?.phase !== 'running' ? scriptTasks.games?.id : undefined}
-          onUpdate={(snapshot, message) => {
-            setLibrary(current => ({ ...current, [page]: snapshot })); notify(message); void run(reloadGit)
-          }} />}
         {page === 'posts' && <PostsView api={api} posts={posts} reload={async () => { await Promise.all([reloadPosts(), reloadGit()]) }} run={run} openPreview={route => void openPreview(route)} typora={info?.typora ?? false} creating={creatingPost} setCreating={setCreatingPost} />}
         {page === 'photos' && <PhotosView api={api} photos={photos} reload={async () => { await Promise.all([reloadPhotos(), reloadGit()]) }} notify={notify} />}
         {page === 'git' && <GitView api={api} git={git} reload={reloadGit} reloadWorkspace={refresh} />}
@@ -274,7 +234,6 @@ function App() {
         </div>
       </main>
     </div>
-    {scriptOpen && <ScriptDialog key={scriptOpen} kind={scriptOpen} task={scriptTasks[scriptOpen]} start={startScript} close={() => showScript(null)} />}
     {previewOpen && <Modal title="本地预览" wide close={() => showPreview(false)}>
       <p className="modal-copy">{{ stopped: '预览已停止', starting: 'Hugo 正在构建站点…', running: preview.url, failed: 'Hugo 启动失败，请查看日志。' }[preview.phase]}</p>
       {preview.log && <div className="script-output"><OutputDetails title="Hugo 构建日志"><pre className="output">{preview.log}</pre></OutputDetails></div>}

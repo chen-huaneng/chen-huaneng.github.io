@@ -112,21 +112,6 @@ menu:
       pre: '<i class="fa-solid fa-mountain-sun"></i>'
       url: "/timecapsule/"
       weight: 10
-    - identifier: "games"
-      name: "游戏"
-      pre: '<i class="fa-brands fa-unity"></i>'
-      url: "/games/"
-      weight: 12
-    - identifier: "books"
-      name: "书架"
-      pre: '<i class="fa-solid fa-book-open" aria-hidden="true"></i>'
-      url: "/books/"
-      weight: 13
-    - identifier: "movies"
-      name: "影视"
-      pre: '<i class="fa-solid fa-film" aria-hidden="true"></i>'
-      url: "/movies/"
-      weight: 14
     - identifier: "links"
       name: "友链"
       pre: "<i class='fa fa-link'></i>"
