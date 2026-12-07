@@ -1,6 +1,6 @@
 # Hugo 生成的公共目录
 /public/
-/public/**/*
+.hugo_build.lock
 
 # Hugo 资源缓存目录
 /resources/_gen/
@@ -33,7 +33,6 @@ desktop.ini
 .vscode/
 *.sublime-project
 *.sublime-workspace
-*.idea/
 *.iml
 *.ipr
 *.iws

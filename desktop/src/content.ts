@@ -20,7 +20,7 @@ export async function inside(directory: string, relative: string) {
   return file
 }
 
-export async function replaceText(file: string, content: string, original: string) {
+async function replaceText(file: string, content: string, original: string) {
   const temp = `${file}.${randomUUID()}.tmp`
   await writeFile(temp, content, { flag: 'wx' })
   try {

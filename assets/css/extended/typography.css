@@ -24,12 +24,10 @@
     --post-primary-200: #ffccd6;
     --post-primary-300: #ff9fb2;
     --post-primary-400: #fe6e8e;
-    --post-secondary-300: #91c7e0;
     --post-secondary-400: #60afd0;
     --post-secondary-500: #3b95bc;
     --post-accent-300: #81e6d9;
     --post-gray-light: #f9fafb;
-    --post-gray-muted: #9ca3af;
 
     /* 引用块 */
     --post-quote-accent: var(--post-primary-300);

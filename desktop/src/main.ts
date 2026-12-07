@@ -288,7 +288,7 @@ const handlers: Studio = {
   openDependencySource: async value => {
     const url = new URL(value)
     if (url.protocol !== 'https:' || url.username || url.password || url.port ||
-        !['github.com', 'www.npmjs.com', 'immmmm.com', 'openfreemap.org', 'go.dev', 'nodejs.org'].includes(url.hostname)) {
+        !['github.com', 'www.npmjs.com', 'immmmm.com', 'openfreemap.org', 'go.dev'].includes(url.hostname)) {
       throw new Error('未知的依赖来源。')
     }
     await shell.openExternal(url.href)

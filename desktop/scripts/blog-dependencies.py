@@ -80,8 +80,6 @@ CATALOG = {
                        r"""(?m)^[ \t]+HUGO_VERSION:[ \t]*['"]?([0-9.]+)""", "github", "gohugoio/hugo", "pin", major=0),
     "go": Dependency("Go", "部署工具", "https://go.dev/dl/", WORKFLOW,
                      r"""(?m)^[ \t]+GO_VERSION:[ \t]*['"]?([0-9.]+)""", "go-toolchain", "go", "pin", major=1),
-    "node": Dependency("Node.js", "部署工具", "https://nodejs.org/en/download", WORKFLOW,
-                       r"""(?m)^[ \t]+NODE_VERSION:[ \t]*['"]?([0-9.]+)""", "node-toolchain", "node", "pin", major=22),
 }
 
 USAGE = {
@@ -98,7 +96,6 @@ USAGE = {
     "fuse": "站内搜索，由 PaperMod 提供，随主题更新",
     "hugo": "GitHub Pages 构建工具，更新后使用本机 Hugo 验证",
     "go": "GitHub Pages 构建环境，用于解析 Hugo 模块",
-    "node": "GitHub Pages 构建环境中的 Node.js",
 }
 
 ACTION_USE = re.compile(
@@ -232,9 +229,6 @@ def releases(dependency):
     if dependency.registry == "go-toolchain":
         return {item["version"][2:]: item for item in get_json("https://go.dev/dl/?mode=json&include=all")
                 if item["stable"] and version(item["version"][2:])}
-    if dependency.registry == "node-toolchain":
-        return {item["version"][1:]: item for item in get_json("https://nodejs.org/dist/index.json")
-                if version(item["version"])}
     endpoint = "tags" if dependency.registry == "tags" else "releases"
     count = 100 if endpoint == "tags" else 30
     try:
@@ -699,8 +693,6 @@ def update(root, cache, key, expected, target, allow_major=False):
                 elif key == "go" and not any(file["filename"] == f"go{target}.linux-amd64.tar.gz"
                                              for file in entry["files"]):
                     raise ValueError("该 Go 版本没有 Linux amd64 安装包。")
-                elif key == "node" and "linux-x64" not in entry["files"]:
-                    raise ValueError("该 Node.js 版本没有 Linux x64 安装包。")
                 changes = source_edit(root, stage, dependency.file, version_edit(source, dependency.pattern, current, target))
             else:
                 changes = prepare_cdn(root, stage, dependency, source, current, target)

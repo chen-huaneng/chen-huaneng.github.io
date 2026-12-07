@@ -215,7 +215,7 @@ export function GitView({ api, git, reload, reloadWorkspace }: { api: Api; git?:
       <button className="secondary" disabled={!git || busy} onClick={() => void perform(async () => setHistory(await api.gitHistory()))}><History size={16} /> 提交历史</button>
       {busy && <span role="status">Git 操作进行中…</span>}
     </div>
-    <div className="panel git-files">
+    <div className="panel">
       <div className="panel-heading"><h2>工作区改动</h2><button className="secondary small" disabled={busy} onClick={() => void perform(reload)}>刷新状态</button></div>
       {changes.length > 0 ? <>
         <div className="git-toolbar git-selection">
