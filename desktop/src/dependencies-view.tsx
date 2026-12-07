@@ -3,20 +3,37 @@ import { Download, ExternalLink, RefreshCw } from 'lucide-react'
 import type { DependencyRow, DependencyTask, DependencyUpdate, Studio } from './shared'
 import { errorText, Modal, OutputDetails } from './ui'
 
+const methods: Record<DependencyRow['method'], string> = {
+  local: '本地资源', cdn: 'CDN', go: 'Hugo Module', theme: 'Git 子模块', pin: '部署版本',
+  manual: '手动替换', bundled: '主题内置', workflow: '工作流引用', service: '外部服务',
+}
+
+const statuses: Record<DependencyRow['status'], string> = {
+  unchecked: '待检查', update: '可更新', 'manual-update': '有新版，需手动更新',
+  current: '暂无更新', unavailable: '本地读取失败', 'check-failed': '检查失败',
+  unknown: '版本待确认', bundled: '随主题更新', unversioned: '无固定版本',
+}
+
 export function DependenciesView({ api, reloadGit }: { api: Studio; reloadGit: () => Promise<void> }) {
   const [rows, setRows] = useState<DependencyRow[]>([])
   const [task, setTask] = useState<DependencyTask | null>(null)
   const [checking, setChecking] = useState(false)
+  const [starting, setStarting] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [confirmation, setConfirmation] = useState<DependencyUpdate | null>(null)
   const handled = useRef(0)
   const busy = task?.phase === 'running'
+  const blocked = loading || checking || starting || busy
   const groups = [...new Set(rows.map(row => row.group))]
+  const updates = rows.filter(row => row.status === 'update').length
+  const manual = rows.filter(row => row.status === 'manual-update').length
+  const failed = rows.filter(row => row.error).length
 
   useEffect(() => {
     let active = true
-    void api.dependencies(false).then(local => {
+    let timer: number
+    const initial = api.dependencies(false).then(local => {
       if (active) setRows(local)
     }).catch(failure => {
       if (active) setError(errorText(failure))
@@ -27,23 +44,35 @@ export function DependenciesView({ api, reloadGit }: { api: Studio; reloadGit: (
       try {
         const next = await api.dependencyTask()
         if (!active) return
+        if (next && next.phase !== 'running' && handled.current !== next.run) {
+          await initial
+          const fresh = await api.dependencies(false)
+          if (!active) return
+          handled.current = next.run
+          setRows(previous => {
+            const priorById = new Map(previous.map(row => [row.id, row]))
+            return fresh.map(row => {
+              const prior = priorById.get(row.id)
+              return prior && prior.status !== 'unavailable' && !row.error && prior.current === row.current && next.kind === 'version'
+                ? { ...row, latest: prior.latest, target: prior.target, crossTarget: prior.crossTarget,
+                    status: prior.status, note: prior.note, error: prior.error }
+                : row
+            })
+          })
+          void reloadGit().catch(() => undefined)
+        }
         setTask(next)
-        if (!next || next.phase !== 'finished' || handled.current === next.run) return
-        handled.current = next.run
-        const fresh = await api.dependencies(false)
-        if (!active) return
-        setRows(previous => fresh.map(row => {
-          const prior = previous.find(item => item.id === row.id)
-          return next.kind === 'version' && prior?.current === row.current ? { ...prior, ...row } : row
-        }))
-        void reloadGit().catch(() => undefined)
       } catch (failure) {
-        if (active) setError(errorText(failure))
+        if (active) {
+          setError(errorText(failure))
+          setTask(current => current?.phase === 'running' ? null : current)
+        }
+      } finally {
+        if (active) timer = window.setTimeout(() => void poll(), 900)
       }
     }
     void poll()
-    const timer = window.setInterval(() => void poll(), 900)
-    return () => { active = false; window.clearInterval(timer) }
+    return () => { active = false; window.clearTimeout(timer) }
   }, [api])
 
   async function check() {
@@ -57,22 +86,24 @@ export function DependenciesView({ api, reloadGit }: { api: Studio; reloadGit: (
   async function update(request: DependencyUpdate) {
     setConfirmation(null)
     setError('')
-    setChecking(true)
+    setStarting(true)
     try { setTask(await api.updateDependency(request)) }
     catch (failure) { setError(errorText(failure)) }
-    finally { setChecking(false) }
+    finally { setStarting(false) }
   }
 
   return <>
     <div className="page-heading">
-      <div><h1>依赖更新</h1><p>检查博客使用的版本。更新后会运行 Hugo 构建，改动可到「Git 与发布」查看。</p></div>
-      <div className="dependency-actions"><button className="secondary" disabled={loading || checking || busy}
-        onClick={() => setConfirmation({ kind: 'sync' })}>同步主题与模块</button>
-      <button className="primary" disabled={loading || checking || busy} onClick={() => void check()}>
-        <RefreshCw size={17} aria-hidden="true" />{checking ? '正在检查…' : '检查更新'}
-      </button></div>
+      <div><h1>依赖更新</h1><p>查看博客使用的依赖和版本。自动更新后会运行本机 Hugo 构建。</p></div>
+      <button className="primary" disabled={blocked} onClick={() => void check()}>
+        <RefreshCw size={17} aria-hidden="true" />{checking ? '正在检查…' : '检查上游版本'}
+      </button>
     </div>
     {loading && <p className="muted" role="status">正在读取本地依赖…</p>}
+    {rows.length > 0 && <p className="dependency-summary muted" role="status">
+      {rows.length} 项依赖{updates > 0 && ` · ${updates} 项可更新`}{manual > 0 && ` · ${manual} 项需手动更新`}
+      {failed > 0 && ` · ${failed} 项读取或检查失败`}
+    </p>}
     {error && <p className="dependency-error" role="alert">{error}</p>}
     {task && <section className="panel dependency-task" aria-label="更新任务">
       <p role="status">{task.kind === 'sync' ? '同步主题与模块' :
@@ -82,21 +113,31 @@ export function DependenciesView({ api, reloadGit }: { api: Studio; reloadGit: (
       {task.log.trim() && <OutputDetails title="任务输出"><pre>{task.log.trim()}</pre></OutputDetails>}
     </section>}
     {groups.map(group => <section className="panel dependency-group" key={group} aria-label={group}>
-      <div className="panel-heading"><h2>{group}</h2></div>
-      {rows.filter(row => row.group === group).map(row => <div className="dependency-row" key={row.id}>
+      <div className="panel-heading">
+        <h2>{group}</h2>
+        {group === '主题与模块' && <button className="secondary small" disabled={blocked}
+          onClick={() => setConfirmation({ kind: 'sync' })}>同步主题与模块</button>}
+      </div>
+      {rows.filter(row => row.group === group).map(row => <div
+        className={row.method === 'service' ? 'dependency-row dependency-service' : 'dependency-row'} key={row.id}>
         <div className="dependency-name">
           <strong>{row.name}</strong>
+          <span className="muted">{methods[row.method]}{row.usage && ` · ${row.usage}`}</span>
+          {row.path && <code className="dependency-path muted">{row.path}</code>}
           {row.error && <span className="dependency-error">{row.error}</span>}
           {row.note && <span className="muted">{row.note}</span>}
         </div>
-        <div className="dependency-version"><span className="muted">当前</span><span>{row.current ?? '—'}</span></div>
-        <div className="dependency-version"><span className="muted">上游</span><span>{row.latest ?? '—'}</span></div>
+        {row.method !== 'service' && <div className="dependency-version"><span className="muted">当前</span><span>{row.current ?? '—'}</span></div>}
+        {row.method !== 'service' && <div className="dependency-version"><span className="muted">上游</span><span>{row.latest ?? '—'}</span></div>}
         <div className="dependency-actions">
-          {row.current && row.target && <button className="secondary small" disabled={busy || checking}
+          <span className={row.status === 'update' ? 'pill' : row.status === 'manual-update' ? 'pill amber' : 'muted'}>
+            {statuses[row.status]}
+          </span>
+          {row.current && row.target && <button className="secondary small" disabled={blocked}
             onClick={() => void update({ kind: 'version', id: row.id, current: row.current!, target: row.target! })}>
             <Download size={14} aria-hidden="true" />更新至 {row.target}
           </button>}
-          {row.current && row.crossTarget && <button className="secondary small" disabled={busy || checking}
+          {row.current && row.crossTarget && <button className="secondary small" disabled={blocked}
             onClick={() => setConfirmation({ kind: 'version', id: row.id, current: row.current!, target: row.crossTarget!, allowMajor: true })}>
             跨版本至 {row.crossTarget}
           </button>}
@@ -114,7 +155,7 @@ export function DependenciesView({ api, reloadGit }: { api: Studio; reloadGit: (
         : <p>{rows.find(row => row.id === confirmation.id)?.name} 将从 {confirmation.current} 更新至 {confirmation.target}。{confirmation.id === 'fancybox' && '请先确认新版 Fancybox 的授权条款适用于本站。'}构建通过后，还应在本地预览检查相关页面的交互。</p>}
       <div className="dialog-actions">
         <button className="secondary" data-initial-focus onClick={() => setConfirmation(null)}>取消</button>
-        <button className="primary" onClick={() => void update(confirmation)}>确认更新</button>
+        <button className="primary" disabled={blocked} onClick={() => void update(confirmation)}>确认更新</button>
       </div>
     </Modal>}
   </>

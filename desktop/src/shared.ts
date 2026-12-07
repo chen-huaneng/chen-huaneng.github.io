@@ -41,6 +41,10 @@ export type DependencyRow = {
   name: string
   group: string
   source: string
+  path?: string
+  usage?: string
+  method: 'local' | 'cdn' | 'go' | 'theme' | 'pin' | 'manual' | 'bundled' | 'workflow' | 'service'
+  status: 'unchecked' | 'update' | 'manual-update' | 'current' | 'unavailable' | 'check-failed' | 'unknown' | 'bundled' | 'unversioned'
   current?: string
   latest?: string | null
   target?: string | null

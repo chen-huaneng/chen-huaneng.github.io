@@ -221,14 +221,18 @@ h1, h2, p, dl, dd { margin: 0; }
 .panel { padding: 14px; min-width: 0; }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 8px; }
 .dependency-group, .dependency-task { margin-bottom: 12px; }
+.dependency-summary { margin: 0 0 12px; font-size: 13px; }
 .dependency-group { container-type: inline-size; }
-.dependency-row { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(4.5rem, max-content) minmax(4.5rem, max-content) minmax(8rem, max-content); align-items: center; gap: 12px; padding-block: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.dependency-row { display: grid; grid-template-columns: minmax(10rem, 1fr) repeat(2, minmax(4.5rem, 6.5rem)) minmax(8rem, 14rem); align-items: center; gap: 12px; padding-block: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.dependency-service { grid-template-columns: minmax(0, 1fr) auto; }
 .dependency-name, .dependency-version { display: grid; gap: 3px; overflow-wrap: anywhere; min-width: 0; }
 .dependency-version .muted { font-size: 11px; }
+.dependency-version { font-variant-numeric: tabular-nums; }
+.dependency-path { font-size: 11px; }
 .dependency-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 5px; }
 .dependency-error { color: var(--red); overflow-wrap: anywhere; }
 .dependency-task pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-@container (max-width: 31rem) {
+@container (max-width: 37rem) {
   .dependency-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dependency-name, .dependency-actions { grid-column: 1 / -1; }
   .dependency-actions { justify-content: flex-start; }

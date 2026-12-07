@@ -40,12 +40,16 @@ GITHUB = "https://github.com/"
 NPM = "https://www.npmjs.com/package/"
 HEAD = "layouts/partials/head.html"
 EXTEND_HEAD = "layouts/partials/extend_head.html"
+WORKFLOW = ".github/workflows/hugo.yaml"
 GALLERY = "github.com/mfg92/hugo-shortcode-gallery"
 CATALOG = {
     "wenkai": Dependency("霞鹜文楷 Screen", "字体", NPM + "lxgw-wenkai-screen-web", HEAD,
                          r'fonts/wenkai-screen-([^/]+)/critical\.woff2', "npm", "lxgw-wenkai-screen-web", "wenkai"),
     "maple": Dependency("Maple Mono NF CN", "字体", GITHUB + "subframe7536/Maple-font/releases", HEAD,
                         r'fonts/maple-mono-nf-cn-([^/]+)/latin\.woff2', "github", "subframe7536/Maple-font", "maple"),
+    "sourcehan": Dependency("思源黑体 CN", "字体", GITHUB + "adobe-fonts/source-han-sans/releases",
+                            "assets/css/extended/typography.css", r'fonts/source-han-sans-cn-([^/]+)/',
+                            "source-han", "adobe-fonts/source-han-sans", "manual"),
     "fontawesome": Dependency("Font Awesome", "页面组件", NPM + "@fortawesome/fontawesome-free", EXTEND_HEAD,
                               r'font-awesome/([^/]+)/css/all\.min\.css', "npm", "@fortawesome/fontawesome-free", major=7,
                               assets=("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/{version}/css/all.min.css",)),
@@ -67,17 +71,42 @@ CATALOG = {
                                         for ext in ("css", "js"))),
     "pdfjs": Dependency("PDF.js", "页面组件", GITHUB + "mozilla/pdf.js/releases", "static/js/pdfjs/build/pdf.mjs",
                         r'pdfjsVersion = ([0-9.]+)', "github", "mozilla/pdf.js", "pdfjs", major=5),
-    "gallery": Dependency("Hugo Shortcode Gallery", "Hugo", GITHUB + "mfg92/hugo-shortcode-gallery/tags", "go.mod",
+    "gallery": Dependency("Hugo Shortcode Gallery", "主题与模块", GITHUB + "mfg92/hugo-shortcode-gallery/tags", "go.mod",
                           rf'{re.escape(GALLERY)}\s+v([0-9.]+)', "go", GALLERY, "go", major=1),
-    "papermod": Dependency("PaperMod", "Hugo", GITHUB + "adityatelange/hugo-PaperMod/releases", "", "",
+    "papermod": Dependency("PaperMod", "主题与模块", GITHUB + "adityatelange/hugo-PaperMod/releases", "themes/PaperMod", "",
                            "github", "adityatelange/hugo-PaperMod", "theme"),
-    "hugo": Dependency("Hugo（部署）", "Hugo", GITHUB + "gohugoio/hugo/releases", ".github/workflows/hugo.yaml",
-                       r'(?m)^[ \t]+HUGO_VERSION:[ \t]*"?([0-9.]+)', "github", "gohugoio/hugo", "pin", major=0),
-    "go": Dependency("Go（部署）", "Hugo", "https://go.dev/dl/", ".github/workflows/hugo.yaml",
-                     r'(?m)^[ \t]+GO_VERSION:[ \t]*"?([0-9.]+)', "go-toolchain", "go", "pin", major=1),
-    "node": Dependency("Node.js（部署）", "Hugo", "https://nodejs.org/en/download", ".github/workflows/hugo.yaml",
-                       r'(?m)^[ \t]+NODE_VERSION:[ \t]*"?([0-9.]+)', "node-toolchain", "node", "pin", major=22),
+    "fuse": Dependency("Fuse.js", "主题与模块", GITHUB + "krisk/Fuse/releases",
+                       "themes/PaperMod/assets/js/fuse.basic.min.js", r'Fuse\.js v([0-9.]+)',
+                       "", "", "bundled"),
+    "hugo": Dependency("Hugo", "部署工具", GITHUB + "gohugoio/hugo/releases", WORKFLOW,
+                       r"""(?m)^[ \t]+HUGO_VERSION:[ \t]*['"]?([0-9.]+)""", "github", "gohugoio/hugo", "pin", major=0),
+    "go": Dependency("Go", "部署工具", "https://go.dev/dl/", WORKFLOW,
+                     r"""(?m)^[ \t]+GO_VERSION:[ \t]*['"]?([0-9.]+)""", "go-toolchain", "go", "pin", major=1),
+    "node": Dependency("Node.js", "部署工具", "https://nodejs.org/en/download", WORKFLOW,
+                       r"""(?m)^[ \t]+NODE_VERSION:[ \t]*['"]?([0-9.]+)""", "node-toolchain", "node", "pin", major=22),
 }
+
+USAGE = {
+    "wenkai": "站点基础字体，由管理器生成本地 WOFF2 子集",
+    "maple": "代码块与行内代码，由管理器生成本地 WOFF2 子集",
+    "sourcehan": "文章正文排版，手动替换 static/fonts 中的地区子集、许可证和 CSS 引用",
+    "fontawesome": "页脚、社交链接和站点图标",
+    "fancybox": "文章与相册的图片灯箱",
+    "swiper": "文章图片轮播",
+    "mathjax": "文章中的 LaTeX 公式",
+    "maplibre": "时光胶囊地图，更新时重新计算资源完整性校验值",
+    "pdfjs": "文章内嵌 PDF 阅读器",
+    "gallery": "相册短代码，由 Hugo Modules 加载",
+    "papermod": "站点主题，可更新到发行标签或同步子模块远程分支",
+    "fuse": "站内搜索，由 PaperMod 提供，随主题更新",
+    "hugo": "GitHub Pages 构建工具，更新后使用本机 Hugo 验证",
+    "go": "GitHub Pages 构建环境，用于解析 Hugo 模块",
+    "node": "GitHub Pages 构建环境中的 Node.js",
+}
+
+ACTION_USE = re.compile(
+    r"""(?m)^\s*(?:-\s+)?uses:\s*['"]?([\w.-]+/[\w.-]+)((?:/[\w.-]+)*)@([^'"#\s]+)"""
+)
 
 UNVERSIONED = (
     ("gallery-external", "相册外链脚本", "https://immmmm.com/", "相册瀑布流、图片状态和预览脚本使用的是无版本 URL。"),
@@ -191,6 +220,12 @@ def github_fallback(package, include_tags):
 
 def releases(dependency):
     package = dependency.package
+    if dependency.registry == "source-han":
+        entry = get_json(f"https://api.github.com/repos/{package}/releases/latest")
+        tag = entry["tag_name"].removesuffix("R").lstrip("v")
+        if not version(tag):
+            raise ValueError("无法识别思源黑体的上游版本。")
+        return {tag: entry}
     if dependency.registry == "npm":
         metadata = get_json("https://registry.npmjs.org/" + quote(package, safe="@"), "application/vnd.npm.install-v1+json")
         return {value: entry for value, entry in metadata["versions"].items() if version(value)}
@@ -246,29 +281,101 @@ def cross_target(dependency, latest, baseline):
 
 def inspect(root, key, online):
     dependency = CATALOG[key]
-    row = {"id": key, "name": dependency.name, "group": dependency.group, "source": dependency.source}
+    method = {"wenkai": "local", "maple": "local", "pdfjs": "local"}.get(dependency.strategy, dependency.strategy)
+    row = {"id": key, "name": dependency.name, "group": dependency.group, "source": dependency.source,
+           "path": dependency.file, "method": method, "usage": USAGE[key]}
     try:
         current, baseline = current_version(root, dependency)
         row["current"] = current
+    except (FileNotFoundError, PermissionError):
+        row.update(status="unavailable", error="无法读取版本来源，请检查文件是否存在且可读。")
+        return row
+    except Exception as error:
+        row.update(status="unavailable", error=str(error))
+        return row
+    try:
+        if method == "bundled":
+            row["status"] = "bundled"
+            return row
+        row["status"] = "unchecked"
         if online:
             latest, target = available(dependency, releases(dependency), baseline)
+            row["latest"] = latest
+            if not latest:
+                row["status"] = "unknown"
+                return row
+            if method == "manual":
+                row["status"] = "manual-update" if target else "current"
+                return row
             cross = cross_target(dependency, latest, baseline)
-            row.update(latest=latest, target=None if target == cross else target, crossTarget=cross)
+            row.update(target=None if target == cross else target, crossTarget=cross,
+                       status="update" if target or cross else "current")
             if latest and baseline and version(latest)[0] > version(baseline)[0] and not cross:
                 row["note"] = "跨主版本需要迁移包名或调用接口，请参考上游文档。"
-            if dependency.strategy == "pin":
-                description = "此项修改 GitHub Pages 部署版本，构建验证使用本机工具。"
-                row["note"] = f"{row['note']} {description}" if "note" in row else description
+                if not target:
+                    row["status"] = "manual-update"
+            if method == "theme" and not baseline:
+                row["status"] = "unknown"
     except Exception as error:
-        row["error"] = str(error)
+        row.update(status="check-failed", error=str(error))
+    return row
+
+
+def workflow_dependencies(root):
+    uses = {}
+    source = (root / WORKFLOW).read_text(encoding="utf-8")
+    for package, subpath, ref in ACTION_USE.findall(source):
+        paths, refs = uses.setdefault(package, (set(), set()))
+        paths.add(subpath.lstrip("/"))
+        refs.add(ref)
+    return uses
+
+
+def inspect_action(package, paths, refs, online):
+    source = f"{GITHUB}{package}/releases"
+    row = {"id": f"action:{package}", "name": package, "group": "GitHub Actions", "source": source,
+           "path": WORKFLOW, "method": "workflow", "current": " / ".join(sorted(refs)), "status": "unchecked"}
+    row["usage"] = "、".join(sorted(paths - {""}))
+    if not online:
+        return row
+    try:
+        dependency = Dependency(package, row["group"], source, WORKFLOW, "", "github", package)
+        latest = max(releases(dependency), key=comparable, default=None)
+        versions = [version(ref) for ref in refs]
+        # A ref such as v5 already follows patches within the v5 line.
+        row["latest"] = f"v{latest}" if latest else None
+        row["status"] = "unknown"
+        if latest and all(versions):
+            target = version(latest)
+            behind = any(target[:1] > ref if len(ref) == 1 else comparable(latest) > ref + (0,) * (3 - len(ref))
+                         for ref in versions)
+            row["status"] = "manual-update" if behind else "current"
+            if behind:
+                row["note"] = "在工作流中修改 uses 引用，并用 GitHub Pages 构建验证。"
+    except Exception as error:
+        row.update(status="check-failed", error=str(error))
     return row
 
 
 def list_dependencies(root, online):
+    actions = {}
+    workflow_error = None
+    try:
+        actions = workflow_dependencies(root)
+    except OSError:
+        workflow_error = {"id": "workflow-error", "name": "部署工作流", "group": "GitHub Actions", "source": "",
+                          "path": WORKFLOW, "method": "workflow", "status": "unavailable",
+                          "error": "无法读取工作流，请检查文件是否存在且可读。"}
     with ThreadPoolExecutor(max_workers=6) as workers:
-        rows = list(workers.map(lambda key: inspect(root, key, online), CATALOG))
-    rows.extend({"id": key, "name": name, "group": "在线服务", "source": source, "note": note}
-                for key, name, source, note in UNVERSIONED)
+        entries = [workers.submit(inspect, root, key, online) for key in CATALOG]
+        entries.extend(workers.submit(inspect_action, package, paths, refs, online)
+                       for package, (paths, refs) in actions.items())
+        rows = [entry.result() for entry in entries]
+    if workflow_error:
+        rows.append(workflow_error)
+    rows.extend({"id": key, "name": name, "group": "在线服务", "source": source,
+                 "usage": usage, "method": "service", "status": "unversioned"}
+                for key, name, source, usage in UNVERSIONED)
     return rows
 
 
@@ -573,6 +680,8 @@ def sync_hugo(root):
 
 def update(root, cache, key, expected, target, allow_major=False):
     dependency = CATALOG[key]
+    if dependency.strategy in ("manual", "bundled"):
+        raise ValueError("此依赖没有独立的自动更新操作。")
     current, baseline = current_version(root, dependency)
     if current != expected:
         raise ValueError("当前版本已变动，请重新检查。")
