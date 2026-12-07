@@ -2,7 +2,6 @@ function initBackToTop() {
     const link = document.getElementById('top-link');
     if (!link) return;
 
-    const hasProgress = link.classList.contains('post-top-link');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let scrollLimit;
@@ -12,13 +11,11 @@ function initBackToTop() {
         frame = requestAnimationFrame(() => {
             frame = 0;
             const viewport = document.documentElement.clientHeight;
-            const threshold = hasProgress ? Math.min(viewport * 0.8, 480) : 800;
+            const threshold = Math.min(viewport * 0.8, 480);
             link.classList.toggle('hidden', window.scrollY <= threshold);
-            if (hasProgress) {
-                scrollLimit ??= document.documentElement.scrollHeight - viewport;
-                const progress = scrollLimit > 0 ? Math.max(0, Math.min(window.scrollY / scrollLimit, 1)) : 0;
-                link.style.setProperty('--post-scroll-progress', progress.toFixed(4));
-            }
+            scrollLimit ??= document.documentElement.scrollHeight - viewport;
+            const progress = scrollLimit > 0 ? Math.max(0, Math.min(window.scrollY / scrollLimit, 1)) : 0;
+            link.style.setProperty('--post-scroll-progress', progress.toFixed(4));
         });
     }
 
@@ -30,7 +27,7 @@ function initBackToTop() {
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('pageshow', measure);
     window.addEventListener('resize', measure);
-    if (hasProgress && 'ResizeObserver' in window) {
+    if ('ResizeObserver' in window) {
         new ResizeObserver(measure).observe(document.body);
     }
     link.addEventListener('click', (event) => {

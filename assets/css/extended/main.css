@@ -89,7 +89,8 @@ body,
     line-height: 1.5;
 }
 
-.recent-posts-title {
+.recent-posts-title,
+.archive-entry-title a {
     overflow-wrap: anywhere;
 }
 
@@ -100,30 +101,18 @@ body,
     font-variant-numeric: tabular-nums;
 }
 
-.recent-posts-header a,
 .archive-header-link {
     padding: 0.2em 0.4em;
     margin-inline: -0.4em;
-}
-
-.recent-posts-row {
-    padding-inline: 0.5rem;
-    margin-inline: -0.5rem;
-}
-
-:is(.recent-posts-header a, .recent-posts-row, .archive-header-link, .archive-entry) {
     border-radius: 0.375rem;
 }
 
-:is(.recent-posts-header a, .recent-posts-row, .archive-header-link, .archive-entry):hover,
-:is(.recent-posts-header a, .recent-posts-row, .archive-header-link):focus-visible,
-.archive-entry:has(.entry-link:focus-visible) {
+.archive-header-link:is(:hover, :focus-visible) {
     background-color: var(--link-highlight-bg);
     color: var(--link-highlight-ink);
 }
 
-.recent-posts-row:is(:hover, :focus-visible) time,
-.archive-entry:is(:hover, :has(.entry-link:focus-visible)) .archive-entry-title {
+:is(.recent-posts-header a, .recent-posts-title a, .archive-entry-title a):is(:hover, :focus-visible) {
     color: var(--link-highlight-ink);
 }
 

@@ -31,11 +31,9 @@
 {{- end }}
 
 {{- if not site.Params.disableScrollToTop }}
-{{- $isPost := and .IsPage (eq .Section "posts") }}
-<a href="#top" id="top-link" class="top-link hidden{{ if $isPost }} post-top-link{{ end }}"
+<a href="#top" id="top-link" class="top-link post-top-link hidden"
    aria-label="{{ i18n "back_to_top" | default "Back to top" }}"
    title="{{ i18n "back_to_top" | default "Back to top" }}" accesskey="g">
-    {{- if $isPost }}
     <svg class="post-top-link__ring" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle class="post-top-link__track" cx="24" cy="24" r="21"></circle>
         <circle class="post-top-link__progress" cx="24" cy="24" r="21" pathLength="1"></circle>
@@ -44,9 +42,6 @@
          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 11l6-6 6 6M12 5v14"></path>
     </svg>
-    {{- else }}
-    <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden="true"><path d="M12 6H0l6-6z"></path></svg>
-    {{- end }}
 </a>
 {{- end }}
 

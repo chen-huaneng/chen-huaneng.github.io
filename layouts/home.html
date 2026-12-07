@@ -24,13 +24,11 @@
     </header>
     <ul class="recent-posts-list" role="list">
       {{- range first 8 .ByDate.Reverse }}
-      <li>
-        <a class="recent-posts-row" href="{{ .RelPermalink }}">
-          <span class="recent-posts-title">{{ .Title }}{{ if .Draft }} <small>（草稿）</small>{{ end }}</span>
-          {{- if not .Date.IsZero }}
-          <time datetime="{{ .Date.Format "2006-01-02" }}" aria-label="{{ .Date.Format "2006年1月2日" }}">{{ .Date.Format "01-02" }}</time>
-          {{- end }}
-        </a>
+      <li class="recent-posts-row">
+        <span class="recent-posts-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <small>（草稿）</small>{{ end }}</span>
+        {{- if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}" aria-label="{{ .Date.Format "2006年1月2日" }}">{{ .Date.Format "01-02" }}</time>
+        {{- end }}
       </li>
       {{- end }}
     </ul>

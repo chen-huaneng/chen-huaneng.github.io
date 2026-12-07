@@ -22,6 +22,7 @@
     color: var(--link-highlight-ink);
     box-shadow: var(--toc-fab-shadow);
     filter: none;
+    transform: none;
     transition: opacity 200ms ease, visibility 200ms ease, transform 200ms ease;
 }
 
