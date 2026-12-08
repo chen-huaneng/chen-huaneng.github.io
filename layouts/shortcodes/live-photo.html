@@ -17,17 +17,24 @@
   {{- $hasDimensions := and $image (in (slice "jpeg" "png" "webp" "gif" "bmp" "tiff") $image.MediaType.SubType) -}}
   <figure class="post-figure live-photo" data-live-photo{{ if $hasDimensions }} style="--live-photo-width:{{ $image.Width }}px"{{ end }}>
     <div class="live-photo__frame">
+      {{- if .Page.Site.Params.fancybox }}
+      <a class="live-photo__image-link" href="{{ $src }}" data-fancybox="gallery" data-type="image"
+        data-lightbox-live="{{ $video }}"
+        {{- with .Get "caption" }} data-caption="{{ . | transform.HTMLEscape }}"{{ end -}}
+        {{- if not (or (.Get "alt") (.Get "caption")) }} aria-label="{{ i18n "live_photo_view" | default "View Live Photo" }}"{{ end }}>
+      {{- end }}
       <img src="{{ $src }}" alt="{{ .Get "alt" | default (.Get "caption") | default "" }}" loading="lazy" decoding="async" draggable="false"
         {{- if $hasDimensions }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }}>
-      <video data-src="{{ $video }}" preload="none" playsinline muted aria-hidden="true"></video>
+      {{- if .Page.Site.Params.fancybox }}</a>{{ end }}
+      <video class="live-photo__video" data-src="{{ $video }}" preload="none" playsinline muted aria-hidden="true"></video>
       <button class="live-photo__badge" type="button" aria-label="{{ $play }}" aria-pressed="false"
               data-play="{{ $play }}" data-stop="{{ $stop }}" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <circle cx="12" cy="12" r="6.5"></circle>
-          <circle cx="12" cy="12" r="10" stroke-dasharray="2.2 2.1"></circle>
+          <circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none"></circle>
+          <circle cx="12" cy="12" r="6"></circle>
+          <circle cx="12" cy="12" r="9" stroke-dasharray="1.8 2.2"></circle>
         </svg>
-        <span aria-hidden="true">LIVE</span>
+        <span aria-hidden="true">{{ i18n "live_photo_badge" | default "LIVE" }}</span>
       </button>
     </div>
     {{- with .Get "caption" }}

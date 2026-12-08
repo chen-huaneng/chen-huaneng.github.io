@@ -257,23 +257,15 @@ See the section on [`基本语法测试`](#custom-id).
 
 ![](test4.jpg "Test")
 
-Hugo 支持的图片引用方式：
-
-{{< figure
-  align=center
-  src="test.jpg"
-  caption="鬼刀的海琴烟"
->}}
-
 #### 链接图片
 
 给图片增加链接，请将图像的 Markdown 括在方括号中，然后将链接添加在圆括号中。
 
 ```markdown
-[![鬼刀的海琴烟](test.jpg "海琴烟")](https:chen-huaneng.github.io/)
+[![鬼刀的海琴烟](test.jpg "海琴烟")](https://chen-huaneng.github.io/)
 ```
 
-[![鬼刀的海琴烟](test.jpg "海琴烟")](https:chen-huaneng.github.io/)
+[![鬼刀的海琴烟](test.jpg "海琴烟")](https://chen-huaneng.github.io/)
 
 #### 图片标题与布局
 
@@ -631,14 +623,6 @@ $$
 
 ## Hugo Rich Content and Shortcodes
 
-### Figure Shortcode
-
-{{< figure 
-  src="https://images.unsplash.com/photo-1702382930514-9759f4ca5469" 
-  attr="Photo by [Aditya Telange](https://unsplash.com/@adityatelange?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash) on [Unsplash](https://unsplash.com/photos/Z0lL0okYjy0?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash)" 
-  align=center
->}}
-
 ### Bilibili Shortcode
 
 {{< bilibili src="//player.bilibili.com/player.html?isOutside=true&aid=115021304561914&bvid=BV1LsbhzBEfJ&cid=31665424057&p=1" >}}
@@ -672,9 +656,11 @@ $$
 
 {{< steam 646570 >}}
 
-### fancybox
+### 图片灯箱 {#fancybox}
 
-{{< figure src="test2.webp" title="绘梨衣" caption="Sakura & 绘梨衣 の Rilakkuma" >}}
+点击正文图片可以打开灯箱。用左右箭头、键盘方向键、鼠标滚轮或触屏滑动切换图片。工具栏可以缩放、复位和打开缩略图。退出灯箱时会回到打开它的位置。
+
+正文图片和实况照片一起浏览。每组瀑布流和轮播各有自己的浏览顺序。
 
 ### 实况照片
 
@@ -682,9 +668,11 @@ $$
 
 #### 播放示例
 
-把鼠标移到图片上，或在触屏上按住图片，可以静音预览。移开鼠标或松手会恢复封面。点击或轻触 **LIVE** 可播放完整片段，如果短片含有音轨，这种方式可以播放声音。再次按下 **LIVE** 或播放结束后，画面回到封面。键盘也可以用 Tab 聚焦 **LIVE**，再按 Enter 或空格播放。
+把鼠标移到图片上，或在触屏上按住图片，可以静音预览。移开鼠标或松手会恢复封面。点击左上角的 **实况** 可播放完整片段，如果短片含有音轨，则会播放声音。再次点击或播放结束后，画面回到封面。键盘也可以用 Tab 聚焦 **实况**，再按 Enter 或空格播放。
 
 {{< live-photo src="test3.jpg" video="live-photo-demo.mp4" alt="《鬼刀》中的海琴烟" caption="使用文章现有图片制作的 3 秒动态示例" >}}
+
+点击封面可以放大照片。灯箱里的照片左上角也有 **实况** 按钮，并支持悬停、长按预览。切换图片或关闭灯箱会结束播放。
 
 上面的短片用原图制作了一个 3 秒的缩放效果。把封面和短片与文章的 `index.md` 放在同一目录，就可以直接用文件名引用。
 
@@ -716,7 +704,7 @@ $$
 2. **Android**：如果相机将动态照片保存为内嵌视频的 JPG，把原始文件交给 PicForge 的「Android 动态照片」工具，可拆出静态图和 MP4。如果手机已经导出了两个独立文件，可以直接使用。[PicForge](https://picforge.de/)
 3. 将得到的封面和短片放进文章目录，把文件名填入 `src` 和 `video`。两份素材最好使用相同的画面比例，否则播放时视频可能被裁切。
 
-浏览器启用「减少动态效果」时，鼠标悬停会保留静态封面，仍可主动点击 **LIVE** 播放。浏览器无法播放短片或 JavaScript 被禁用时，照片仍可作为静态图查看。
+浏览器启用「减少动态效果」时，鼠标悬停会保留静态封面，仍可主动点击 **实况** 播放。浏览器无法播放短片或 JavaScript 被禁用时，照片仍可作为静态图查看。
 
 ### 嵌入 PDF
 

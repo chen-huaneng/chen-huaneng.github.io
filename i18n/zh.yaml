@@ -44,6 +44,12 @@
 - id: live_photo_play
   translation: "播放实况照片"
 
+- id: live_photo_view
+  translation: "查看实况照片"
+
+- id: live_photo_badge
+  translation: "实况"
+
 - id: live_photo_stop
   translation: "停止播放实况照片"
 

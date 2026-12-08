@@ -1,3 +1,5 @@
+import { connectLivePhoto } from './live-photo.js';
+
 function initBackToTop() {
     const link = document.getElementById('top-link');
     if (!link) return;
@@ -130,98 +132,28 @@ function initLivePhotos() {
     const photos = document.querySelectorAll('[data-live-photo]');
     if (!photos.length) return;
 
-    const hover = matchMedia('(hover: hover) and (pointer: fine)');
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let stopActive;
-
+    let active;
     for (const photo of photos) {
         const frame = photo.querySelector('.live-photo__frame');
-        const video = frame.querySelector('video');
-        const button = frame.querySelector('button');
-        const status = photo.querySelector('[role="status"]');
-        let mode;
-        let press;
-
-        function release() {
-            clearTimeout(press?.timer);
-            press = undefined;
-            if (mode?.held) stop();
-        }
-
-        function stop() {
-            mode = undefined;
-            video.pause();
-            photo.classList.remove('is-playing');
-            button.setAttribute('aria-pressed', 'false');
-            button.setAttribute('aria-label', button.dataset.play);
-            if (stopActive === stop) stopActive = undefined;
-        }
-
-        async function start(preview, held = false) {
-            stopActive?.();
-            stopActive = stop;
-            const playback = { preview, held };
-            mode = playback;
-            status.textContent = '';
-            if (!video.hasAttribute('src')) video.src = video.dataset.src;
-            video.muted = preview || held;
-            video.currentTime = 0;
-            button.setAttribute('aria-pressed', 'true');
-            button.setAttribute('aria-label', button.dataset.stop);
-            try {
-                await video.play();
-                if (mode === playback) photo.classList.add('is-playing');
-            } catch {
-                if (mode !== playback) return;
-                stop();
-                if (!preview) status.textContent = status.dataset.error;
-            }
-        }
-
-        frame.addEventListener('pointerenter', (event) => {
-            if (event.pointerType === 'mouse' && hover.matches && !motion.matches && !stopActive) start(true);
+        const player = connectLivePhoto({
+            frame,
+            video: frame.querySelector('video'),
+            button: frame.querySelector('.live-photo__badge'),
+            status: photo.querySelector('[role="status"]'),
+            canPreview: () => !active,
+            onStart() {
+                if (active !== player) active?.stop();
+                active = player;
+            },
+            onStop() {
+                if (active === player) active = undefined;
+            },
         });
-        frame.addEventListener('pointerleave', () => {
-            if (mode?.preview) stop();
-        });
-        frame.addEventListener('pointerdown', (event) => {
-            if (event.pointerType === 'mouse' || !event.isPrimary || button.contains(event.target)) return;
-            release();
-            if (mode) return;
-            press = {
-                id: event.pointerId,
-                x: event.clientX,
-                y: event.clientY,
-                timer: setTimeout(() => start(false, true), 320),
-            };
-        });
-        frame.addEventListener('pointermove', (event) => {
-            if (press?.id === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 12) {
-                release();
-            }
-        });
-        for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-            frame.addEventListener(name, (event) => {
-                if (press?.id === event.pointerId) release();
-            });
-        }
-        frame.addEventListener('contextmenu', (event) => {
-            if (press) event.preventDefault();
-        });
-        button.addEventListener('click', () => {
-            if (mode && !mode.preview) stop();
-            else start(false);
-        });
-        video.addEventListener('ended', stop);
-        video.addEventListener('error', () => {
-            if (mode && !mode.preview) status.textContent = status.dataset.error;
-            stop();
-        });
-        button.hidden = false;
     }
 
+    document.addEventListener('blog-lightbox:open', () => active?.stop());
     document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopActive?.();
+        if (document.hidden) active?.stop();
     });
 }
 

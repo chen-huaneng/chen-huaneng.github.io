@@ -1,50 +1,60 @@
 {{- /* Footer custom content area start */ -}}
 {{- /*     Insert any custom code web-analytics, resources, etc. here */ -}}
-{{ if in .RawContent "<gallery>" }}
+{{ if findRE `<gallery(?:\s|>)` .RawContent }}
 {{/*  gallery瀑布流  */}}
 <script src="https://immmmm.com/waterfall.min.js"></script>
 <script src="https://immmmm.com/imgStatus.min.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    //外链 gallery 标签相册瀑布流
-    var photosAll = document.getElementsByTagName('gallery') || '';
-    if(photosAll){
-      for(var i=0;i < photosAll.length;i++){
-        photosAll[i].innerHTML = '<div class="gallery-photos">'+photosAll[i].innerHTML+'</div>'
-        var photosIMG = photosAll[i].getElementsByTagName('img')
-        for(var j=0;j < photosIMG.length;j++){
-          wrap(photosIMG[j], document.createElement('div'));
+    const galleries = Array.from(document.querySelectorAll('gallery'), (gallery, index) => {
+      const photos = document.createElement('div');
+      photos.className = 'gallery-photos';
+      photos.append(...gallery.childNodes);
+      gallery.append(photos);
+
+      for (const image of photos.querySelectorAll('img')) {
+        const media = image.closest('picture') || image;
+        const item = document.createElement('div');
+        item.className = 'gallery-photo';
+        media.before(item);
+        {{ if .Site.Params.fancybox }}
+        const source = image.getAttribute('src');
+        if (source && !media.closest('a')) {
+          const link = document.createElement('a');
+          link.href = source;
+          link.dataset.fancybox = 'waterfall-' + index;
+          link.dataset.type = 'image';
+          link.setAttribute('aria-label', image.alt || '查看大图');
+          link.append(media);
+          item.append(link);
+          continue;
         }
+        {{ end }}
+        item.append(media);
       }
-    }
-    function wrap(el, wrapper) {
-      wrapper.className = "gallery-photo";
-      el.parentNode.insertBefore(wrapper, el);
-      wrapper.appendChild(el);
-    }
-    //相册瀑布流
-    let galleryPhotos = document.querySelectorAll('.gallery-photos') || ''
-    if(galleryPhotos){
-      imgStatus.watch('.gallery-photo img', function(imgs) {
-        if(imgs.isDone()){
-          for(var i=0;i < galleryPhotos.length;i++){
-            waterfall(galleryPhotos[i]);
-            let pagePhoto = galleryPhotos[i].querySelectorAll('.gallery-photo');
-            for(var j=0;j < pagePhoto.length;j++){pagePhoto[j].className += " visible"};
-          }
+      return photos;
+    });
+
+    if (!galleries.some((gallery) => gallery.querySelector('img'))) return;
+
+    // 瀑布流脚本不可用时，图片仍可浏览。
+    const canLayout = typeof window.waterfall === 'function' && typeof window.imgStatus?.watch === 'function';
+    const layout = () => galleries.forEach((gallery) => window.waterfall(gallery));
+    const reveal = () => {
+      document.querySelectorAll('.gallery-photo').forEach((item) => item.classList.add('visible'));
+    };
+    if (canLayout) {
+      window.imgStatus.watch('.gallery-photo img', (images) => {
+        if (images.isDone()) {
+          layout();
+          reveal();
         }
       });
-      window.addEventListener('resize', function () {
-        for(var i=0;i < galleryPhotos.length;i++){
-          waterfall(galleryPhotos[i]);
-        }
-      });
+      window.addEventListener('resize', layout);
+    } else {
+      reveal();
     }
   });
-</script>
-<script type="text/javascript" src="https://immmmm.com/view-image.js"></script>
-<script>
-  window.ViewImage && ViewImage.init('.gallery-photo img')
 </script>
 {{ end }}
 {{- /* Footer custom content area end */ -}}

@@ -1,0 +1,89 @@
+.fancybox__container.blog-lightbox {
+    --fancybox-backdrop-bg: rgb(13 16 20 / 97%);
+    --f-toolbar-padding: 0.65rem clamp(0.4rem, 2vw, 1.5rem);
+    --f-toolbar-gap: 0.2rem;
+    --f-toolbar-font-size: 0.85rem;
+    --f-toolbar-text-shadow: none;
+    --f-button-width: 44px;
+    --f-button-height: 44px;
+    --f-button-border-radius: 12px;
+    --f-button-hover-bg: rgb(255 255 255 / 12%);
+    --f-button-active-bg: rgb(255 255 255 / 20%);
+    --f-button-svg-width: 20px;
+    --f-button-svg-height: 20px;
+    --f-button-svg-stroke-width: 1.65;
+    --f-arrow-pos: clamp(0.5rem, 2.5vw, 1.5rem);
+    --f-caption-padding: 0.5rem 0.75rem;
+}
+
+.blog-lightbox .f-carousel__toolbar {
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+    background: #161b22;
+}
+
+.blog-lightbox .f-carousel__toolbar__column {
+    align-items: center;
+}
+
+.blog-lightbox .f-carousel__toolbar__column.is-left {
+    padding-inline-start: 0.3rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.blog-lightbox .f-button.is-arrow {
+    border-radius: 50%;
+    background: rgb(22 27 34 / 90%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+}
+
+.blog-lightbox .f-button.is-arrow:hover {
+    background: #333d4a;
+}
+
+.blog-lightbox button:focus-visible,
+.blog-lightbox a:focus-visible {
+    outline: 2px solid #a7d5ff;
+    outline-offset: -2px;
+}
+
+.blog-lightbox__live .live-photo__video {
+    object-fit: contain;
+}
+
+.blog-lightbox__live .live-photo__badge,
+.blog-lightbox__live .live-photo__status:not(:empty) {
+    z-index: 11;
+}
+
+.blog-lightbox__live .live-photo__status:not(:empty) {
+    position: absolute;
+    inset-inline: 1rem;
+    inset-block-end: 1rem;
+    width: fit-content;
+    margin-block: 0;
+    margin-inline: auto;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    color: #fff;
+    background: #252d38;
+}
+
+@media (max-width: 420px) {
+    .fancybox__container.blog-lightbox {
+        --f-toolbar-gap: 0.1rem;
+        --f-button-width: 40px;
+    }
+
+    .blog-lightbox .fancybox__carousel > .f-button.is-arrow::before {
+        inset: -4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blog-lightbox,
+    .blog-lightbox * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

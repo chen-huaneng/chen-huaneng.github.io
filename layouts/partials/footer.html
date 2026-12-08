@@ -127,5 +127,5 @@
 {{- end }}
 {{- end }}
 
-{{- $controls := resources.Get "js/article-controls.js" | minify | fingerprint }}
+{{- $controls := resources.Get "js/article-controls.js" | js.Build (dict "minify" true) | fingerprint }}
 <script defer src="{{ $controls.RelPermalink }}" integrity="{{ $controls.Data.Integrity }}"></script>

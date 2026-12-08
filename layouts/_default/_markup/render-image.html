@@ -103,7 +103,7 @@
 
 <figure class="post-figure post-figure--{{ $layout }}" data-layout="{{ $layout }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
   {{- if .Page.Site.Params.fancybox }}
-  <a class="post-figure__link" data-fancybox="gallery" href="{{ $src | safeURL }}"{{ with $caption }} data-caption="{{ . }}"{{ end }}>
+  <a class="post-figure__link" data-fancybox="gallery" data-type="image" href="{{ $src | safeURL }}"{{ with $caption }} data-caption="{{ . | transform.HTMLEscape }}"{{ end }}>
     <picture>
       {{- if $webpSrc }}
       <source type="image/webp" srcset="{{ $webpSrc }}">

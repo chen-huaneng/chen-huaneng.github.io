@@ -1,7 +1,7 @@
 /* ==========================================================================
    正文图片标题（图注）—— 移植自 SuzuBlog（MarkdownImage.tsx / markdown.css）
    · 作用范围：仅 .post-content 中由 render-image 钩子生成的 .post-figure
-     不影响封面、头像、列表缩略图、瀑布流与 {{< figure >}} 短代码
+     不影响封面、头像、列表缩略图与瀑布流
    · 标记语法：![替代文本|布局或宽度](图片地址 "图片说明")
        布局：center（默认）/ wide / full / left / right / thumbnail
        宽度：60%（占正文宽度百分比），可与布局标记用逗号组合
@@ -77,6 +77,11 @@ body.dark {
 .post-content .post-figure > picture {
     display: block;
     max-width: 100%;
+}
+
+.post-content .swiper-slide > a[data-fancybox] {
+    display: block;
+    cursor: zoom-in;
 }
 
 /* Fancybox 灯箱链接：与图片同宽，避免点击热区横向溢出 */

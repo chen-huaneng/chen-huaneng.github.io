@@ -11,7 +11,8 @@
 <!-- FancyBox -->
 {{ if .Site.Params.fancybox }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css" />
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js"></script>
-<script>Fancybox.bind("[data-fancybox]", {});</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js"></script>
+{{- $script := resources.Get "js/lightbox.js" | js.Build (dict "minify" true) | fingerprint "sha256" }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{ end }}
 {{- /* Head custom content area end */ -}}

@@ -20,4 +20,6 @@
     rel="noopener nofollow noreferrer"
     aria-label="{{ i18n "new_tab" | default "在新标签页打开：" }}{{ .Text | plainify }}"
     {{- end }}>
-{{- .Text | safeHTML -}}</a>
+{{- /* 保留 Markdown 链接图片的目标，避免把灯箱链接嵌进另一个链接。 */ -}}
+{{- $text := replaceRE `(<a class="post-figure__link"[^>]*>)(\s*<picture>[\s\S]*?</picture>)\s*</a>` "$2" .Text -}}
+{{- $text | safeHTML -}}</a>

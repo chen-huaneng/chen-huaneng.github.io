@@ -89,9 +89,20 @@
     user-select: none;
 }
 
-.post-content .live-photo__frame video {
+.post-content .live-photo__image-link {
+    display: block;
+    cursor: zoom-in;
+}
+
+.post-content .live-photo__image-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+.live-photo__video {
     position: absolute;
     inset: 0;
+    z-index: 1;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
@@ -100,37 +111,40 @@
     transition: opacity 160ms ease;
 }
 
-.post-content .live-photo.is-playing video {
+.live-photo__frame.is-playing .live-photo__video,
+.blog-lightbox__live.is-playing .live-photo__video {
     opacity: 1;
 }
 
 .live-photo__badge:not([hidden]) {
     position: absolute;
-    inset-block-start: 0.65rem;
-    inset-inline-start: 0.65rem;
-    display: flex;
+    z-index: 2;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-block-size: 2.75rem;
-    padding: 0.25rem 0.65rem;
-    border: 1px solid rgb(255 255 255 / 40%);
+    gap: 0.25rem;
+    min-block-size: 1.9rem;
+    padding: 0.15rem 0.55rem 0.15rem 0.4rem;
+    border: 0;
     border-radius: 999px;
-    background: rgb(18 24 36 / 80%);
-    color: white;
-    font-size: 0.75rem;
+    background: rgb(255 255 255 / 78%);
+    color: #23262b;
+    -webkit-backdrop-filter: blur(7px) saturate(1.3);
+    backdrop-filter: blur(7px) saturate(1.3);
+    font-size: 0.7rem;
     font-weight: 650;
+    letter-spacing: 0.04em;
     line-height: 1;
     cursor: pointer;
 }
 
 .live-photo__badge:is(:hover, :focus-visible, [aria-pressed="true"]) {
-    background: #ffccd6;
-    color: #452431;
-    border-color: #ffccd6;
+    background: rgb(255 255 255 / 94%);
 }
 
 .live-photo__badge:focus-visible {
-    outline: 2px solid white;
+    outline: 2px solid currentColor;
     outline-offset: 2px;
 }
 
@@ -139,8 +153,14 @@
     block-size: 1rem;
 }
 
-.live-photo.is-playing .live-photo__badge svg {
-    transform: rotate(45deg);
+@media (prefers-reduced-motion: no-preference) {
+    .is-playing > .live-photo__badge svg {
+        animation: live-photo-spin 3s linear infinite;
+    }
+}
+
+@keyframes live-photo-spin {
+    to { transform: rotate(1turn); }
 }
 
 .live-photo__status:not(:empty) {
@@ -152,7 +172,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .top-link.post-top-link,
-    .post-content .live-photo__frame video {
+    .live-photo__video {
         transition: none;
     }
 
@@ -164,7 +184,7 @@
 @media print {
     .top-link.post-top-link,
     .live-photo__badge:not([hidden]),
-    .post-content .live-photo__frame video {
+    .live-photo__video {
         display: none;
     }
 }

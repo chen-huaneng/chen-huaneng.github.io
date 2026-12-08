@@ -4,9 +4,14 @@
     <div class="swiper swiper-container" id="imgloop-{{ .Ordinal }}">
         <div class="swiper-wrapper">
             {{$itItems := split (.Get 0) ","}}
-            {{range $itItems }}
+            {{ $group := printf "imgloop-%d" .Ordinal }}
+            {{ range $index, $src := $itItems }}
             <div class="swiper-slide">
-                <img src="{{.}}" alt="" loading="lazy">
+                {{ if $.Site.Params.fancybox }}
+                <a data-fancybox="{{ $group }}" data-type="image" href="{{ $src }}" aria-label="查看第 {{ add $index 1 }} 张大图">
+                {{ end }}
+                <img src="{{ $src }}" alt="" loading="lazy">
+                {{ if $.Site.Params.fancybox }}</a>{{ end }}
             </div>
             {{end}}
         </div>
