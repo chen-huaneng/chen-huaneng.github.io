@@ -1,6 +1,6 @@
 ---
 date: '2023-12-02 21:34:22'
-title: '【Hexo】如何使用Hexo框架的Fluid主题发布一篇Blog'
+title: '如何用 Hexo 的 Fluid 主题发布博客文章'
 tags: ["Hexo", "Fluid", Website]
 math: true
 ---

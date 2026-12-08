@@ -1,6 +1,6 @@
 ---
 date: '2024-11-20 21:27:20'
-title: '【Rainmeter】美化你的桌面'
+title: '用 Rainmeter 美化 Windows 桌面'
 tags: [Rainmeter, GUI, Windows]
 math: false
 ---

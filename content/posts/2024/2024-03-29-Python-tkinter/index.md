@@ -1,6 +1,6 @@
 ---
 date: '2024-03-29 17:31:24'
-title: '【Python】Python Tkinter'
+title: 'Python Tkinter'
 tags: [Python, Tkinter, GUI]
 math: false
 ---

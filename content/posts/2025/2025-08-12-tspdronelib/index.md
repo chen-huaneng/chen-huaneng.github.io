@@ -1,6 +1,6 @@
 ---
 date: '2025-08-12 15:02:24'
-title: '【Dataset】TSPDroneLIB by Bogyrbayeva et al. (2023)'
+title: 'TSPDroneLIB Dataset by Bogyrbayeva et al. (2023)'
 tags: [Dataset, TSP-D, FSTSP]
 math: true
 ---

@@ -1,6 +1,6 @@
 ---
 date: '2026-10-29T10:44:53+08:00'
-title: '【AI】ChatGPT的使用技巧'
+title: 'ChatGPT 使用技巧'
 tags: ["ChatGPT", "Academic", "AI"]
 math: false
 ---

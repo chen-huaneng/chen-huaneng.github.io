@@ -1,6 +1,6 @@
 ---
 date: '2023-11-07 18:12:22'
-title: '【Java】Dynamic And Static in Java'
+title: 'Static and Dynamic Binding in Java'
 tags: ["Java", "Polymorphism"]
 math: false
 ---

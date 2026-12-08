@@ -1,6 +1,6 @@
 ---
 date: '2024-10-11 21:20:13'
-title: '【Java】常见问题及解答'
+title: 'Java 常见问题及解答'
 tags: [Java]
 math: false
 ---

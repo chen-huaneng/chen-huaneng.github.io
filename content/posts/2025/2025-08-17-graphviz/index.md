@@ -1,7 +1,7 @@
 ---
 date: '2025-08-17 15:16:34'
-title: '【Graphviz】自动图形绘制软件'
-tags: [Drawing, Academic, Picture, PDF]
+title: '用 Graphviz 自动绘制图形'
+tags: [Drawing, Academic, Picture, PDF, Graphviz]
 math: false
 ---
 

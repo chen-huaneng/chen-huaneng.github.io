@@ -1,6 +1,6 @@
 ---
 date: '2024-10-24 15:15:12'
-title: '【LaTeX】（三）使用技巧'
+title: 'LaTeX（三）：使用技巧'
 tags: [LaTeX]
 math: true
 ---

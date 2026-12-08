@@ -1,6 +1,6 @@
 ---
 date: '2025-03-23 11:21:02'
-title: '【Python】Gurobi求解器'
+title: '在 Python 中使用 Gurobi 求解器'
 tags: [Python, Gurobi, ]
 math: true
 ---

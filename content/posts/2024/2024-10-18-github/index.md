@@ -1,6 +1,6 @@
 ---
 date: '2024-10-18 08:02:09'
-title: '【GitHub】代码远程存储仓库'
+title: '用 GitHub 远程托管代码'
 tags: [Github, Git, ]
 math: false
 ---

@@ -1,6 +1,6 @@
 ---
 date: '2025-08-12 14:32:03'
-title: '【Dataset】TSPLIB by Reinelt (1991)'
+title: 'TSPLIB Dataset by Reinelt (1991)'
 tags: [TSP, TSP-D, Dataset, STSP, ATSP, HCP, SOP, CVRP, TSPLIB]
 math: false
 ---

@@ -1,6 +1,6 @@
 ---
 date: '2024-10-18 08:57:12'
-title: '【Windows】Windows疑难问题解答记录'
+title: 'Windows 疑难问题解答记录'
 tags: [Windows, "Blog"]
 math: false
 ---

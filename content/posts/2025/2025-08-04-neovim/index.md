@@ -1,6 +1,6 @@
 ---
 date: '2025-08-04 13:49:14'
-title: '【Neovim】重构编辑器配置'
+title: '重构 Neovim 配置'
 tags: [Neovim, Vim]
 math: true
 ---

@@ -1,6 +1,6 @@
 ---
 date: '2024-10-25 15:47:46'
-title: '【Neovim】个性化配置属于自己的编辑器'
+title: '打造自己的 Neovim 配置'
 tags: [Vim, Neovim]
 math: true
 ---

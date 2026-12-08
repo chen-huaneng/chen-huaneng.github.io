@@ -1,6 +1,6 @@
 ---
 date: '2024-10-14 11:26:53'
-title: '【Git】Git简单入门'
+title: 'Git 简单入门'
 tags: [Git]
 math: false
 

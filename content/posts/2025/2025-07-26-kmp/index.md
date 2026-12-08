@@ -1,6 +1,6 @@
 ---
 date: '2025-07-26 18:10:11'
-title: '【Algorithm】Knuth-Morris-Pratt算法详解'
+title: 'Knuth-Morris-Pratt算法详解'
 tags: [Algorithm, Two Pointers, String, KMP]
 math: true
 ---

@@ -1,6 +1,6 @@
 ---
 date: '2023-12-10 21:53:19'
-title: '【Website】Beautify Your Blog Using Javascript'
+title: 'Beautify Your Blog Using JavaScript'
 tags: [Hexo, Fluid, Website, Javascript]
 math: false
 ---

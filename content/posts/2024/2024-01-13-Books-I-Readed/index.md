@@ -1,7 +1,7 @@
 ---
 date: '2024-01-13 21:07:36'
-title: '【Reading】我读过的书'
-tags: [Book, "Blog"]
+title: '我读过的书'
+tags: [Book, "Blog", Reading]
 math: false
 ---
 

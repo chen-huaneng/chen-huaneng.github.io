@@ -1,6 +1,6 @@
 ---
 date: '2024-01-04 22:35:00'
-title: '【Scoop】A command-line installer for Windows'
+title: 'Scoop: A Command-Line Installer for Windows'
 tags: [Scoop, Windows]
 math: false
 ---

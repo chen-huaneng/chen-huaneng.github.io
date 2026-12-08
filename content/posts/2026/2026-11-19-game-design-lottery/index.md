@@ -1,6 +1,6 @@
 ---
 date: '2026-11-19T21:01:44+08:00'
-title: '【Game Design】抽奖模型的“体感正确”：数值策划视角下的随机、保底与平衡'
+title: '游戏抽奖的“体感正确”：数值策划视角下的随机、保底与平衡'
 tags: ["Game Design", "In-Game Economy", "Pseudo-Random", "Game"]
 math: true
 draft: false

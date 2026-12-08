@@ -1,6 +1,6 @@
 ---
 date: '2024-10-29 20:17:07'
-title: '【Zotero】学术文献管理神器'
+title: '用 Zotero 管理学术文献'
 tags: [Zotero, Academic]
 math: true
 ---

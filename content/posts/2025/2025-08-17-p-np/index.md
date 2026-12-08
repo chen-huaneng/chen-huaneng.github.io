@@ -1,6 +1,6 @@
 ---
 date: '2025-08-17 07:50:43'
-title: '【Algorithm】P、NP、NPC和NP-Hard问题'
+title: 'P、NP、NP 完全和 NP 困难问题'
 tags: [Algorithm, Academic, Math, ]
 math: true
 ---
