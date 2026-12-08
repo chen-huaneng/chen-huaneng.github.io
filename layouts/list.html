@@ -1,5 +1,16 @@
 {{- define "main" }}
 
+{{- $isTag := and (eq .Kind "term") (eq .Data.Plural "tags") }}
+{{- $pages := union .RegularPages .Sections }}
+{{- if $isTag }}
+  {{- $pages = $pages.ByPublishDate.Reverse }}
+{{- end }}
+{{- $paginator := .Paginate $pages }}
+
+{{- if $isTag }}
+{{- $years := $paginator.Pages.GroupByPublishDate "2006" "desc" }}
+{{- partial "archive-index.html" (dict "page" . "years" $years "total" $paginator.TotalNumberOfElements "rssPage" .) }}
+{{- else }}
 {{- if .Title }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
@@ -34,10 +45,6 @@
 </div>
 {{- end }}
 
-{{- $pages := union .RegularPages .Sections }}
-
-{{- $paginator := .Paginate $pages }}
-
 {{- range $paginator.Pages }}
 {{- $class := "post-entry" }}
 {{- if $.Data.Term }}
@@ -67,6 +74,7 @@
   {{- end }}
   {{- end }}
 </article>
+{{- end }}
 {{- end }}
 
 {{- if gt $paginator.TotalPages 1 }}

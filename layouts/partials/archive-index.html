@@ -1,0 +1,53 @@
+{{- $page := .page -}}
+<div class="archive-index">
+  <header class="archive-index-header">
+    {{- if eq $page.Kind "term" }}
+    {{- partial "breadcrumbs.html" $page }}
+    {{- end }}
+    <h1>
+      {{ $page.Title }}
+      {{- if $page.Param "ShowRssButtonInSectionTermList" }}
+        {{- with .rssPage.OutputFormats.Get "rss" }}
+        <a class="archive-rss" href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+            <circle cx="5" cy="19" r="1" />
+          </svg>
+        </a>
+        {{- end }}
+      {{- end }}
+    </h1>
+    <p>共 {{ .total }} 篇文章</p>
+    {{- with $page.Description }}
+    <p>{{ . | markdownify }}</p>
+    {{- end }}
+  </header>
+
+  {{- if and (eq $page.Kind "term") $page.Content }}
+  <div class="post-content md-content">
+    {{- if $page.Param "disableAnchoredHeadings" }}
+    {{- $page.Content }}
+    {{- else }}
+    {{- partial "anchored_headings.html" $page.Content }}
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- range .years }}
+  <section class="archive-group" aria-labelledby="{{ .Key }}">
+    <h2 id="{{ .Key }}">
+      <a class="archive-year-link" href="#{{ .Key }}">{{ .Key }}</a>
+      <span>{{ len .Pages }} 篇</span>
+    </h2>
+    <ul class="archive-index-list" role="list">
+      {{- range .Pages.ByPublishDate.Reverse }}
+      {{- $date := .PublishDate }}
+      <li class="archive-post-row">
+        <span class="archive-post-title"><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>{{ if .Draft }} <small>（草稿）</small>{{ end }}</span>
+        <time datetime="{{ $date.Format "2006-01-02" }}" aria-label="{{ $date.Format "2006年1月2日" }}">{{ $date.Format "01-02" }}</time>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
