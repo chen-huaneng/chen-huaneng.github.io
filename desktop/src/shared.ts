@@ -1,6 +1,9 @@
 export type Photo = { name: string; size: number }
 export type Post = { path: string; title: string; date: string; draft: boolean | null; previewPath?: string }
 export type Preview = { phase: 'stopped' | 'starting' | 'running' | 'failed'; url?: string; log: string }
+export type HugoArtifact = { name: string; path: string; bytes: number; latest: number }
+export type HugoScan = { root: string; candidates: HugoArtifact[]; recent: number; skipped: number }
+export type HugoCleanupResult = { removed: number; bytes: number; errors: string[] }
 export type GitChange = { path: string; code: string; submodule?: boolean }
 export type GitState = { branch: string; tracking: string; ahead: number; behind: number; remote: boolean; unborn: boolean; changes: GitChange[] }
 export type GitDiff = { staged: string; unstaged: string }
@@ -71,6 +74,8 @@ export interface Studio {
   startPreview(): Promise<Preview>
   stopPreview(): Promise<Preview>
   openPreview(path?: string): Promise<void>
+  scanHugoArtifacts(): Promise<HugoScan>
+  cleanHugoArtifacts(): Promise<HugoCleanupResult>
   git(): Promise<GitState>
   gitFetch(): Promise<string>
   gitPull(): Promise<string>

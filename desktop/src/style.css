@@ -347,6 +347,12 @@ button.pill:hover { border-color: currentColor; }
 .fields .full { grid-column: 1 / -1; }
 .dialog-actions { position: sticky; bottom: 0; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 10px 18px; border-top: 1px solid var(--line); background: var(--bar); backdrop-filter: blur(16px); }
 .modal-copy { font-size: 14px; line-height: 1.6; padding: 1px 18px 14px; color: var(--muted); }
+.artifact-list { margin: 0 18px 14px; font-size: 13px; }
+.artifact-root { color: var(--muted); overflow-wrap: anywhere; margin: 6px 0 12px; }
+.artifact-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.artifact-row > div { min-width: 0; overflow-wrap: anywhere; }
+.artifact-row small { display: block; color: var(--muted); margin-top: 3px; }
+.artifact-row > span { flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .error { background: var(--red-soft); color: var(--red); padding: 9px 11px; margin: 11px 0; border-radius: 8px; line-height: 1.5; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .dialog .error { margin: 0 18px 12px; }
 .output { background: var(--fill); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 310px; overflow: auto; padding: 11px; border-radius: 8px; font-size: 12px; }

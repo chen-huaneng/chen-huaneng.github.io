@@ -3,11 +3,13 @@ import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { constants } from 'node:fs'
 import { copyFile, link, lstat, readdir, stat, unlink } from 'node:fs/promises'
 import { createServer } from 'node:net'
+import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import { promisify } from 'node:util'
 import { allPosts, exists, imageExtensions, inside, postInfo, updatePost } from './content'
-import { canDiscard, canStage, defaultCommitMessage, isStaged, type DependencyRow, type DependencyTask, type DependencyUpdate, type GitChange, type GitState, type Preview, type Studio } from './shared'
+import { scanHugoArtifacts, removeHugoArtifacts } from './hugo-artifacts'
+import { canDiscard, canStage, defaultCommitMessage, isStaged, type DependencyRow, type DependencyTask, type DependencyUpdate, type GitChange, type GitState, type HugoScan, type Preview, type Studio } from './shared'
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'studio', privileges: { standard: true, secure: true } }])
 const root = path.resolve(app.getAppPath(), '..')
@@ -25,6 +27,8 @@ let pendingPreview = 0
 let writeQueue = Promise.resolve()
 let dependencyTask: DependencyTask | null = null
 let dependencySequence = 0
+let hugoScan: HugoScan | undefined
+let cleaningHugo = false
 
 async function findPython() {
   const candidates = process.platform === 'win32' ? [['python'], ['py', '-3'], ['python3']] : [['python3'], ['python']]
@@ -200,6 +204,7 @@ async function freePort() {
 }
 
 async function startPreview() {
+  if (cleaningHugo) throw new Error('请先等待 Hugo 临时产物清理完成。')
   if (preview.phase === 'starting' || preview.phase === 'running') return preview
   const generation = ++pendingPreview
   preview = { phase: 'starting', log: '' }
@@ -360,6 +365,21 @@ const handlers: Studio = {
   preview: async () => preview,
   startPreview,
   stopPreview: async () => stopPreview(),
+  scanHugoArtifacts: async () => {
+    if (cleaningHugo) throw new Error('清理正在进行，请稍后重试。')
+    hugoScan = undefined
+    hugoScan = await scanHugoArtifacts(tmpdir())
+    return hugoScan
+  },
+  cleanHugoArtifacts: async () => {
+    if (cleaningHugo || siteProcess || preview.phase === 'starting' || dependencyTask?.phase === 'running') throw new Error('请先停止预览并等待其他 Hugo 操作完成。')
+    if (!hugoScan) throw new Error('请先扫描临时构建目录。')
+    const scan = hugoScan
+    hugoScan = undefined
+    cleaningHugo = true
+    try { return await removeHugoArtifacts(tmpdir(), scan) }
+    finally { cleaningHugo = false }
+  },
   openPreview: async (route = '/') => {
     if (preview.phase !== 'running' || !preview.url) throw new Error('请先启动本地预览。')
     const url = new URL(route, preview.url)

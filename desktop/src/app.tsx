@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, Package, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, X } from 'lucide-react'
-import type { Appearance, GitState, Photo, Post, Preview, Studio } from './shared'
+import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, Package, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, Trash2, X } from 'lucide-react'
+import type { Appearance, GitState, HugoScan, Photo, Post, Preview, Studio } from './shared'
 import { PhotosView, PostsView, GitView } from './views'
 import { DependenciesView } from './dependencies-view'
 import { photoAsset, Empty, errorText, Modal, OutputDetails, Picture } from './ui'
@@ -46,6 +46,10 @@ function hideTitleSpotlight(event: PointerEvent<HTMLHeadingElement>) {
   delete event.currentTarget.dataset.spotlight
 }
 
+function artifactSize(bytes: number) {
+  return bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(2)} GiB` : `${(bytes / 1024 ** 2).toFixed(1)} MiB`
+}
+
 function App() {
   const [page, setPage] = useState<Page>('home')
   const [appearance, setAppearance] = useState(savedAppearance)
@@ -60,6 +64,10 @@ function App() {
   const [git, setGit] = useState<GitState>()
   const [preview, setPreview] = useState<Preview>({ phase: 'stopped', log: '' })
   const [previewOpen, showPreview] = useState(false)
+  const [cleanupOpen, showCleanup] = useState(false)
+  const [cleanupBusy, setCleanupBusy] = useState(false)
+  const [scan, setScan] = useState<HugoScan>()
+  const [cleanupResult, setCleanupResult] = useState('')
   const [booting, setBooting] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [notice, setNotice] = useState<{ message: string; error: boolean } | null>(null)
@@ -162,6 +170,26 @@ function App() {
     })
   }
 
+  async function scanArtifacts() {
+    showCleanup(true)
+    setScan(undefined)
+    setCleanupResult('')
+    setCleanupBusy(true)
+    try { setScan(await api.scanHugoArtifacts()) }
+    catch (error) { setCleanupResult(errorText(error)) }
+    finally { setCleanupBusy(false) }
+  }
+
+  async function cleanArtifacts() {
+    setCleanupBusy(true)
+    try {
+      const result = await api.cleanHugoArtifacts()
+      setScan(undefined)
+      setCleanupResult(`已删除 ${result.removed} 个临时构建目录，文件逻辑大小 ${artifactSize(result.bytes)}。${result.errors.length ? '\n以下目录未完成清理：\n' + result.errors.join('\n') : ''}`)
+    } catch (error) { setCleanupResult(errorText(error)) }
+    finally { setCleanupBusy(false) }
+  }
+
   const sidebarLink = (key: Page) => {
     const { icon: Icon, label } = sections[key]
     const count = key === 'posts' ? posts.length : null
@@ -191,6 +219,7 @@ function App() {
               return <button type="button" key={option} aria-label={label} title={label} aria-pressed={appearance === option} onClick={() => changeAppearance(option)}><Icon size={15} aria-hidden="true" /></button>
             })}
           </div>
+          <button className="icon-button" title="清理 Hugo 临时构建产物" aria-label="清理 Hugo 临时构建产物" onClick={() => void scanArtifacts()}><Trash2 size={17} /></button>
           <button className="secondary small preview-button" onClick={() => preview.phase === 'stopped' ? void openPreview() : showPreview(true)}>{preview.phase === 'running' ? <span className="online" /> : <Play size={14} />}{preview.phase === 'running' ? '预览运行中' : preview.phase === 'starting' ? '正在启动预览' : '本地预览'}</button>
           <div className="window-buttons" role="group" aria-label="窗口操作">
             <button type="button" aria-label="最小化窗口" title="最小化" onClick={() => void run(() => api.windowAction('minimize'))}><Minus size={15} /></button>
@@ -240,6 +269,22 @@ function App() {
       <footer className="dialog-actions">
         {(preview.phase === 'running' || preview.phase === 'starting') && <button className="secondary left" onClick={() => void run(async () => setPreview(await api.stopPreview()))}><Square size={15} /> 停止预览</button>}
         {preview.phase === 'running' ? <button className="primary" onClick={() => void run(() => api.openPreview())}>在浏览器打开 <ArrowUpRight size={16} /></button> : <button className="primary" disabled={preview.phase === 'starting'} onClick={() => void openPreview()}><Play size={16} /> 启动预览</button>}
+      </footer>
+    </Modal>}
+    {cleanupOpen && <Modal title="清理 Hugo 临时构建产物" wide busy={cleanupBusy} close={() => showCleanup(false)}>
+      <p className="modal-copy">仅清理系统 TEMP 内超过 7 天、确认属于本博客的完整静态构建副本。不清理博客仓库、共享缓存、测试源数据或近期构建。请先停止所有外部 Hugo 预览和测试。</p>
+      {cleanupBusy && <p className="modal-copy"><RefreshCw size={14} className="spinning" /> 正在处理，请稍候…</p>}
+      {scan && <div className="artifact-list">
+        <p className="artifact-root">{scan.root}</p>
+        <strong>{scan.candidates.length} 个可清理目录 · {artifactSize(scan.candidates.reduce((sum, item) => sum + item.bytes, 0))}</strong>
+        <p className="artifact-root">近期构建保留 {scan.recent} 个，其他未通过核验的目录保留 {scan.skipped} 个。</p>
+        {scan.candidates.map(item => <div key={item.path} className="artifact-row"><div><strong>{item.name}</strong><small title={item.path}>{item.path}</small><small>{new Date(item.latest).toLocaleString('zh-CN')}</small></div><span>{artifactSize(item.bytes)}</span></div>)}
+        {!scan.candidates.length && <Empty>没有符合清理条件的目录。</Empty>}
+      </div>}
+      {cleanupResult && <div className="script-output"><pre className="output">{cleanupResult}</pre></div>}
+      <footer className="dialog-actions">
+        <button className="secondary" disabled={cleanupBusy} onClick={() => void scanArtifacts()}><RefreshCw size={15} /> 重新扫描</button>
+        <button className="danger" disabled={cleanupBusy || !scan?.candidates.length || preview.phase === 'running' || preview.phase === 'starting'} onClick={() => void cleanArtifacts()}><Trash2 size={15} /> 永久清理 {scan?.candidates.length || 0} 个目录</button>
       </footer>
     </Modal>}
     {notice && <div role={notice.error ? 'alert' : 'status'} className={`toast${notice.error ? ' toast-error' : ''}`}>{notice.error ? <CircleAlert size={19} /> : <CheckCircle2 size={19} />}<span>{notice.message}</span><button className="icon-button" aria-label="关闭提示" onClick={() => setNotice(null)}><X size={16} /></button></div>}
