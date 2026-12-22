@@ -1,0 +1,6 @@
+{{- /* Preserve TeX as HTML text even when Goldmark allows raw HTML. */ -}}
+{{- if eq .Type "block" -}}
+  {{- printf "$$%s$$" .Inner | htmlEscape | safeHTML -}}
+{{- else -}}
+  {{- printf "$%s$" .Inner | htmlEscape | safeHTML -}}
+{{- end -}}
