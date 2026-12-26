@@ -30,26 +30,6 @@ export function defaultCommitMessage(date = new Date()) {
   const { year, month, day, hour, minute, second } = Object.fromEntries(commitTime.formatToParts(date).map(part => [part.type, part.value]))
   return `Auto commit at ${year}-${month}-${day} ${hour}:${minute}:${second}`
 }
-export type DependencyRow = {
-  id: string
-  name: string
-  group: string
-  source: string
-  path?: string
-  usage?: string
-  method: 'local' | 'cdn' | 'go' | 'theme' | 'pin' | 'manual' | 'bundled' | 'workflow' | 'service'
-  status: 'unchecked' | 'update' | 'manual-update' | 'current' | 'unavailable' | 'check-failed' | 'unknown' | 'bundled' | 'unversioned'
-  current?: string
-  latest?: string | null
-  target?: string | null
-  crossTarget?: string | null
-  note?: string
-  error?: string
-}
-export type DependencyUpdate =
-  | { kind: 'sync' }
-  | { kind: 'version'; id: string; current: string; target: string; allowMajor?: boolean }
-export type DependencyTask = DependencyUpdate & { run: number; phase: 'running' | 'finished' | 'failed'; log: string }
 export type Appearance = 'light' | 'dark' | 'system'
 export type WindowAction = 'minimize' | 'toggleMaximize' | 'close'
 
@@ -57,10 +37,6 @@ export interface Studio {
   setAppearance(appearance: Appearance): Promise<void>
   windowAction(action: WindowAction): Promise<void>
   info(): Promise<{ root: string; typora: boolean }>
-  dependencies(online: boolean): Promise<DependencyRow[]>
-  dependencyTask(): Promise<DependencyTask | null>
-  updateDependency(request: DependencyUpdate): Promise<DependencyTask>
-  openDependencySource(url: string): Promise<void>
   photos(): Promise<Photo[]>
   importPhotos(): Promise<{ imported: number; skipped: string[]; newDates?: number; footprintError?: string }>
   renamePhoto(name: string, nextName: string): Promise<void>

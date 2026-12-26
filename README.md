@@ -47,6 +47,22 @@ npm.cmd start
 hugo new content content/posts/2026/2026-12-06-my-post/index.md -k post
 ```
 
+### 插入 Mermaid 流程图
+
+把下面的代码块连同首尾的三个反引号一起复制到文章 `index.md` 的正文中。保存后用 Blog Studio 的「本地预览」查看，无需在文章头部添加配置。
+
+````markdown
+```mermaid
+flowchart TD
+    A[写文章] --> B{预览通过？}
+    B -->|是| C[发布]
+    B -->|否| D[修改文章]
+    D --> B
+```
+````
+
+`TD` 表示从上到下，改成 `LR` 就是从左到右。一篇文章可以放多个图，每张图单独用一个 `mermaid` 代码块。更多写法见 [Mermaid 流程图语法](https://mermaid.js.org/syntax/flowchart.html)。
+
 ### 更新城市足迹
 
 通过 Blog Studio 导入照片后，程序会自动读取 JPEG、PNG 和 WebP 的 EXIF GPS 与拍摄日期，将识别出的城市和日期合并到 `data/timecapsule.json`，同一城市同一天只记一次。把照片直接放进目录也可以，GitHub Pages 构建时会调用 Blog Studio 的同一脚本自动扫描。若要在命令行提前更新本地预览，可在仓库根目录运行 `python desktop/scripts/update-timecapsule.py`。

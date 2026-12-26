@@ -1,0 +1,15 @@
+.mermaid-diagram {
+    margin-block: var(--post-paragraph-gap);
+    overflow-x: auto;
+}
+
+.mermaid-diagram > svg {
+    display: block;
+    margin-inline: auto;
+}
+
+@media screen {
+    .mermaid-diagram > svg {
+        min-width: var(--diagram-min-width);
+    }
+}

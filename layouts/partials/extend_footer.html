@@ -1,5 +1,11 @@
 {{- /* Footer custom content area start */ -}}
 {{- /*     Insert any custom code web-analytics, resources, etc. here */ -}}
+{{- if .Store.Get "hasMermaid" }}
+  {{- $library := resources.Get "js/vendor/mermaid-13.0.0.min.js" }}
+  {{- $renderer := resources.Get "js/render-mermaid.js" }}
+  {{- $mermaid := slice $library $renderer | resources.Concat "js/mermaid.js" | fingerprint }}
+  <script defer src="{{ $mermaid.RelPermalink }}" integrity="{{ $mermaid.Data.Integrity }}"></script>
+{{- end }}
 {{ if findRE `<gallery(?:\s|>)` .RawContent }}
 {{/*  gallery瀑布流  */}}
 <script src="https://immmmm.com/waterfall.min.js"></script>

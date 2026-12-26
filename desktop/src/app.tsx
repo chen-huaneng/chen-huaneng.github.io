@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, Package, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, Trash2, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, Trash2, X } from 'lucide-react'
 import type { Appearance, GitState, HugoScan, Photo, Post, Preview, Studio } from './shared'
 import { PhotosView, PostsView, GitView } from './views'
-import { DependenciesView } from './dependencies-view'
 import { photoAsset, Empty, errorText, Modal, OutputDetails, Picture } from './ui'
 import './style.css'
 
@@ -14,7 +13,6 @@ const windowOverlay = (navigator as Navigator & { windowControlsOverlay?: { visi
 const sections = {
   home: { label: '概览', icon: LayoutDashboard }, posts: { label: '文章', icon: NotebookPen },
   photos: { label: '时光胶囊', icon: Images }, git: { label: 'Git 与发布', icon: GitBranch },
-  dependencies: { label: '依赖更新', icon: Package },
 }
 type Page = keyof typeof sections
 const appearances = {
@@ -200,7 +198,7 @@ function App() {
     <aside className="sidebar" id="studio-sidebar" hidden={!sidebarOpen}>
       <div className="sidebar-header"><button className="brand" onClick={() => navigate('home')}><img className="brand-mark" src="./studio-icon.png" alt="" /><strong>Blog Studio</strong></button></div>
       <div className="sidebar-content">
-        <nav aria-label="工作区"><div className="nav-heading">工作区</div>{sidebarLink('home')}{sidebarLink('posts')}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('dependencies')}{sidebarLink('git')}</nav>
+        <nav aria-label="工作区"><div className="nav-heading">工作区</div>{sidebarLink('home')}{sidebarLink('posts')}{sidebarLink('photos')}<div className="nav-heading">站点</div>{sidebarLink('git')}</nav>
       </div>
       <div className="sidebar-bottom"><span className="branch-icon"><GitBranch size={16} /></span><div><strong>Blog</strong><small title={info?.root}>{git?.branch || '本地工作区'}</small></div></div>
     </aside>
@@ -211,7 +209,7 @@ function App() {
           <span className="toolbar-title">{sections[page].label}</span>
         </div>
         <div className="top-actions">
-          {page !== 'home' && page !== 'git' && page !== 'dependencies' && <button className="icon-button" aria-label="搜索当前页面" title="搜索当前页面" aria-keyshortcuts="Control+F Meta+F" onClick={focusSearch}><Search size={18} /></button>}
+          {page !== 'home' && page !== 'git' && <button className="icon-button" aria-label="搜索当前页面" title="搜索当前页面" aria-keyshortcuts="Control+F Meta+F" onClick={focusSearch}><Search size={18} /></button>}
           <button className="icon-button" aria-label={refreshing ? '正在刷新工作区' : '刷新工作区'} title="刷新工作区" disabled={refreshing} onClick={() => void refresh()}><RefreshCw className={refreshing ? 'spinning' : undefined} size={17} /></button>
           <div className="appearance-control" role="group" aria-label="外观">
             {appearanceOptions.map(option => {
@@ -259,7 +257,6 @@ function App() {
         {page === 'posts' && <PostsView api={api} posts={posts} reload={async () => { await Promise.all([reloadPosts(), reloadGit()]) }} run={run} openPreview={route => void openPreview(route)} typora={info?.typora ?? false} creating={creatingPost} setCreating={setCreatingPost} />}
         {page === 'photos' && <PhotosView api={api} photos={photos} reload={async () => { await Promise.all([reloadPhotos(), reloadGit()]) }} notify={notify} />}
         {page === 'git' && <GitView api={api} git={git} reload={reloadGit} reloadWorkspace={refresh} />}
-        {page === 'dependencies' && <DependenciesView api={api} reloadGit={reloadGit} />}
         </div>
       </main>
     </div>

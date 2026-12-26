@@ -9,7 +9,7 @@ import { setTimeout as pause } from 'node:timers/promises'
 import { promisify } from 'node:util'
 import { allPosts, exists, imageExtensions, inside, postInfo, updatePost } from './content'
 import { scanHugoArtifacts, removeHugoArtifacts } from './hugo-artifacts'
-import { canDiscard, canStage, defaultCommitMessage, isStaged, type DependencyRow, type DependencyTask, type DependencyUpdate, type GitChange, type GitState, type HugoScan, type Preview, type Studio } from './shared'
+import { canDiscard, canStage, defaultCommitMessage, isStaged, type GitChange, type GitState, type HugoScan, type Preview, type Studio } from './shared'
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'studio', privileges: { standard: true, secure: true } }])
 const root = path.resolve(app.getAppPath(), '..')
@@ -25,8 +25,6 @@ let siteProcess: ChildProcess | undefined
 let preview: Preview = { phase: 'stopped', log: '' }
 let pendingPreview = 0
 let writeQueue = Promise.resolve()
-let dependencyTask: DependencyTask | null = null
-let dependencySequence = 0
 let hugoScan: HugoScan | undefined
 let cleaningHugo = false
 
@@ -83,49 +81,6 @@ async function command(program: string, args: string[], timeout = 120_000, accep
     if (failure.code === 'ENOENT') throw new Error(`找不到 ${program}。请确认它已安装并加入 PATH。`)
     throw new Error(failure.stderr?.trim() || failure.stdout?.trim() || failure.message)
   }
-}
-
-async function dependencyCommand(args: string[]) {
-  const { program, prefix } = await findPython()
-  return { program, args: [
-    ...prefix, '-X', 'utf8', '-B', '-u', path.join(root, 'desktop', 'scripts', 'blog-dependencies.py'),
-    '--cache', path.join(app.getPath('userData'), 'font-tools'), ...args,
-  ] }
-}
-
-function updateDependency(request: DependencyUpdate) {
-  if (!request || (request.kind !== 'sync' && (request.kind !== 'version' ||
-      typeof request.id !== 'string' || !/^[a-z]+$/.test(request.id) ||
-      typeof request.current !== 'string' || !/^[\w.-]{1,100}$/.test(request.current) ||
-      typeof request.target !== 'string' || !/^\d+(\.\d+){1,2}$/.test(request.target)))) {
-    throw new Error('无效的依赖更新请求。')
-  }
-  if (dependencyTask?.phase === 'running') throw new Error('已有依赖正在更新。')
-  const task: DependencyTask = { ...request, run: ++dependencySequence, phase: 'running', log: '' }
-  dependencyTask = task
-  void write(async () => {
-    try {
-      const args = task.kind === 'sync' ? ['sync'] :
-        [...(task.allowMajor === true ? ['--allow-major'] : []), 'update', task.id, task.current, task.target]
-      const invocation = await dependencyCommand(args)
-      const child = spawn(invocation.program, invocation.args, { cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
-      let output = ''
-      child.stdout.setEncoding('utf8').on('data', text => { output += text })
-      child.stderr.setEncoding('utf8').on('data', text => { task.log = (task.log + text).slice(-24_000) })
-      const code = await new Promise<number | null>((resolve, reject) => {
-        child.once('error', reject)
-        child.once('close', resolve)
-      })
-      if (code !== 0) throw new Error(`依赖更新失败（${code ?? '进程中断'}）。`)
-      const result = JSON.parse(output) as { output: string }
-      task.log = (task.log + '\n' + result.output).slice(-24_000)
-      task.phase = 'finished'
-    } catch (error) {
-      task.log += '\n' + (error instanceof Error ? error.message : String(error))
-      task.phase = 'failed'
-    }
-  })
-  return task
 }
 
 function filename(name: string) {
@@ -283,21 +238,6 @@ const handlers: Studio = {
     }
   },
   info: async () => ({ root, typora: Boolean(await typoraLocation()) }),
-  dependencies: async online => {
-    const invocation = await dependencyCommand([online === true ? 'check' : 'list'])
-    const { stdout } = await command(invocation.program, invocation.args, 120_000)
-    return JSON.parse(stdout) as DependencyRow[]
-  },
-  dependencyTask: async () => dependencyTask,
-  updateDependency: async request => updateDependency(request),
-  openDependencySource: async value => {
-    const url = new URL(value)
-    if (url.protocol !== 'https:' || url.username || url.password || url.port ||
-        !['github.com', 'www.npmjs.com', 'immmmm.com', 'openfreemap.org', 'go.dev'].includes(url.hostname)) {
-      throw new Error('未知的依赖来源。')
-    }
-    await shell.openExternal(url.href)
-  },
   photos: async () => {
     const files = (await readdir(photosDir, { withFileTypes: true })).filter(entry => entry.isFile() && imageExtensions.test(entry.name))
     return Promise.all(files.sort((a, b) => b.name.localeCompare(a.name, 'zh-CN', { numeric: true })).map(async entry => ({ name: entry.name, size: (await stat(path.join(photosDir, entry.name))).size })))
@@ -372,7 +312,7 @@ const handlers: Studio = {
     return hugoScan
   },
   cleanHugoArtifacts: async () => {
-    if (cleaningHugo || siteProcess || preview.phase === 'starting' || dependencyTask?.phase === 'running') throw new Error('请先停止预览并等待其他 Hugo 操作完成。')
+    if (cleaningHugo || siteProcess || preview.phase === 'starting') throw new Error('请先停止预览并等待其他 Hugo 操作完成。')
     if (!hugoScan) throw new Error('请先扫描临时构建目录。')
     const scan = hugoScan
     hugoScan = undefined

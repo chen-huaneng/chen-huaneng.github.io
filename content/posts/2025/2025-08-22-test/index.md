@@ -642,6 +642,30 @@ $$
 
 ## 自定义功能
 
+### Mermaid 流程图
+
+使用 `mermaid` 代码块绘制流程图。`flowchart TD` 表示自上而下排列，菱形节点用于判断，箭头上可以标注分支条件。
+
+````markdown
+```mermaid
+flowchart TD
+    A([开始]) --> B[编写文章]
+    B --> C[本地预览]
+    C --> D{预览是否正常？}
+    D -->|是| E([发布文章])
+    D -->|否| B
+```
+````
+
+```mermaid
+flowchart TD
+    A([开始]) --> B[编写文章]
+    B --> C[本地预览]
+    C --> D{预览是否正常？}
+    D -->|是| E([发布文章])
+    D -->|否| B
+```
+
 ### 嵌入 Steam 商店卡片
 
 `id` 是必填的 Steam App ID，可以从商店链接 `/app/` 后面找到。例如，[《杀戮尖塔》](https://store.steampowered.com/app/646570/Slay_the_Spire/) 的 App ID 是 `646570`。`width` 和 `height` 为可选参数，默认宽度是 `100%`，高度是 `200` 像素。宽度可填像素数或百分比，且最多占满正文区域。如果卡片底部内容被裁切，可以增大 `height`。
