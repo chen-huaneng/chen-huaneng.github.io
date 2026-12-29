@@ -4,7 +4,7 @@
 
 - Git 用于克隆仓库和提交改动。PaperMod 通过 Git 子模块管理。
 - Hugo 和 Go 用于构建网站。时光胶囊的图库通过 Hugo Modules 加载。
-- Node.js 和 npm 用于运行 Blog Studio。Typora 可选，用来直接打开文章。自动同步城市足迹需要 Python 3.11 或更新版本。
+- Node.js 和 npm 用于打包和更新 Blog Studio。Typora 可选，用来直接打开文章。自动同步城市足迹需要 Python 3.11 或更新版本。
 
 ```powershell
 git clone --recurse-submodules https://github.com/chen-huaneng/chen-huaneng.github.io.git Blog
@@ -15,15 +15,15 @@ cd Blog
 
 ## 用 Blog Studio 管理博客
 
-在仓库根目录打开 PowerShell。首次运行执行 `npm.cmd ci`，日常启动在 `desktop/` 运行 `npm.cmd start`。
+首次在仓库根目录打开 PowerShell 打包，之后日常直接双击应用。
 
 ```powershell
 cd desktop
 npm.cmd ci
-npm.cmd start
+npm.cmd run package
 ```
 
-首次启动会下载 Electron 运行时。[桌面端说明](desktop/README.md)
+首次打包会下载 Electron 运行时。应用位于 `desktop/release/Blog Studio/Blog Studio.exe`，可创建桌面快捷方式。管理器源码更新后，点击应用顶部「检查更新」，自动重新打包并重启应用；开发调试仍可运行 `npm.cmd start`。[桌面端说明](desktop/README.md)
 
 | 页面 | 用法 |
 | --- | --- |

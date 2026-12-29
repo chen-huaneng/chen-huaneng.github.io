@@ -1,6 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain, nativeImage, nativeTheme, protocol, screen, shell } from 'electron'
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
-import { constants } from 'node:fs'
+import { constants, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { copyFile, link, lstat, readdir, stat, unlink } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -9,10 +9,25 @@ import { setTimeout as pause } from 'node:timers/promises'
 import { promisify } from 'node:util'
 import { allPosts, exists, imageExtensions, inside, postInfo, updatePost } from './content'
 import { scanHugoArtifacts, removeHugoArtifacts } from './hugo-artifacts'
-import { canDiscard, canStage, defaultCommitMessage, isStaged, type GitChange, type GitState, type HugoScan, type Preview, type Studio } from './shared'
+import { canDiscard, canStage, defaultCommitMessage, isStaged, type GitChange, type GitState, type HugoScan, type Preview, type Studio, type StudioUpdate } from './shared'
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'studio', privileges: { standard: true, secure: true } }])
-const root = path.resolve(app.getAppPath(), '..')
+function repositoryRoot() {
+  let candidate = app.getAppPath()
+  for (;;) {
+    if (existsSync(path.join(candidate, 'hugo.yaml')) && existsSync(path.join(candidate, 'desktop', 'package.json'))) return candidate
+    const parent = path.dirname(candidate)
+    if (parent === candidate) throw new Error('找不到 Blog 仓库。请将 Blog Studio 应用保留在 desktop/release/Blog Studio 目录中。')
+    candidate = parent
+  }
+}
+const root = repositoryRoot()
+const desktop = path.join(root, 'desktop')
+const release = path.join(desktop, 'release', 'Blog Studio')
+const { sourceFingerprint } = require('../scripts/source-fingerprint.cjs') as { sourceFingerprint(desktop: string): string }
+const userData = path.join(app.getPath('appData'), 'blog-studio')
+mkdirSync(userData, { recursive: true })
+app.setPath('userData', userData)
 const content = path.join(root, 'content')
 const photosDir = path.join(content, 'timecapsule', 'images')
 const postsDir = path.join(content, 'posts')
@@ -27,6 +42,60 @@ let pendingPreview = 0
 let writeQueue = Promise.resolve()
 let hugoScan: HugoScan | undefined
 let cleaningHugo = false
+let updatingStudio = false
+let pendingStudio: { name: string; fingerprint: string } | undefined
+
+type BuildInfo = { fingerprint: string; builtAt: string; version: string }
+function buildInfo(directory: string): BuildInfo | undefined {
+  try { return JSON.parse(readFileSync(path.join(directory, 'build-info.json'), 'utf8')) }
+  catch { return undefined }
+}
+
+async function checkStudioUpdate(): Promise<StudioUpdate> {
+  if (!windows) throw new Error('当前仅支持 Windows 应用打包。')
+  if (updatingStudio) throw new Error('正在打包，请稍候。')
+  updatingStudio = true
+  try {
+    const fingerprint = sourceFingerprint(desktop)
+    const current = buildInfo(path.join(release, 'resources', 'app'))
+    const running = app.isPackaged ? buildInfo(app.getAppPath()) : undefined
+    const base = { version: current?.version ?? app.getVersion(), builtAt: current?.builtAt, executable: path.join(release, 'Blog Studio.exe') }
+    if (current?.fingerprint === fingerprint && existsSync(base.executable)) {
+      return { ...base, state: 'current', message: '本地应用已是最新版本。' }
+    }
+    if (pendingStudio?.fingerprint !== fingerprint) {
+      // Reuse a previously staged package when the user chose to restart later.
+      const releaseDir = path.dirname(release)
+      const staged = (await readdir(releaseDir).catch(() => []))
+        .filter(name => /^\.stage-[0-9a-f-]{36}$/.test(name))
+        .find(name => buildInfo(path.join(releaseDir, name, 'resources', 'app'))?.fingerprint === fingerprint &&
+          existsSync(path.join(releaseDir, name, 'Blog Studio.exe')))
+      if (staged) pendingStudio = { name: staged, fingerprint }
+      else {
+        const result = await command('node', [path.join(desktop, 'scripts', 'package.cjs'), '--stage'], 900_000)
+        const name = /^STUDIO_STAGE=(\.stage-[0-9a-f-]{36})\s*$/m.exec(result.stdout)?.[1]
+        if (!name) throw new Error('打包未返回有效的应用暂存目录。')
+        const built = buildInfo(path.join(releaseDir, name, 'resources', 'app'))
+        if (built?.fingerprint !== fingerprint) throw new Error('源码已变化，请重新检查更新。')
+        pendingStudio = { name, fingerprint }
+      }
+    }
+    const next = buildInfo(path.join(path.dirname(release), pendingStudio.name, 'resources', 'app'))
+    return { ...base, version: next?.version ?? base.version, builtAt: next?.builtAt, state: 'ready', message: running ? '新版本已打包，重启后替换当前应用。' : '应用已打包，重启后打开新版应用。' }
+  } finally { updatingStudio = false }
+}
+
+async function applyStudioUpdate() {
+  if (updatingStudio || !pendingStudio) throw new Error('请先检查更新并完成打包。')
+  if (sourceFingerprint(desktop) !== pendingStudio.fingerprint) throw new Error('源码再次发生变化，请重新检查更新。')
+  await writeQueue
+  const pending = pendingStudio
+  const child = spawn('node', [path.join(desktop, 'scripts', 'package.cjs'), '--apply', pending.name, String(process.pid)],
+    { cwd: desktop, detached: true, stdio: 'ignore', windowsHide: true })
+  await new Promise<void>((resolve, reject) => { child.once('spawn', resolve); child.once('error', reject) })
+  child.unref()
+  setTimeout(() => app.quit(), 250)
+}
 
 async function findPython() {
   const candidates = process.platform === 'win32' ? [['python'], ['py', '-3'], ['python3']] : [['python3'], ['python']]
@@ -224,6 +293,8 @@ async function typoraLocation() {
 }
 
 const handlers: Studio = {
+  checkStudioUpdate,
+  applyStudioUpdate,
   setAppearance: async appearance => {
     if (appearance !== 'light' && appearance !== 'dark' && appearance !== 'system') throw new Error('未知的外观设置。')
     nativeTheme.themeSource = appearance
@@ -469,6 +540,7 @@ else {
         additionalArguments: smoothWindow ? ['--studio-smooth-corners'] : [],
       },
     })
+    window.on('close', event => { if (updatingStudio) event.preventDefault() })
     if (smoothWindow) {
       window.on('maximize', syncWindowEdge)
       window.on('unmaximize', syncWindowEdge)

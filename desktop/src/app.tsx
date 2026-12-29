@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, Trash2, X } from 'lucide-react'
-import type { Appearance, GitState, HugoScan, Photo, Post, Preview, Studio } from './shared'
+import { ArrowRight, ArrowUpRight, Camera, CheckCircle2, ChevronRight, CircleAlert, Copy, Download, FilePenLine, GitBranch, Images, LayoutDashboard, Minus, Monitor, Moon, NotebookPen, PanelLeftClose, PanelLeftOpen, Play, Plus, RefreshCw, Search, Square, Sun, Trash2, X } from 'lucide-react'
+import type { Appearance, GitState, HugoScan, Photo, Post, Preview, Studio, StudioUpdate } from './shared'
 import { PhotosView, PostsView, GitView } from './views'
 import { photoAsset, Empty, errorText, Modal, OutputDetails, Picture } from './ui'
 import './style.css'
@@ -66,6 +66,10 @@ function App() {
   const [cleanupBusy, setCleanupBusy] = useState(false)
   const [scan, setScan] = useState<HugoScan>()
   const [cleanupResult, setCleanupResult] = useState('')
+  const [updateOpen, showUpdate] = useState(false)
+  const [updateBusy, setUpdateBusy] = useState(false)
+  const [update, setUpdate] = useState<StudioUpdate>()
+  const [updateError, setUpdateError] = useState('')
   const [booting, setBooting] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [notice, setNotice] = useState<{ message: string; error: boolean } | null>(null)
@@ -188,6 +192,23 @@ function App() {
     finally { setCleanupBusy(false) }
   }
 
+  async function checkUpdate() {
+    showUpdate(true)
+    setUpdateBusy(true)
+    setUpdate(undefined)
+    setUpdateError('')
+    try { setUpdate(await api.checkStudioUpdate()) }
+    catch (error) { setUpdateError(errorText(error)) }
+    finally { setUpdateBusy(false) }
+  }
+
+  async function applyUpdate() {
+    setUpdateBusy(true)
+    setUpdateError('')
+    try { await api.applyStudioUpdate() }
+    catch (error) { setUpdateError(errorText(error)); setUpdateBusy(false) }
+  }
+
   const sidebarLink = (key: Page) => {
     const { icon: Icon, label } = sections[key]
     const count = key === 'posts' ? posts.length : null
@@ -218,6 +239,7 @@ function App() {
             })}
           </div>
           <button className="icon-button" title="清理 Hugo 临时构建产物" aria-label="清理 Hugo 临时构建产物" onClick={() => void scanArtifacts()}><Trash2 size={17} /></button>
+          <button className="secondary small update-button" title="检查应用更新" aria-label="检查应用更新" disabled={updateBusy} onClick={() => void checkUpdate()}><Download size={15} /><span>检查更新</span></button>
           <button className="secondary small preview-button" onClick={() => preview.phase === 'stopped' ? void openPreview() : showPreview(true)}>{preview.phase === 'running' ? <span className="online" /> : <Play size={14} />}{preview.phase === 'running' ? '预览运行中' : preview.phase === 'starting' ? '正在启动预览' : '本地预览'}</button>
           <div className="window-buttons" role="group" aria-label="窗口操作">
             <button type="button" aria-label="最小化窗口" title="最小化" onClick={() => void run(() => api.windowAction('minimize'))}><Minus size={15} /></button>
@@ -282,6 +304,20 @@ function App() {
       <footer className="dialog-actions">
         <button className="secondary" disabled={cleanupBusy} onClick={() => void scanArtifacts()}><RefreshCw size={15} /> 重新扫描</button>
         <button className="danger" disabled={cleanupBusy || !scan?.candidates.length || preview.phase === 'running' || preview.phase === 'starting'} onClick={() => void cleanArtifacts()}><Trash2 size={15} /> 永久清理 {scan?.candidates.length || 0} 个目录</button>
+      </footer>
+    </Modal>}
+    {updateOpen && <Modal title="检查应用更新" wide busy={updateBusy} close={() => showUpdate(false)}>
+      <p className="modal-copy">检查本地博客管理器的源码和构建配置。如果有变化，将自动重新打包，不会修改博客内容或拉取远程 Git 更新。</p>
+      {updateBusy && <p className="modal-copy"><RefreshCw size={15} className="spinning" /> 正在处理，请勿关闭应用…</p>}
+      {update && <div className="artifact-list">
+        <strong>{update.message}</strong>
+        <p className="artifact-root">版本 {update.version}{update.builtAt ? ' · ' + new Date(update.builtAt).toLocaleString('zh-CN') : ''}</p>
+        <p className="artifact-root">{update.executable}</p>
+      </div>}
+      {updateError && <div className="script-output"><pre className="output">{updateError}</pre></div>}
+      <footer className="dialog-actions">
+        <button className="secondary" disabled={updateBusy} onClick={() => void checkUpdate()}><RefreshCw size={15} /> 重新检查</button>
+        {update?.state === 'ready' ? <button className="primary" disabled={updateBusy} onClick={() => void applyUpdate()}>重启并应用 <ArrowRight size={16} /></button> : <button className="primary" disabled={updateBusy} onClick={() => showUpdate(false)}>完成</button>}
       </footer>
     </Modal>}
     {notice && <div role={notice.error ? 'alert' : 'status'} className={`toast${notice.error ? ' toast-error' : ''}`}>{notice.error ? <CircleAlert size={19} /> : <CheckCircle2 size={19} />}<span>{notice.message}</span><button className="icon-button" aria-label="关闭提示" onClick={() => setNotice(null)}><X size={16} /></button></div>}

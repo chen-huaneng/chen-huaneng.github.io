@@ -32,8 +32,11 @@ export function defaultCommitMessage(date = new Date()) {
 }
 export type Appearance = 'light' | 'dark' | 'system'
 export type WindowAction = 'minimize' | 'toggleMaximize' | 'close'
+export type StudioUpdate = { state: 'current' | 'ready'; version: string; builtAt?: string; executable: string; message: string }
 
 export interface Studio {
+  checkStudioUpdate(): Promise<StudioUpdate>
+  applyStudioUpdate(): Promise<void>
   setAppearance(appearance: Appearance): Promise<void>
   windowAction(action: WindowAction): Promise<void>
   info(): Promise<{ root: string; typora: boolean }>

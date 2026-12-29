@@ -2,6 +2,8 @@ import { contextBridge, ipcRenderer } from 'electron'
 import type { Studio } from './shared'
 
 const api: Studio = {
+  checkStudioUpdate: () => ipcRenderer.invoke('checkStudioUpdate'),
+  applyStudioUpdate: () => ipcRenderer.invoke('applyStudioUpdate'),
   setAppearance: appearance => ipcRenderer.invoke('setAppearance', appearance),
   windowAction: action => ipcRenderer.invoke('windowAction', action),
   info: () => ipcRenderer.invoke('info'),

@@ -1,16 +1,26 @@
 # Blog Studio
 
-在当前 Blog 仓库内使用的 Windows 桌面工作台。需要 Node.js、npm、Git 和 Hugo。安装 Typora 后可直接从文章页打开 Markdown 文件。
+在当前 Blog 仓库内使用的 Windows 桌面工作台。运行已打包的应用不需要先启动 npm；检查更新和重新打包需要 Node.js、npm。Git 和 Hugo 用于管理与预览博客。安装 Typora 后可直接从文章页打开 Markdown 文件。
 
 在仓库根目录运行：
 
 ```powershell
 cd desktop
 npm.cmd ci
-npm.cmd start
+npm.cmd run package
 ```
 
-首次启动会下载并校验 Windows Electron 运行时。官方地址连接失败时会自动尝试镜像，已下载的运行时保存在项目缓存中，重新运行 `npm.cmd ci` 后仍可使用。也可以运行 `npm.cmd run setup:electron` 提前安装运行时。
+打包完成后，直接双击 `desktop/release/Blog Studio/Blog Studio.exe`。这是 Windows 便携应用，请保留完整的应用目录及其在 Blog 仓库中的位置（可以为 EXE 创建桌面快捷方式）。应用无需安装，不要单独移动 EXE。开发调试仍可使用 `npm.cmd start`。
+
+应用图标统一使用 `desktop/public/studio-icon.png`。打包时会自动生成多尺寸 Windows ICO 并写入 EXE 的原生图标资源，不再使用 Electron 默认图标。生成的 ICO 位于应用目录的 `resources/app/dist/studio-icon.ico`，可用于桌面快捷方式。如果 Windows 暂时仍显示旧图标，可重新创建快捷方式或等待系统图标缓存刷新。
+
+首次打包会下载并校验 Windows Electron 运行时。官方地址连接失败时会自动尝试镜像，已下载的运行时保存在项目缓存中，重新运行 `npm.cmd ci` 后仍可使用。也可以运行 `npm.cmd run setup:electron` 提前安装运行时。
+
+### 更新应用
+
+点击顶部「检查更新」。应用对管理器的源码、静态资源、脚本和构建配置计算 SHA-256 指纹；仅在本地源码有变化或尚未打包时才重新构建完整应用。博客文章、图片、Git 记录和 Hugo 产物不参与比较。正常的 Git 拉取或 AI 修改管理器后，再点击此按钮即可更新，不需要修改版本号，也不会自动拉取远程代码。
+
+打包完成后点击「重启并应用」，等待旧进程退出，再替换固定位置的应用并自动打开。打包失败不会覆盖旧应用。如稍后更新，可以重新点击检查更新继续使用已打包的新版。手动重新打包时先关闭运行中的应用，再执行 `npm.cmd run package`。更新日志位于 `desktop/release/update.log`，生成的 release 目录不会提交到 Git。
 
 | 页面 | 操作 |
 | --- | --- |

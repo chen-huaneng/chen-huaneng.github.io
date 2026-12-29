@@ -356,6 +356,7 @@ button.pill:hover { border-color: currentColor; }
 @media (max-width: 1000px) {
   .workspace { grid-template-columns: 174px minmax(0, 1fr); }
   .stat-arrow { display: none; }
+  .update-button span { display: none; }
 }
 @media (max-width: 750px) {
   .workspace { grid-template-columns: 140px minmax(0, 1fr); }
