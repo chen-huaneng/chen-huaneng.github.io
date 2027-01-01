@@ -3,10 +3,13 @@
 {{- end -}}
 
 <!DOCTYPE html>
-<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}">
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}"{{ with site.GetPage "/posts" }} data-posts-path="{{ .RelPermalink }}"{{ end }}>
 
 <head>
     {{- partial "head.html" . }}
+    {{- with resources.Get "js/article-navigation.js" | minify }}
+    <script>{{ .Content | safeJS }}</script>
+    {{- end }}
 </head>
 
 <body class="

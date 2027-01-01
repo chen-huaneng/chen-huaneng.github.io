@@ -1,0 +1,74 @@
+@supports selector(:active-view-transition-type(article-open)) {
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+        @view-transition {
+            navigation: auto;
+        }
+    }
+}
+
+:root:active-view-transition-type(article-open, article-close) {
+    --article-transition-duration: 360ms;
+    --article-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root:active-view-transition-type(article-close) {
+    --article-transition-duration: 300ms;
+}
+
+:root:active-view-transition-type(article-open, article-close) > body > .header {
+    view-transition-name: article-nav-header;
+}
+
+[data-article-transition-title] {
+    view-transition-name: article-nav-title;
+}
+
+:is(h1, h2)[data-article-transition-title] {
+    inline-size: fit-content;
+}
+
+:root:active-view-transition-type(article-open, article-close)::view-transition {
+    pointer-events: none;
+    background-color: light-dark(var(--code-bg), var(--theme));
+}
+
+:root:active-view-transition-type(article-open, article-close)::view-transition-old(root) {
+    animation: article-page-out calc(var(--article-transition-duration) * 0.42) ease-out both;
+    mix-blend-mode: normal;
+}
+
+:root:active-view-transition-type(article-open, article-close)::view-transition-new(root) {
+    animation: article-page-in calc(var(--article-transition-duration) * 0.68)
+        var(--article-transition-ease) calc(var(--article-transition-duration) * 0.32) both;
+    mix-blend-mode: normal;
+}
+
+::view-transition-group(article-nav-header),
+::view-transition-new(article-nav-header) {
+    animation: none;
+}
+
+::view-transition-old(article-nav-header) {
+    display: none;
+}
+
+::view-transition-group(article-nav-title) {
+    animation-duration: var(--article-transition-duration);
+    animation-timing-function: var(--article-transition-ease);
+}
+
+::view-transition-old(article-nav-title),
+::view-transition-new(article-nav-title) {
+    object-fit: contain;
+    object-position: left top;
+    animation-duration: var(--article-transition-duration);
+    animation-timing-function: var(--article-transition-ease);
+}
+
+@keyframes article-page-out {
+    to { opacity: 0; }
+}
+
+@keyframes article-page-in {
+    from { opacity: 0; }
+}
