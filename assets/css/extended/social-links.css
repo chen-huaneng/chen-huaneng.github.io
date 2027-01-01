@@ -1,0 +1,103 @@
+.social-links {
+    --social-hover-bg: color-mix(in srgb, var(--primary) 8%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+}
+
+.social-links[data-align="center"] {
+    justify-content: center;
+}
+
+.social-links[data-align="right"] {
+    justify-content: flex-end;
+}
+
+.social-links .social-link {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    color: var(--secondary);
+    background: transparent;
+    transition: color 160ms ease-out, background-color 160ms ease-out, transform 160ms ease-out;
+}
+
+.social-link svg {
+    display: block;
+    inline-size: 21px;
+    block-size: 21px;
+}
+
+@media (hover: hover) {
+    .social-links .social-link:hover {
+        color: var(--primary);
+        background-color: var(--social-hover-bg);
+    }
+}
+
+.social-links .social-link:is(:focus-visible, :active) {
+    color: var(--primary);
+    background-color: var(--social-hover-bg);
+}
+
+.social-link:active {
+    transform: scale(0.94);
+}
+
+.social-link:focus-visible,
+.social-qr-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.social-qr {
+    inline-size: min(15rem, calc(100% - 2rem));
+    max-block-size: calc(100% - 2rem);
+    margin: auto;
+    padding: 0.85rem;
+    border: 1px solid var(--tertiary);
+    border-radius: 1rem;
+    color: var(--primary);
+    background: var(--entry);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 18%);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.social-qr:popover-open {
+    animation: social-qr-in 180ms ease-out both;
+}
+
+.social-qr img {
+    inline-size: 100%;
+    margin-block: 0.55rem;
+    border-radius: 0.4rem;
+}
+
+.social-qr-close {
+    min-block-size: 44px;
+    padding-inline: 1.25rem;
+    border-radius: 100vmax;
+    background: var(--social-hover-bg);
+}
+
+@keyframes social-qr-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social-links .social-link {
+        transform: none;
+        transition: none;
+    }
+
+    .social-qr:popover-open {
+        animation: none;
+    }
+}

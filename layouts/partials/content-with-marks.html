@@ -1,0 +1,35 @@
+{{- $content := .Content -}}
+{{- /* Goldmark can leave punctuation next to a mark delimiter as literal text. */ -}}
+{{- if and (strings.Contains $content "==") (strings.Contains .RawContent "==") -}}
+  {{- $markPattern := `==([^=\r\n]+)==` -}}
+  {{- $marks := dict -}}
+  {{- range findRESubmatch (printf `(?:^|[^=\\])%s` $markPattern) .RawContent -}}
+    {{- $text := index . 1 -}}
+    {{- if and (eq $text (strings.TrimSpace $text)) (findRE `^\p{P}|\p{P}$` $text) -}}
+      {{- $marks = merge (dict $text true) $marks -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $marks -}}
+    {{- /* Leave code, raw tags and the TeX emitted by render-passthrough intact. */ -}}
+    {{- $tokens := `(?is)<!--.*?-->|<(?:pre|code|script|style|textarea|math)\b[^>]*>.*?</(?:pre|code|script|style|textarea|math)>|<(?:[^>"']|"[^"]*"|'[^']*')*>|\$\$.*?\$\$|\$(?:\\.|[^$\r\n\\])+\$|[^<$]+|[<$]` -}}
+    {{- $parts := slice -}}
+    {{- range findRE $tokens $content -}}
+      {{- if or (hasPrefix . "<") (hasPrefix . "$") -}}
+        {{- $parts = $parts | append . -}}
+      {{- else -}}
+        {{- range findRE (printf `%s|[^=]+|=` $markPattern) . -}}
+          {{- $part := . -}}
+          {{- with findRESubmatch $markPattern $part -}}
+            {{- $text := index (index . 0) 1 -}}
+            {{- if index $marks (htmlUnescape $text) -}}
+              {{- $part = printf "<mark>%s</mark>" $text -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $parts = $parts | append $part -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $content = delimit $parts "" | safeHTML -}}
+  {{- end -}}
+{{- end -}}
+{{- return $content -}}

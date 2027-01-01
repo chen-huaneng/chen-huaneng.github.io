@@ -79,6 +79,9 @@ params:
       url: "https://github.com/chen-huaneng"
     - name: "zhihu"
       url: "https://www.zhihu.com/people/yun-tun-5-10"
+    - name: "bilibili"
+      title: "哔哩哔哩"
+      url: "https://space.bilibili.com/249419756"
     - name: "wechat"
       url: "images/wechat-qrcode.jpg"
     - name: "rss"
@@ -107,6 +110,11 @@ menu:
       pre: '<i class="fa-solid fa-box-archive"></i>'
       url: "/archives"
       weight: 5
+    - identifier: "projects"
+      name: "项目"
+      pre: '<i class="fa-solid fa-dice"></i>'
+      url: "/projects/"
+      weight: 8
     - identifier: "timecapsule"
       name: "时光胶囊"
       pre: '<i class="fa-solid fa-mountain-sun"></i>'

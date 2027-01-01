@@ -1,0 +1,38 @@
+{{- define "main" }}
+<article class="works-page">
+  <header class="page-header"><h1>{{ .Title }}</h1></header>
+  <ul class="works-grid" role="list">
+    {{- range .Params.projects }}
+    <li class="work{{ if .featured }} work-featured{{ end }}">
+      {{- if .featured }}
+      {{ partial "works-keyboard.html" . }}
+      {{- else }}
+      <svg class="work-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {{- if eq .icon "book" }}
+        <path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20M5 9H8M16 9H19"/>
+        {{- else if eq .icon "windows" }}
+        <path d="M6 16H2V3H18V6M2 7H6"/><rect x="8" y="9" width="14" height="12" rx="2"/><path d="M8 13H22"/>
+        {{- else if eq .icon "paper" }}
+        <path d="M5 2H15L20 7V22H5ZM15 2V7H20M9 9V8H14V9M11.5 8V14M10 14H13M9 18H16"/>
+        {{- else if eq .icon "calendar" }}
+        <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3V7M17 3V7M3 10H21M7 14H9M12 14H14M7 17H9"/>
+        {{- else if eq .icon "desktop" }}
+        <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17V21M8 21H16M5 12L9 8L13 12L16 9L19 12"/>
+        {{- else if eq .icon "game" }}
+        <path d="M7 6H17Q20 6 21 11L22 17Q21 21 18 18L15 15H9L6 18Q3 21 2 17L3 11Q4 6 7 6ZM6 11H10M8 9V13M15 12H15.2M18 10H18.2"/>
+        {{- end }}
+      </svg>
+      {{- end }}
+      <div class="work-copy">
+        <span class="work-kind">{{ .kind }}</span>
+        <h2><a href="https://github.com/chen-huaneng/{{ .repo }}" target="_blank" rel="external noopener">{{ .name }}</a></h2>
+        <p>{{ .summary }}</p>
+        {{- with .demo }}
+        <a class="work-demo" href="{{ . }}" target="_blank" rel="external noopener">在线演示</a>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</article>
+{{- end }}

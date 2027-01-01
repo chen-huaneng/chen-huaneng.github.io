@@ -90,7 +90,7 @@
 </script>
 {{- end }}
 
-{{- if and .IsPage (not (in (slice "archives" "search" "links") .Layout)) (or (.Param "ShowCodeCopyButtons") (.Param "ShowMacDots") (.Param "ShowCodeLang")) }}
+{{- if and .IsPage (not (in (slice "archives" "search" "links" "works") .Layout)) (or (.Param "ShowCodeCopyButtons") (.Param "ShowMacDots") (.Param "ShowCodeLang")) }}
 <template id="code-toolbar-template" data-show-language="{{ if .Param "ShowCodeLang" }}true{{ end }}">
     <div class="code-toolbar">
         <div class="toolbar-group">

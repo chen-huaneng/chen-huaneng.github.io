@@ -1,0 +1,112 @@
+.works-page {
+    width: min(100%, 46rem);
+    margin-inline: auto;
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin-top: 1.5rem;
+    padding: 0;
+}
+
+.work {
+    position: relative;
+    padding: 1.25rem;
+    background: var(--entry);
+    border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent);
+    border-radius: .75rem;
+}
+
+.work-featured {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: 1.5rem;
+    background: color-mix(in srgb, #60bdb5 11%, var(--entry));
+}
+
+.work-keyboard {
+    width: 46%;
+    flex: none;
+}
+
+.work-icon {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 1.6rem;
+    color: var(--link-highlight-ink);
+}
+
+.work-kind {
+    display: block;
+    font-size: .82rem;
+    color: var(--secondary);
+    padding-right: 2rem;
+}
+
+.work h2 {
+    margin-block: .6rem .4rem;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+.work-featured h2 {
+    font-size: 1.55rem;
+}
+
+.work h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: .75rem;
+}
+
+.work p {
+    text-wrap: pretty;
+    font-size: .94rem;
+    color: var(--content);
+    line-height: 1.7;
+}
+
+.work-demo {
+    position: relative;
+    display: inline-block;
+    margin-top: .6rem;
+    font-size: .86rem;
+    color: var(--primary);
+}
+
+.work:is(:hover, :focus-within) {
+    border-color: var(--link-highlight-ink);
+}
+
+.work a:is(:hover, :focus-visible) {
+    color: var(--link-highlight-ink);
+    text-decoration: none;
+}
+
+.work a:focus-visible {
+    outline: 2px solid var(--link-highlight-ink);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .works-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .75rem;
+    }
+
+    .work-featured {
+        flex-direction: column;
+        padding: 1.25rem;
+    }
+
+    .work-keyboard {
+        width: min(90%, 18rem);
+    }
+}
