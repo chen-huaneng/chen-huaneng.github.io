@@ -5,8 +5,8 @@
 
 /* 保留脚注、锚点、图片和图表各自的交互。 */
 .post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)) {
-    --ink: var(--post-link-color);
-    --active-ink: var(--post-link-color-hover);
+    --ink: var(--violet);
+    --active-ink: light-dark(#853fa0, #e3c4ff);
     color: var(--ink);
     font-weight: 600;
     overflow-wrap: anywhere;
@@ -16,8 +16,8 @@
     text-underline-offset: .22em;
 }
 .post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)):is(.external-link,[target="_blank"]) {
-    --ink: var(--violet);
-    --active-ink: light-dark(#853fa0, #e3c4ff);
+    --ink: var(--post-link-color);
+    --active-ink: var(--post-link-color-hover);
     text-decoration-style: dashed;
 }
 .post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)):is(:hover,:focus-visible) {
