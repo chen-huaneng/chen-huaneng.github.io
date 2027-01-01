@@ -2,7 +2,6 @@ baseURL: &publicURL "https://chen-huaneng.github.io/"
 defaultContentLanguage: "zh"
 hasCJKLanguage: true # 自动检测是否包含中文日文韩文
 title: "Abel"
-theme: ["PaperMod"]
 pagination.pagerSize: 15 # 每页文章数量
 taxonomies:
   tag: tags
@@ -47,9 +46,7 @@ params:
   ShowCodeLang: true # 语言显示
   ShowCodeCopyButtons: true # 展示代码块复制按钮
 
-  UseHugoToc: true # 使用 Hugo 的目录样式
   showtoc: true # 是否启用目录
-  tocopen: false # 是否默认展开目录
 
   fancybox: true # 图片灯箱，方便查看图片
   enableimgloop: true # 图片轮播
@@ -60,7 +57,6 @@ params:
     favicon32x32: "/images/favicon-32x32.png"
     apple_touch_icon: "/images/apple-touch-icon.png"
     safari_pinned_tab: "/images/favicon.ico"
-    disableHLJS: true  # 不使用 PaperMod 主题的 highlight.js
 
   label:
     text: "Abel's Blog"
@@ -110,37 +106,29 @@ menu:
   main:
     - identifier: "home"
       name: "首页"
-      pre: '<i class="fa-solid fa-user-graduate"></i>'
       url: "/"
       weight: 1
     - identifier: "archive"
       name: "归档"
-      pre: '<i class="fa-solid fa-box-archive"></i>'
       url: "/archives"
       weight: 5
     - identifier: "projects"
       name: "项目"
-      pre: '<i class="fa-solid fa-dice"></i>'
       url: "/projects/"
       weight: 8
     - identifier: "timecapsule"
       name: "时光胶囊"
-      pre: '<i class="fa-solid fa-mountain-sun"></i>'
       url: "/timecapsule/"
       weight: 10
     - identifier: "links"
       name: "友链"
-      pre: "<i class='fa fa-link'></i>"
       weight: 15
       url: "/links"
     - identifier: "search"
       name: "搜索"
-      pre: "<i class='fa fa-search'></i>"
       url: "/search"
       weight: 20
 
-# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-pygmentsUseClasses: true
 markup:
   # 代码高亮
   highlight:

@@ -2,7 +2,6 @@
 
 <article class="post{{ if eq .Section "posts" }} post-article{{ end }}" autonumbering>
   <header class="post-header">
-    {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title entry-hint-parent">
       {{ .Title }}
       {{- if .Draft }}
@@ -27,8 +26,6 @@
       <div>
         {{- partial "post_meta.html" (dict "page" . "plainDate" true) -}}
         {{- partial "translation_list.html" . -}}
-        {{- partial "edit_post.html" . -}}
-        {{- partial "post_canonical.html" . -}}
       </div>
       {{- end }}
       {{- with $tags }}
@@ -53,16 +50,6 @@
     {{- partial "anchored_headings.html" . -}}
     {{- else }}{{ . }}{{ end }}
   </div>
-  {{- end }}
-
-  {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
-  <footer class="post-footer">
-    {{- partial "share_icons.html" . -}}
-  </footer>
-  {{- end }}
-
-  {{- if (.Param "comments") }}
-  {{- partial "comments.html" . }}
   {{- end }}
 </article>
 

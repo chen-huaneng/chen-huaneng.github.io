@@ -1,9 +1,6 @@
 {{- $page := .page -}}
 <div class="archive-index">
   <header class="archive-index-header">
-    {{- if eq $page.Kind "term" }}
-    {{- partial "breadcrumbs.html" $page }}
-    {{- end }}
     <h1>
       {{ $page.Title }}
       {{- if $page.Param "ShowRssButtonInSectionTermList" }}

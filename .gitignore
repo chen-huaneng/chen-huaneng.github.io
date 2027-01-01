@@ -5,9 +5,6 @@
 # Hugo 资源缓存目录
 /resources/_gen/
 
-# 主题目录（如果使用git submodule管理主题则不需要忽略）
-# /themes/
-
 # 临时文件和备份文件
 *.tmp
 *.bak

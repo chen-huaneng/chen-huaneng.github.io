@@ -13,7 +13,6 @@
 {{- else }}
 {{- if .Title }}
 <header class="page-header">
-  {{- partial "breadcrumbs.html" . }}
   <h1>
     {{ .Title }}
     {{- if and (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}

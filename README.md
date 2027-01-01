@@ -1,17 +1,17 @@
-这个仓库用 Hugo 和 PaperMod 构建个人博客，包含文章和时光胶囊。Windows 上可以用 Blog Studio 管理内容、预览和发布。[在线博客](https://chen-huaneng.github.io/)
+这个仓库用 Hugo 构建个人博客，包含文章和时光胶囊。Windows 上可以用 Blog Studio 管理内容、预览和发布。[在线博客](https://chen-huaneng.github.io/)
 
 ## 准备环境
 
-- Git 用于克隆仓库和提交改动。PaperMod 通过 Git 子模块管理。
+- Git 用于克隆仓库和提交改动。
 - Hugo 和 Go 用于构建网站。时光胶囊的图库通过 Hugo Modules 加载。
 - Node.js 和 npm 用于打包和更新 Blog Studio。Typora 可选，用来直接打开文章。自动同步城市足迹需要 Python 3.11 或更新版本。
 
 ```powershell
-git clone --recurse-submodules https://github.com/chen-huaneng/chen-huaneng.github.io.git Blog
+git clone https://github.com/chen-huaneng/chen-huaneng.github.io.git Blog
 cd Blog
 ```
 
-如果已有本地仓库，可在根目录运行 `git submodule update --init --recursive` 初始化主题。
+站点模板和资源由本仓库直接维护，无需安装主题或初始化子模块。部分模板、基础样式和搜索资源来自 [PaperMod](https://github.com/adityatelange/hugo-PaperMod/tree/118119693d8b5ac211b939775678310973bcb232)，保留其 [MIT 许可](licenses/PaperMod.txt)。
 
 ## 用 Blog Studio 管理博客
 

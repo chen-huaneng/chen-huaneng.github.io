@@ -1,45 +1,41 @@
 {{- define "main" }}
-{{- if site.Params.profileMode.enabled }}
-  {{- partial "index_profile.html" . }}
-{{- else }}
-  {{- with .Content }}
-  <div class="post-content md-content">
-    {{- if not ($.Param "disableAnchoredHeadings") }}
-    {{- partial "anchored_headings.html" . -}}
-    {{- else }}{{ . }}{{ end }}
-  </div>
-  {{- end }}
-  {{- partial "home_info.html" . }}
-
-  {{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
-  {{- $posts = where $posts "Params.hiddenInHomeList" "!=" "true" }}
-  {{- $posts = where $posts "Params.hiddenInHomeList" "!=" true }}
-  {{- with $posts }}
-  <section class="recent-posts" aria-labelledby="recent-posts-title">
-    <header class="recent-posts-header">
-      <h2 id="recent-posts-title">最近文章</h2>
-      {{- with site.GetPage "/archives" }}
-      <a class="all-posts" href="{{ .RelPermalink }}">全部文章</a>
-      {{- end }}
-    </header>
-    <ul class="recent-posts-list" role="list">
-      {{- range first 8 .ByDate.Reverse }}
-      <li class="recent-posts-row">
-        <span class="recent-posts-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <small>（草稿）</small>{{ end }}</span>
-        {{- if not .Date.IsZero }}
-        <time datetime="{{ .Date.Format "2006-01-02" }}" aria-label="{{ .Date.Format "2006年1月2日" }}">{{ .Date.Format "01-02" }}</time>
-        {{- end }}
-      </li>
-      {{- end }}
-    </ul>
-  </section>
-  {{- end }}
-  <figure class="home-group-art">
-    <img src="{{ "images/home-group-640.webp" | relURL }}"
-      srcset="{{ "images/home-group-640.webp" | relURL }} 640w, {{ "images/home-group-1440.webp" | relURL }} 1440w"
-      sizes="(max-width: 768px) calc(100vw - 48px), 720px"
-      alt="四位角色并排用手指比出爱心的插画" width="1440" height="810"
-      loading="lazy" decoding="async">
-  </figure>
+{{- with .Content }}
+<div class="post-content md-content">
+  {{- if not ($.Param "disableAnchoredHeadings") }}
+  {{- partial "anchored_headings.html" . -}}
+  {{- else }}{{ . }}{{ end }}
+</div>
 {{- end }}
+{{- partial "home_info.html" . }}
+
+{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $posts = where $posts "Params.hiddenInHomeList" "!=" "true" }}
+{{- $posts = where $posts "Params.hiddenInHomeList" "!=" true }}
+{{- with $posts }}
+<section class="recent-posts" aria-labelledby="recent-posts-title">
+  <header class="recent-posts-header">
+    <h2 id="recent-posts-title">最近文章</h2>
+    {{- with site.GetPage "/archives" }}
+    <a class="all-posts" href="{{ .RelPermalink }}">全部文章</a>
+    {{- end }}
+  </header>
+  <ul class="recent-posts-list" role="list">
+    {{- range first 8 .ByDate.Reverse }}
+    <li class="recent-posts-row">
+      <span class="recent-posts-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} <small>（草稿）</small>{{ end }}</span>
+      {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}" aria-label="{{ .Date.Format "2006年1月2日" }}">{{ .Date.Format "01-02" }}</time>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+<figure class="home-group-art">
+  <img src="{{ "images/home-group-640.webp" | relURL }}"
+    srcset="{{ "images/home-group-640.webp" | relURL }} 640w, {{ "images/home-group-1440.webp" | relURL }} 1440w"
+    sizes="(max-width: 768px) calc(100vw - 48px), 720px"
+    alt="四位角色并排用手指比出爱心的插画" width="1440" height="810"
+    loading="lazy" decoding="async">
+</figure>
 {{- end }}
