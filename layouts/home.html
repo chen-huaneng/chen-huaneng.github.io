@@ -34,5 +34,12 @@
     </ul>
   </section>
   {{- end }}
+  <figure class="home-group-art">
+    <img src="{{ "images/home-group-640.webp" | relURL }}"
+      srcset="{{ "images/home-group-640.webp" | relURL }} 640w, {{ "images/home-group-1440.webp" | relURL }} 1440w"
+      sizes="(max-width: 768px) calc(100vw - 48px), 720px"
+      alt="四位角色并排用手指比出爱心的插画" width="1440" height="810"
+      loading="lazy" decoding="async">
+  </figure>
 {{- end }}
 {{- end }}

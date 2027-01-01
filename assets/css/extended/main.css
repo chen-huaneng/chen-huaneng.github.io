@@ -35,6 +35,65 @@ body,
 .first-entry.home-info {
     min-height: 0;
     margin-block: var(--gap);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(7rem, 18vw, 9rem);
+    grid-template-areas:
+        "heading portrait"
+        "position portrait"
+        "bio portrait"
+        "social portrait";
+    column-gap: clamp(1rem, 4vw, 2rem);
+}
+
+.home-info .entry-header {
+    grid-area: heading;
+}
+
+.home-info .text-profile-position {
+    grid-area: position;
+}
+
+.home-info .text-profile-bio {
+    grid-area: bio;
+}
+
+.home-info .entry-footer {
+    grid-area: social;
+}
+
+.home-portrait {
+    grid-area: portrait;
+    align-self: center;
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+}
+
+.home-group-art {
+    margin-block: clamp(1.5rem, 4vw, 2.5rem) var(--gap);
+}
+
+.home-group-art img {
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+}
+
+@media (max-width: 520px) {
+    .first-entry.home-info {
+        grid-template-columns: minmax(0, 1fr) 4.5rem;
+        grid-template-areas:
+            "heading portrait"
+            "position portrait"
+            "bio bio"
+            "social social";
+    }
+
+    .home-info .entry-header {
+        align-self: end;
+    }
 }
 
 .home-info .entry-header h1 {
