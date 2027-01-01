@@ -10,6 +10,11 @@
     {{- with resources.Get "js/article-navigation.js" | minify }}
     <script>{{ .Content | safeJS }}</script>
     {{- end }}
+    {{- if and site.Params.navDecoration site.Params.navDecoration.enabled }}
+    {{- with resources.Get "css/nav-decoration.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end }}
+    {{- end }}
 </head>
 
 <body class="

@@ -1,0 +1,175 @@
+[data-nav-decoration] {
+    position: relative;
+    isolation: isolate;
+    --decoration-gold: light-dark(#9b5d21, #edbc7c);
+    --decoration-red: light-dark(#9b4f43, #e49889);
+    --decoration-blue: light-dark(#3e6a75, #96c8d0);
+}
+
+.nav-decoration-greeting {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.43rem;
+    padding: 0.35rem 0.15rem;
+    color: var(--secondary);
+    font-size: 0.78rem;
+    line-height: 1.25;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}
+
+.nav-decoration-year-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.nav-decoration-year {
+    display: inline-flex;
+    color: var(--decoration-gold);
+    font: italic 700 1.55rem/1 Georgia, "Times New Roman", serif;
+    letter-spacing: -0.05em;
+}
+
+.nav-decoration-year span:nth-child(2) {
+    color: var(--decoration-blue);
+    transform: translateY(0.05em) rotate(-8deg);
+}
+
+.nav-decoration-year span:nth-child(3) {
+    color: var(--decoration-red);
+    transform: translateY(-0.1em) rotate(-6deg);
+}
+
+.nav-decoration-year span:nth-child(4) {
+    transform: translate(0.02em, -0.03em) rotate(9deg);
+}
+
+.nav-decoration-pattern {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.nav-decoration-pattern span {
+    position: absolute;
+    inset-inline-start: var(--left);
+    inset-block-start: var(--top);
+    inline-size: var(--size);
+    aspect-ratio: 1;
+    color: var(--ink);
+    opacity: 0.24;
+    translate: -50% -50%;
+    rotate: var(--angle);
+}
+
+.nav-decoration-pattern span::before,
+.nav-decoration-pattern span::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.nav-decoration-pattern span::before {
+    background: repeating-conic-gradient(
+        from 8deg,
+        currentColor 0deg,
+        transparent 3deg 27deg,
+        currentColor 29deg 30deg
+    );
+    mask-image: radial-gradient(circle closest-side, transparent 23%, #000 43%, #000 66%, transparent 91%);
+}
+
+.nav-decoration-pattern span::after {
+    background:
+        radial-gradient(circle at 47% 5%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 76% 12%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 94% 40%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 85% 73%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 58% 94%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 27% 83%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 9% 58%, currentColor 1px, transparent 1.8px),
+        radial-gradient(circle at 16% 27%, currentColor 1px, transparent 1.8px);
+}
+
+.nav-decoration-pattern span:nth-child(1) {
+    --left: 5%;
+    --top: 58%;
+    --size: 4rem;
+    --angle: 10deg;
+    --delay: 0.15s;
+    --ink: var(--decoration-red);
+}
+
+.nav-decoration-pattern span:nth-child(2) {
+    --left: 25%;
+    --top: 24%;
+    --size: 4.6rem;
+    --angle: -20deg;
+    --delay: 0.65s;
+    --ink: var(--decoration-gold);
+}
+
+.nav-decoration-pattern span:nth-child(3) {
+    --left: 47%;
+    --top: 61%;
+    --size: 5.1rem;
+    --angle: 16deg;
+    --delay: 0.35s;
+    --ink: var(--decoration-blue);
+}
+
+.nav-decoration-pattern span:nth-child(4) {
+    --left: 69%;
+    --top: 20%;
+    --size: 4.4rem;
+    --angle: 32deg;
+    --delay: 0.85s;
+    --ink: var(--decoration-red);
+}
+
+.nav-decoration-pattern span:nth-child(5) {
+    --left: 94%;
+    --top: 43%;
+    --size: 4.9rem;
+    --angle: -14deg;
+    --delay: 0.5s;
+    --ink: var(--decoration-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .nav-decoration-pattern span {
+        animation: nav-decoration-burst 1.8s cubic-bezier(0.15, 0.58, 0.28, 1) var(--delay) backwards;
+    }
+}
+
+@keyframes nav-decoration-burst {
+    0% { scale: 0.18; opacity: 0; }
+    18% { opacity: 0.63; }
+    100% { scale: 1; opacity: 0.24; }
+}
+
+[data-nav-decoration="stars"] {
+    --decoration-gold: light-dark(#99702b, #ebc27f);
+    --decoration-red: light-dark(#78598a, #d6a9ed);
+    --decoration-blue: light-dark(#496b9b, #aac9fb);
+}
+
+[data-nav-decoration="stars"] .nav-decoration-pattern span::before,
+[data-nav-decoration="stars"] .nav-decoration-pattern span::after {
+    background: currentColor;
+    mask-image: none;
+    clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%);
+}
+
+[data-nav-decoration="stars"] .nav-decoration-pattern span::before {
+    inset: 30%;
+}
+
+[data-nav-decoration="stars"] .nav-decoration-pattern span::after {
+    inset: 64% 14% 21% 71%;
+}

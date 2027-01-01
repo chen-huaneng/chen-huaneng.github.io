@@ -1,4 +1,11 @@
-<header class="header">
+{{- $decoration := site.Params.navDecoration }}
+{{- $showDecoration := and $decoration $decoration.enabled }}
+<header class="header"{{ if $showDecoration }} data-nav-decoration="{{ $decoration.style | default "fireworks" }}"{{ end }}>
+    {{- if $showDecoration }}
+    <div class="nav-decoration-pattern" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    {{- end }}
     <nav class="header-nav">
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
@@ -35,6 +42,19 @@
                     {{- $label_text -}}
                 {{- end }}
             </a>
+            {{- end }}
+            {{- if and $showDecoration (or $decoration.year $decoration.greeting) }}
+            <span class="nav-decoration-greeting">
+                {{- with $decoration.year }}
+                <span class="nav-decoration-year-label">{{ . }} 年</span>
+                <span class="nav-decoration-year" aria-hidden="true">
+                    {{- range split (string .) "" }}<span>{{ . }}</span>{{ end -}}
+                </span>
+                {{- end }}
+                {{- with $decoration.greeting }}
+                <span>{{ . }}</span>
+                {{- end }}
+            </span>
             {{- end }}
 
             {{- $lsenabled := (or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) (hugo.IsMultilingual))) }}

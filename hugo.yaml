@@ -65,6 +65,13 @@ params:
     text: "Abel's Blog"
     wordmark: "images/blog-wordmark.svg"
 
+  # 全站导航栏节日装饰。enabled 设为 false 可关闭。
+  navDecoration:
+    enabled: true
+    style: "fireworks" # fireworks（烟花）或 stars（星光）
+    year: "2027" # 留空时只显示节日祝福
+    greeting: "新年快乐"
+
   # home-info mode
   homeInfoParams:
     Title: "Abel"
