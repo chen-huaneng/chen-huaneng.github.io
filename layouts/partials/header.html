@@ -44,7 +44,7 @@
             </a>
             {{- end }}
             {{- if and $showDecoration (or $decoration.year $decoration.greeting) }}
-            <span class="nav-decoration-greeting">
+            <button type="button" class="nav-decoration-greeting" title="点亮新年烟花">
                 {{- with $decoration.year }}
                 <span class="nav-decoration-year-label">{{ . }} 年</span>
                 <span class="nav-decoration-year" aria-hidden="true">
@@ -54,14 +54,60 @@
                 {{- with $decoration.greeting }}
                 <span>{{ . }}</span>
                 {{- end }}
-            </span>
+            </button>
             {{- end }}
-
-            {{- $lsenabled := (or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) (hugo.IsMultilingual))) }}
-            {{- if $lsenabled }}
+            {{- if and (not site.Params.disableLangToggle) (hugo.IsMultilingual) }}
             <div class="logo-switches">
-                {{- if (not site.Params.disableThemeToggle) }}
-                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                {{- $lang := .Lang}}
+                {{- with site.Home.Translations }}
+                {{- if $label_text }}<span class="nav-sep">|</span>{{ end }}
+                <ul class="lang-menu">
+                    {{- range . -}}
+                    {{- if ne $lang .Lang }}
+                    <li>
+                        <a href="{{- .Permalink -}}" title="{{ .Language.Params.languageAltTitle | default (.Language.Label | emojify) | default (.Lang | title) }}"
+                            aria-label="{{ .Language.Label | default (.Lang | title) }}">
+                            {{- if (and site.Params.displayFullLangName (.Language.Label)) }}
+                            {{- .Language.Label | emojify -}}
+                            {{- else }}
+                            {{- .Lang | title -}}
+                            {{- end -}}
+                        </a>
+                    </li>
+                    {{- end -}}
+                    {{- end}}
+                </ul>
+                {{- end }}
+            </div>
+            {{- end }}
+        </div>
+        {{- $page_url:= .Permalink | absLangURL }}
+        <ul id="menu" class="menu">
+            {{- range site.Menus.main }}
+            {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
+            {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
+            <li>
+                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
+                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
+                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
+                        {{- partial "menu-icon.html" . }}
+                        {{- .Name -}}
+                        {{ .Post -}}
+                    </span>
+                    {{- if (strings.Contains .URL "://") }}&nbsp;
+                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <path d="M15 3h6v6"></path>
+                        <path d="M10 14L21 3"></path>
+                    </svg>
+                    {{- end }}
+                </a>
+            </li>
+            {{- end }}
+            {{- if (not site.Params.disableThemeToggle) }}
+            <li class="theme-item">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="切换明暗主题 (Alt + T)" aria-label="切换明暗主题">
                     <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -81,58 +127,27 @@
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                     </svg>
                 </button>
-                {{- end }}
-                
-                {{- if (not site.Params.disableLangToggle) }}
-                    {{- $lang := .Lang}}
-                    {{- with site.Home.Translations }}
-                    {{- $separator := or $label_text (not site.Params.disableThemeToggle)}}
-                    {{- if $separator }}<span class="nav-sep">|</span>{{ end }}
-                    <ul class="lang-menu">
-                        {{- range . -}}
-                        {{- if ne $lang .Lang }}
-                        <li>
-                            <a href="{{- .Permalink -}}" title="{{ .Language.Params.languageAltTitle | default (.Language.Label | emojify) | default (.Lang | title) }}"
-                                aria-label="{{ .Language.Label | default (.Lang | title) }}">
-                                {{- if (and site.Params.displayFullLangName (.Language.Label)) }}
-                                {{- .Language.Label | emojify -}}
-                                {{- else }}
-                                {{- .Lang | title -}}
-                                {{- end -}}
-                            </a>
-                        </li>
-                        {{- end -}}
-                        {{- end}}
-                    </ul>
-                    {{- end }}
-                {{- end }}
-            </div>
-            {{- end }}
-        </div>
-        {{- $page_url:= .Permalink | absLangURL }}
-        <ul id="menu" class="menu">
-            {{- range site.Menus.main }}
-            {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
-            {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
-            <li>
-                <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
-                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
-                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
-                        {{- .Pre }}
-                        {{- .Name -}}
-                        {{ .Post -}}
-                    </span>
-                    {{- if (strings.Contains .URL "://") }}&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                    {{- end }}
-                </a>
             </li>
             {{- end }}
         </ul>
     </nav>
 </header>
+
+<div class="sky-effects" aria-hidden="true">
+    <canvas class="milky-way"></canvas>
+    <svg class="big-dipper" viewBox="0 0 240 120" fill="none">
+        <defs>
+            <path id="dipper-star" fill="currentColor" d="M0-7 Q.8-.8 6 0 Q.8.8 0 7 Q-.8.8-6 0 Q-.8-.8 0-7Z"/>
+        </defs>
+        <path stroke="currentColor" opacity=".36" stroke-width=".8" d="M23 94L68 48 102 52 147 25 211 35 193 77 150 79 147 25"/>
+        <use href="#dipper-star" x="23" y="94" class="dipper-warm"/>
+        <use href="#dipper-star" transform="translate(68 48) scale(1.15)"/>
+        <use href="#dipper-star" transform="translate(102 52) scale(.9)"/>
+        <use href="#dipper-star" transform="translate(147 25) scale(.66)"/>
+        <use href="#dipper-star" transform="translate(211 35) scale(1.28)" class="dipper-warm"/>
+        <use href="#dipper-star" x="193" y="77"/>
+        <use href="#dipper-star" transform="translate(150 79) scale(.8)"/>
+    </svg>
+</div>
+{{- $sky := resources.Get "js/sky.js" | js.Build (dict "minify" true) | fingerprint "sha256" -}}
+<script defer src="{{ $sky.RelPermalink }}" integrity="{{ $sky.Data.Integrity }}"></script>

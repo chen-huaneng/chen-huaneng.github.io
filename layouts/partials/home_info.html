@@ -5,7 +5,7 @@
     </header>
     {{- with .position }}
     <div class="text-profile-position">
-        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> {{ . }}
+        {{ partial "profile-icon.html" "cap" }} {{ . }}
     </div>
     {{- end }}
     <div class="text-profile-bio">

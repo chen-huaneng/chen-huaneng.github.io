@@ -1,15 +1,52 @@
 .mermaid-diagram {
-    margin-block: var(--post-paragraph-gap);
+    --mermaid-mainBkg: light-dark(#e6efff,#1b3051);
+    --mermaid-nodeBorder: var(--sky);
+    --mermaid-nodeTextColor: var(--primary);
+    --mermaid-strokeWidth: 1.4px;
+    --mermaid-lineColor: light-dark(#607ba6,#89a9d5);
+    --mermaid-arrowheadColor: var(--sky);
+    --mermaid-background: var(--entry);
+    --mermaid-flowchartEdgeLabelBackground: var(--entry);
+    --mermaid-flowchartEdgeLabelColor: var(--gold);
+    --mermaid-dropShadow: none;
+    margin-block: 1.6rem;
+    padding: 1.2rem .85rem;
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tertiary) transparent;
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    background:
+        radial-gradient(circle, color-mix(in srgb,var(--sky) 18%,transparent) .75px, transparent 1px) 0 0/20px 20px,
+        linear-gradient(125deg,color-mix(in srgb,var(--sky) 5%,var(--theme)),var(--theme) 60%,color-mix(in srgb,var(--violet) 6%,var(--theme)));
 }
-
-.mermaid-diagram > svg {
-    display: block;
-    margin-inline: auto;
+.mermaid-diagram > svg { display: block; margin-inline: auto; }
+.mermaid-flowchart .node.default > rect:not([rx]) { rx: 9px; }
+.mermaid-flowchart .node.default > rect[rx] {
+    fill: color-mix(in srgb,var(--aurora) 14%,var(--entry));
+    stroke: var(--aurora);
 }
-
-@media screen {
-    .mermaid-diagram > svg {
-        min-width: var(--diagram-min-width);
+.mermaid-flowchart .node.default > :is(path,polygon):first-child {
+    fill: color-mix(in srgb,var(--violet) 15%,var(--entry));
+    stroke: var(--violet);
+}
+.mermaid-flowchart .edgeLabel rect { stroke: var(--border); }
+.mermaid-flowchart .node.default:hover > :is(rect,path,polygon):first-child {
+    stroke: var(--gold);
+    fill: color-mix(in srgb,var(--gold) 14%,var(--entry));
+    filter: drop-shadow(0 0 5px color-mix(in srgb,var(--gold) 27%,transparent));
+}
+.mermaid-flowchart .edge.is-connected path:not(.marker) { stroke: var(--gold); stroke-width: 2.2px; }
+.mermaid-flowchart .edge.is-connected .marker { fill: var(--gold); }
+.mermaid-flowchart .edgeLabel.is-connected rect { stroke: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+    .mermaid-flowchart :is(.node,.edgeLabel,.edge) > :is(path,rect,polygon) {
+        transition: stroke .22s, fill .22s, filter .22s;
     }
+}
+@media screen {
+    .mermaid-diagram > svg { min-width: var(--diagram-min-width); }
+}
+@media print {
+    .mermaid-diagram { background: transparent; padding: 0; border: 0; }
 }

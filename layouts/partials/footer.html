@@ -34,13 +34,35 @@
 <a href="#top" id="top-link" class="top-link post-top-link hidden"
    aria-label="{{ i18n "back_to_top" | default "Back to top" }}"
    title="{{ i18n "back_to_top" | default "Back to top" }}" accesskey="g">
-    <svg class="post-top-link__ring" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <circle class="post-top-link__track" cx="24" cy="24" r="21"></circle>
-        <circle class="post-top-link__progress" cx="24" cy="24" r="21" pathLength="1"></circle>
+    <svg class="reading-ring" viewBox="0 0 60 60" aria-hidden="true">
+        <defs>
+            <linearGradient id="reading-spectrum" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="var(--violet)"/>
+                <stop offset=".55" stop-color="var(--sky)"/>
+                <stop offset="1" stop-color="var(--aurora)"/>
+            </linearGradient>
+            <linearGradient id="reading-disc" x2="0" y2="1">
+                <stop stop-color="var(--entry)"/>
+                <stop offset="1" stop-color="var(--theme)"/>
+            </linearGradient>
+            <radialGradient id="reading-glow">
+                <stop stop-color="var(--gold)" stop-opacity=".7"/>
+                <stop offset="1" stop-color="var(--gold)" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+        <circle cx="30" cy="30" r="23" fill="url(#reading-disc)" fill-opacity=".94"
+                stroke="var(--sky)" stroke-opacity=".28" stroke-width="1.5"/>
+        <circle class="reading-ring__arc" cx="30" cy="30" r="23" fill="none" pathLength="1"
+                transform="rotate(-90 30 30)" stroke="url(#reading-spectrum)" stroke-width="2"
+                stroke-linecap="round" stroke-dasharray="1"/>
+        <g class="reading-ring__star">
+            <circle cx="30" cy="7" r="7" fill="url(#reading-glow)"/>
+            <path transform="translate(30 7) scale(.82)" fill="var(--gold)" d="M0-7 Q.8-.8 6 0 Q.8.8 0 7 Q-.8.8-6 0 Q-.8-.8 0-7Z"/>
+        </g>
     </svg>
     <svg class="post-top-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 11l6-6 6 6M12 5v14"></path>
+        <path d="M5.5 11 12 4.5 18.5 11M12 5v14.5"></path>
     </svg>
 </a>
 {{- end }}
@@ -77,16 +99,30 @@
 
 {{- if (not site.Params.disableThemeToggle) }}
 <script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            document.body.classList.add('dark');
-            localStorage.setItem("pref-theme", 'dark');
+    const themeButton = document.getElementById("theme-toggle");
+    themeButton.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        const applyTheme = () => {
+            root.dataset.theme = next;
+            localStorage.setItem("pref-theme", next);
+        };
+        if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            applyTheme();
+            return;
         }
-    })
-
+        if (root.classList.contains("switching-theme")) return;
+        const rect = themeButton.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.style.setProperty("--reveal-origin", x + "px " + y + "px");
+        root.style.setProperty("--reveal-radius", Math.ceil(radius) + "px");
+        root.classList.add("switching-theme");
+        document.startViewTransition(applyTheme).finished.finally(() => {
+            root.classList.remove("switching-theme");
+        });
+    });
 </script>
 {{- end }}
 

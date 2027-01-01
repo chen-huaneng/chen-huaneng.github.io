@@ -1,8 +1,8 @@
 {{- /* ==========================================================================
    文章目录（TOC）—— 移植自 SuzuBlog
    · 目录结构完全交给 Hugo 原生 .TableOfContents 生成（不再用正则解析 .Content）
-   · 桌面端右侧悬浮卡片、移动端悬浮按钮 + 抽屉，样式见 assets/css/extended/toc.css
-   · 滚动高亮 / 条目居中 / 抽屉开合由 assets/js/toc.js 提供（原生 JS，零第三方依赖）
+   · 桌面端左侧星轨、移动端悬浮按钮 + 抽屉，样式见 assets/css/extended/toc.css
+   · 滚动高亮 / 条目跟随 / 抽屉开合由 assets/js/toc.js 提供（原生 JS，零第三方依赖）
    说明：目录层级由 hugo.yaml 的 markup.tableOfContents 控制
    ========================================================================== */ -}}
 {{- $tocHTML := .TableOfContents -}}
@@ -15,7 +15,7 @@
 {{- $list := replaceRE `(?s)^\s*<nav[^>]*>` "" $tocHTML -}}
 {{- $list = replaceRE `(?s)</nav>\s*$` "" $list -}}
 
-{{- /* 移动端/窄屏：右下角悬浮按钮 */ -}}
+{{- /* 移动端/窄屏：左下角悬浮按钮 */ -}}
 <button id="toc-fab" class="toc-fab" type="button" aria-controls="toc-panel" aria-expanded="false"
     aria-label="{{ $toggle }}" title="{{ $toggle }}">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
@@ -29,15 +29,23 @@
     </svg>
 </button>
 
-{{- /* 目录面板：桌面端固定右侧，移动端为抽屉 */ -}}
+{{- /* 目录面板：桌面端固定左侧，移动端为抽屉 */ -}}
 <nav id="toc-panel" class="toc-panel toc" aria-labelledby="toc-title">
-    <p class="toc-title" id="toc-title">{{ $title }}</p>
+    <div class="toc-header">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+            <path d="M16 2Q16 8 21 8Q16 8 16 14Q16 8 11 8Q16 8 16 2M7 8Q7 15 14 15Q7 15 7 22Q7 15 0 15Q7 15 7 8"/>
+            <circle cx="19" cy="18" r="1.5"/>
+        </svg>
+        <p id="toc-title">{{ $title }}</p>
+        <span class="toc-progress"></span>
+    </div>
     <div class="toc-body">{{ $list | safeHTML }}</div>
 </nav>
 
 {{- /* 无 JS 时退化为正文上方的静态目录，保证内容可访问 */ -}}
 <noscript>
     <style>
+        .toc-panel .toc-body { overflow: visible; }
         .toc-panel {
             position: static;
             width: auto;

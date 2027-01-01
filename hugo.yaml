@@ -1,4 +1,4 @@
-baseURL: "https://chen-huaneng.github.io/"
+baseURL: &publicURL "https://chen-huaneng.github.io/"
 defaultContentLanguage: "zh"
 hasCJKLanguage: true # 自动检测是否包含中文日文韩文
 title: "Abel"
@@ -27,6 +27,7 @@ minify:
   minifyOutput: true
 
 params:
+  publicURL: *publicURL
   math: false # 默认是否启用 Mathjax
   env: "production" # to enable google analytics, opengraph, twitter-cards and schema.
   title: "Abel"
@@ -34,8 +35,8 @@ params:
   author: "Abel"
   keywords: [Blog, Portfolio, Code, Math, Life, Travel, Music, Computer Science, Operations Research, Run, Game, Photography, Reading, Delicacy, Movie]
   DateFormat: "2006-01-02" # 注意 Hugo 只能使用这个日期
-  defaultTheme: "light" # dark, light, auto
-  disableThemeToggle: true # 是否禁用主题切换
+  defaultTheme: "dark" # dark, light, auto
+  disableThemeToggle: false # 是否禁用主题切换
 
   ShowFullTextinRSS: true # 是否在 RSS 中展示全文，方便订阅 RSS 的人在 RSS 阅读器中浏览
   ShowRssButtonInSectionTermList: true
@@ -68,7 +69,7 @@ params:
   # 全站导航栏节日装饰。enabled 设为 false 可关闭。
   navDecoration:
     enabled: true
-    style: "fireworks" # fireworks（烟花）或 stars（星光）
+    style: "stars" # fireworks（烟花）或 stars（星光）
     year: "2027" # 留空时只显示节日祝福
     greeting: "新年快乐"
 

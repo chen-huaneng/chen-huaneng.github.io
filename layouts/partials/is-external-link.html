@@ -1,0 +1,8 @@
+{{- $isExternal := false -}}
+{{- $parsed := try (urls.Parse .) -}}
+{{- if not $parsed.Err -}}
+    {{- $u := $parsed.Value -}}
+    {{- $local := slice (lower (urls.Parse site.Home.Permalink).Hostname) (lower (urls.Parse site.Params.publicURL).Hostname) -}}
+    {{- $isExternal = and $u.Host (in (slice "" "http" "https") $u.Scheme) (not (in $local (lower $u.Hostname))) -}}
+{{- end -}}
+{{- return $isExternal -}}

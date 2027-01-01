@@ -19,7 +19,7 @@
     <header class="recent-posts-header">
       <h2 id="recent-posts-title">最近文章</h2>
       {{- with site.GetPage "/archives" }}
-      <a href="{{ .RelPermalink }}">全部文章</a>
+      <a class="all-posts" href="{{ .RelPermalink }}">全部文章</a>
       {{- end }}
     </header>
     <ul class="recent-posts-list" role="list">

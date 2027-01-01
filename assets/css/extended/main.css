@@ -16,19 +16,16 @@ body,
     border-radius: 0;
 }
 
-.logo > a:is(:hover, :focus-visible) .blog-wordmark {
-    fill: var(--link-highlight-ink);
-}
-
+.blog-wordmark .logo-polaris { transform-origin: 41px 10px; }
+.blog-wordmark .logo-orbit { stroke-dasharray: .2 .8; }
 @media (prefers-reduced-motion: no-preference) {
-    .logo > a:is(:hover, :focus-visible) .blog-wordmark path {
-        animation: blog-wordmark-wave 0.85s ease-in-out calc(var(--letter) * 45ms) both;
-    }
+    .logo > a:is(:hover,:focus-visible) .logo-orbit { animation: trace-orbit 1s ease-in-out; }
+    .logo > a:is(:hover,:focus-visible) .logo-polaris { animation: polar-flash 1s ease-out; }
+    @keyframes trace-orbit { to { stroke-dashoffset: -1; } }
+    @keyframes polar-flash { 60% { scale: 1.48; rotate: 90deg; } to { rotate: 180deg; } }
 }
-
-@keyframes blog-wordmark-wave {
-    0%, 100% { fill: var(--primary); }
-    45% { fill: var(--link-highlight-ink); }
+@media (max-width: 380px) {
+    .header-nav .logo .blog-wordmark { block-size: 1.6rem; }
 }
 
 /* 首页简介按内容撑开，并统一与文章列表的间距 */
@@ -174,26 +171,17 @@ body,
     list-style: none;
 }
 
-.post-meta .post-meta-tags a {
-    color: var(--primary);
-    overflow-wrap: anywhere;
-    text-decoration: none;
-}
-
 .archive-index {
     padding-block: clamp(0.75rem, 3vw, 1.75rem);
 }
 
 .archive-index-header h1 {
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    overflow-wrap: anywhere;
     gap: 0.6rem;
     font-size: clamp(2rem, 1.7rem + 1.3vw, 2.65rem);
     line-height: 1.2;
-}
-
-.archive-rss {
-    color: var(--secondary);
 }
 
 .archive-index-header p {
@@ -249,7 +237,7 @@ body,
     white-space: nowrap;
 }
 
-:is(.recent-posts-header a, .recent-posts-title a, .archive-post-title a, .archive-year-link, .archive-rss, .post-meta-tags a):is(:hover, :focus-visible) {
+.archive-year-link:is(:hover, :focus-visible) {
     color: var(--link-highlight-ink);
 }
 
@@ -263,16 +251,32 @@ body,
     box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
 }
 
-.search-field:hover {
-    border-color: color-mix(in srgb, var(--secondary) 55%, var(--tertiary));
-}
+.search-field:hover { border-color: var(--sky); }
 
 .search-field:focus-within {
-    color: var(--link-highlight-ink);
-    border-color: currentColor;
-    outline: 3px solid var(--link-highlight-bg);
-    outline-offset: 1px;
+    color: var(--sky);
+    border-color: transparent;
+    background: linear-gradient(var(--entry), var(--entry)) padding-box,
+                linear-gradient(110deg, var(--sky), var(--violet), var(--aurora)) border-box;
+    outline: 2px solid transparent;
+    box-shadow: -5px 0 20px color-mix(in srgb, var(--sky) 15%, transparent),
+                 5px 0 20px color-mix(in srgb, var(--violet) 16%, transparent);
 }
+
+.search-field input:focus { outline: none; caret-color: var(--sky); }
+.search-field::after {
+    content: "";
+    position: absolute;
+    top: -.48rem;
+    right: 2rem;
+    width: 1rem;
+    height: 1rem;
+    clip-path: var(--star);
+    background: var(--gold);
+    opacity: 0;
+    pointer-events: none;
+}
+.search-field:focus-within::after { opacity: 1; }
 
 .search-field-icon {
     position: absolute;
@@ -303,8 +307,15 @@ body,
 
 @media (prefers-reduced-motion: no-preference) {
     .search-field {
-        transition: color 160ms ease, border-color 160ms ease, outline-color 160ms ease;
+        transition: color .3s, border-color .3s, box-shadow .35s;
     }
+    .search-field:focus-within::after { animation: search-spark .65s ease-out; }
+    @keyframes search-spark {
+        from { translate: -6rem; rotate: -150deg; opacity: 0; }
+        70% { scale: 1.25; }
+    }
+    .search-field-icon { transition: rotate .35s; transform-origin: center top; }
+    .search-field:focus-within .search-field-icon { rotate: -12deg; }
 }
 
 @media (forced-colors: active) {
@@ -370,8 +381,8 @@ body,
 .search-result mark {
     padding-inline: 0.07em;
     border-radius: 0.15em;
-    background-color: var(--post-marker-color);
-    color: inherit;
+    background-color: color-mix(in srgb, var(--sky) 17%, transparent);
+    color: var(--sky);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
 }
@@ -396,6 +407,7 @@ body,
 }
 
 .search-tags-group h3 {
+    color: var(--violet);
     margin-block-end: 0.25rem;
     font-size: 1.05rem;
     line-height: 1.5;
@@ -414,10 +426,6 @@ body,
     line-height: 1.5;
 }
 
-.search-tags-group a:is(:hover, :focus-visible) .search-tag-name {
-    color: var(--link-highlight-ink);
-}
-
 .search-tag-name {
     overflow-wrap: anywhere;
 }
@@ -433,4 +441,97 @@ body,
     font-size: 0.85em;
     font-variant-numeric: tabular-nums;
     text-align: end;
+}
+
+/* 首页的文字入口与下划线星点 */
+.all-posts {
+    position: relative;
+    display: inline-block;
+    padding-block: .55rem;
+    color: var(--sky);
+    letter-spacing: .06em;
+    font-weight: 600;
+}
+.all-posts::before, .all-posts::after {
+    content: "";
+    position: absolute;
+    bottom: .27rem;
+}
+.all-posts::before {
+    inset-inline: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--violet), var(--sky), var(--aurora));
+    scale: .35 1;
+    transform-origin: left;
+}
+.all-posts::after {
+    left: 35%;
+    width: .8rem;
+    height: .8rem;
+    translate: -50% calc(50% - .5px);
+    background: var(--gold);
+    clip-path: var(--star);
+}
+.all-posts:is(:hover,:focus-visible) { color: var(--aurora); }
+.all-posts:is(:hover,:focus-visible)::before { scale: 1; }
+.all-posts:is(:hover,:focus-visible)::after { left: 100%; rotate: 180deg; }
+
+/* 归档、标签索引和单个标签的订阅链接 */
+.archive-rss {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    vertical-align: middle;
+    color: var(--sky);
+}
+.archive-rss .feed-star { color: var(--gold); transform-origin: 7px 21px; }
+.archive-rss .feed-wave { transform-origin: 6px 22px; }
+.archive-rss .feed-wave:last-child { color: var(--violet); }
+.archive-rss:is(:hover,:focus-visible) { color: var(--aurora); }
+.archive-rss:focus-visible { outline: 2px solid var(--sky); border-radius: .4rem; }
+
+.search-tags-group ul { padding-inline-start: 0; }
+.search-tags-group a { --tag-ink: var(--sky); }
+.search-tags-group:nth-child(even) a { --tag-ink: var(--aurora); }
+.search-tag-leader { position: relative; }
+.search-tag-leader::before, .search-tag-leader::after {
+    content: "";
+    position: absolute;
+    opacity: 0;
+    left: 0;
+}
+.search-tag-leader::before {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg,transparent,var(--tag-ink));
+    scale: 0 1;
+    transform-origin: left;
+}
+.search-tag-leader::after {
+    width: .7rem;
+    height: .7rem;
+    translate: -50% -50%;
+    clip-path: var(--star);
+    background: var(--gold);
+}
+.search-tags-group a:is(:hover,:focus-visible) .search-tag-name { color: var(--tag-ink); }
+.search-tags-group a:is(:hover,:focus-visible) .search-tag-count { color: var(--gold); }
+.search-tags-group a:is(:hover,:focus-visible) .search-tag-leader::before { scale: 1; opacity: 1; }
+.search-tags-group a:is(:hover,:focus-visible) .search-tag-leader::after { left: 100%; opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .all-posts, .search-tag-name, .search-tag-count { transition: color .25s; }
+    .all-posts::before, .all-posts::after,
+    .search-tag-leader::before, .search-tag-leader::after {
+        transition: left .42s ease, scale .42s ease, rotate .42s ease, opacity .2s;
+    }
+    .archive-rss:is(:hover,:focus-visible) .feed-wave { animation: broadcast .75s ease-out; }
+    .archive-rss:is(:hover,:focus-visible) .feed-wave:last-child { animation-delay: .13s; }
+    .archive-rss:is(:hover,:focus-visible) .feed-star { animation: polar-flash .75s ease; }
+    @keyframes broadcast {
+        0% { scale: .4; opacity: 0; }
+        65% { scale: 1.1; opacity: 1; }
+    }
 }

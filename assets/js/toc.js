@@ -1,14 +1,3 @@
-/**
- * PaperMod 目录（TOC）交互 —— 移植自 SuzuBlog 的 useTOCLogic / tocUtils
- *
- * 复刻的行为：
- *   1. 滚动时按「视口顶部 + 阈值」判定当前章节，高亮条目并让它保持在面板中央
- *   2. 页面顶部（< 150px）与底部（< 50px）附近淡出面板和悬浮按钮
- *   3. 移动端抽屉：按钮开合，点击外部 / 按 Esc / 点击目录条目后自动收起
- *   4. 平滑滚动交给 PaperMod 原有的锚点脚本，这里不重复接管，避免双层滚动
- *
- * 可调参数见下方常量；逻辑与 SuzuBlog 的 findClosestSlug / centerActiveLink 一致。
- */
 (function () {
   'use strict'
 
@@ -51,32 +40,42 @@
 
   var OFFSET = 20 // 视口顶部保留的空白，与 CSS 的 scroll-margin-top 保持一致
   var TRIGGER = 150 // 章节进入「激活区」的距离，越大高亮切换越早
-  var HIDE_TOP = 150 // 距页面顶部小于该值时隐藏目录，设为 -1 则常显
-  var HIDE_BOTTOM = 50 // 距页面底部小于该值时隐藏目录，设为 -1 则常显
-
+  var list = panel.querySelector('.toc-body')
+  var progress = panel.querySelector('.toc-progress')
+  var star = document.createElement('span')
+  star.className = 'toc-star'
+  star.setAttribute('aria-hidden', 'true')
+  list.appendChild(star)
   var desktopQuery = window.matchMedia('(min-width: 1320px)')
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
   var activeLink = null
   var ticking = false
+  var destination = null
+  var settleTimer
+
+  // 长距离跳转期间只高亮目的章节，滚动结束或被用户打断后恢复实际位置。
+  function settle() {
+    clearTimeout(settleTimer)
+    destination = null
+    onScroll()
+  }
 
   function scrollBehavior() {
     return reducedMotion.matches ? 'auto' : 'smooth'
   }
 
-  /** 让当前条目在目录面板内垂直居中（对应 SuzuBlog 的 centerActiveLink） */
-  function centerActiveLink(link) {
-    if (panel.scrollHeight <= panel.clientHeight) {
-      return
+  // 只有进入上下边缘区域才移动列表，读者在目录中使用键盘时保留焦点位置。
+  function trackLink(link) {
+    var y = link.offsetTop + link.offsetHeight / 2
+    var initial = !list.style.getPropertyValue('--star-y')
+    list.style.setProperty('--star-y', y + 'px')
+    var margin = Math.min(84, list.clientHeight * .22)
+    var relative = y - list.scrollTop
+    if ((relative < margin || relative > list.clientHeight - margin) && !list.querySelector(':focus-visible')) {
+      list.scrollTo({ top: y - list.clientHeight / 2, behavior: initial ? 'instant' : scrollBehavior() })
     }
-
-    var top = link.offsetTop - panel.clientHeight / 2 + link.offsetHeight / 2
-    // 偏差太小时不做动画，避免来回抖动
-    if (Math.abs(panel.scrollTop - top) < 10) {
-      return
-    }
-
-    panel.scrollTo({ top: Math.max(top, 0), behavior: scrollBehavior() })
+    if (initial) requestAnimationFrame(function () { list.classList.add('tracking') })
   }
 
   function setActive(link) {
@@ -96,13 +95,13 @@
 
     activeLink.classList.add('is-active')
     activeLink.setAttribute('aria-current', 'location')
-    centerActiveLink(activeLink)
+    trackLink(activeLink)
   }
 
   /** 找出最后一个已滚过激活线的标题（对应 SuzuBlog 的 findClosestSlug） */
   function updateActive() {
     var threshold = OFFSET + TRIGGER
-    var current = null
+    var current = entries[0].link
 
     for (var i = 0; i < entries.length; i++) {
       if (entries[i].target.getBoundingClientRect().top <= threshold) {
@@ -112,9 +111,15 @@
       }
     }
 
-    if (current) {
-      setActive(current)
+    var limit = document.documentElement.scrollHeight - window.innerHeight
+    var percent = limit > 0 ? Math.min(100, Math.max(0, Math.round(window.scrollY / limit * 100))) : 100
+    if (limit > 0 && window.scrollY >= limit - 1) current = entries[entries.length - 1].link
+    if (destination) {
+      clearTimeout(settleTimer)
+      settleTimer = setTimeout(settle, 160)
     }
+    setActive(destination || current)
+    if (progress.textContent !== percent + '%') progress.textContent = percent + '%'
   }
 
   function isDrawerOpen() {
@@ -125,6 +130,10 @@
     panel.classList.add('is-open')
     fab.classList.add('is-open')
     fab.setAttribute('aria-expanded', 'true')
+    if (activeLink) {
+      trackLink(activeLink)
+      if (fab.matches(':focus-visible')) activeLink.focus({ preventScroll: true })
+    }
   }
 
   function closeDrawer() {
@@ -137,25 +146,6 @@
     fab.setAttribute('aria-expanded', 'false')
   }
 
-  /** 顶部 / 底部附近淡出，复刻 SuzuBlog 的 isVisible = !isTop && !isBottom */
-  function updateVisibility() {
-    var scrollTop = window.pageYOffset || document.documentElement.scrollTop
-    var rest = document.documentElement.scrollHeight - window.innerHeight - scrollTop
-    var visible = scrollTop > HIDE_TOP && rest > HIDE_BOTTOM
-
-    panel.classList.toggle('is-visible', visible)
-    fab.classList.toggle('is-visible', visible)
-
-    if (!visible) {
-      closeDrawer()
-    }
-  }
-
-  function update() {
-    updateVisibility()
-    updateActive()
-  }
-
   function onScroll() {
     if (ticking) {
       return
@@ -164,7 +154,7 @@
     ticking = true
     window.requestAnimationFrame(function () {
       ticking = false
-      update()
+      updateActive()
     })
   }
 
@@ -202,7 +192,8 @@
 
   // Esc 收起抽屉
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' || event.key === 'Esc') {
+    if (isDrawerOpen() && event.key === 'Escape') {
+      fab.focus({ preventScroll: true })
       closeDrawer()
     }
   })
@@ -210,10 +201,27 @@
   // 点击目录条目后收起抽屉（滚动本身由 PaperMod 的锚点脚本处理）
   panel.addEventListener('click', function (event) {
     var anchor = event.target.closest ? event.target.closest('a[href^="#"]') : null
+    if (anchor) {
+      var entry = entries.find(function (item) { return item.link === anchor })
+      if (entry) {
+        destination = anchor
+        setActive(anchor)
+        onScroll()
+        entry.target.setAttribute('tabindex', '-1')
+        entry.target.focus({ preventScroll: true })
+      }
+    }
     if (anchor && !desktopQuery.matches) {
       closeDrawer()
     }
   })
 
-  update()
+  panel.classList.add('is-visible')
+  fab.classList.add('is-visible')
+  updateActive()
+  var observer = new ResizeObserver(function () {
+    if (activeLink) trackLink(activeLink)
+  })
+  observer.observe(list)
+  observer.observe(list.querySelector('ul'))
 })()

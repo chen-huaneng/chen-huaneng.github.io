@@ -1,75 +1,63 @@
-/* ==========================================================================
-   正文超链接样式 —— 移植自 SuzuBlog（underline-interactive + text-secondary）
-   · 作用范围：仅 .post-content 内部，不影响导航 / 页脚 / 标题 / 目录
-   · 实现方式：纯 CSS，零 JavaScript、零第三方库
-
-   效果拆解
-   1. 默认态：#60AFD0 文字 + 1px 虚线长下划线（下划线单独着色 #5BCEFA）
-   2. 悬停态：#166F6B 文字 + 点状下划线，下划线由 2px 下沉到 4px
-   3. 过渡：300ms ease-in-out，只动画 color / decoration-color / offset
-
-   调参：只改下面两个变量块（浅色 / 深色）即可
-   ========================================================================== */
-
 :root {
-    /* 文字颜色 */
-    --post-link-color: #60afd0;                /* secondary-400 */
-    --post-link-color-hover: #166f6b;          /* accent-700 */
-
-    /* 下划线 */
-    --post-link-decoration-color: #5bcefa;     /* 与文字色分开着色，形成双色观感 */
-    --post-link-underline-style: dashed;       /* 默认虚线 */
-    --post-link-underline-style-hover: dotted; /* 悬停点线 */
-    --post-link-underline-thickness: 1px;
-    --post-link-underline-offset: 2px;         /* 对应 underline-offset-2 */
-    --post-link-underline-offset-hover: 4px;   /* 对应 hover:underline-offset-4 */
-
-    /* 字重与动画时长 */
-    --post-link-font-weight: 600;              /* 对应 font-semibold，改 400 即回到正文字重 */
-    --post-link-transition: 300ms ease-in-out;
+    --post-link-color: var(--sky);
+    --post-link-color-hover: var(--aurora);
 }
 
-/* PaperMod 的深色模式由 <html data-theme="dark"> 驱动，变量随之切换 */
-:root[data-theme="dark"] {
-    --post-link-color: #91c7e0;                /* secondary-300 */
-    --post-link-color-hover: #168b84;          /* accent-600 */
-    --post-link-decoration-color: #81e6d9;     /* accent-300 */
+/* 保留脚注、锚点、图片和图表各自的交互。 */
+.post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)) {
+    --ink: var(--post-link-color);
+    --active-ink: var(--post-link-color-hover);
+    color: var(--ink);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    background: none;
+    box-shadow: none;
+    text-decoration: underline 1px color-mix(in srgb, currentColor 62%, transparent);
+    text-underline-offset: .22em;
 }
-
-/* 选择器说明（下文复用同一套排除条件）：
-   :not(.anchor, .footnote-ref, .footnote-backref) 排除标题锚点和脚注跳转
-   :not([data-fancybox]) 与 :not(:has(img)) 排除图片灯箱链接 */
-
-/* ---------- 1. 默认态：正文蓝 + 虚线长下划线 ---------- */
-.post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)) {
-    color: var(--post-link-color);
-    font-weight: var(--post-link-font-weight);
-    overflow-wrap: break-word; /* 对应 break-words，避免长链接撑破版面 */
-
-    text-decoration-line: underline;
-    text-decoration-style: var(--post-link-underline-style);
-    text-decoration-color: var(--post-link-decoration-color);
-    text-decoration-thickness: var(--post-link-underline-thickness);
-    text-underline-offset: var(--post-link-underline-offset);
-    text-decoration-skip-ink: auto; /* 下划线在 g、y、p 等下伸笔画处自动断开 */
-
-    transition:
-        color var(--post-link-transition),
-        text-decoration-color var(--post-link-transition),
-        text-underline-offset var(--post-link-transition);
+.post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)):is(.external-link,[target="_blank"]) {
+    --ink: var(--violet);
+    --active-ink: light-dark(#853fa0, #e3c4ff);
+    text-decoration-style: dashed;
 }
-
-/* ---------- 2. 悬停 / 键盘聚焦态：文字转墨绿 + 点线 + 下划线滑动 ---------- */
-.post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)):hover,
-.post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)):focus-visible {
-    color: var(--post-link-color-hover);
-    text-decoration-style: var(--post-link-underline-style-hover);
-    text-underline-offset: var(--post-link-underline-offset-hover);
+.post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)):is(:hover,:focus-visible) {
+    color: var(--active-ink);
+    text-decoration-color: currentColor;
+    text-underline-offset: .32em;
+    background: none;
+    box-shadow: none;
 }
-
-/* ---------- 3. 尊重系统「减少动态效果」偏好 ---------- */
-@media (prefers-reduced-motion: reduce) {
-    .post-content a:not(.anchor, .footnote-ref, .footnote-backref):not([data-fancybox]):not(:has(img)) {
-        transition: none;
+.post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: .16em;
+}
+.post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)) code {
+    background: none;
+    color: inherit;
+}
+.post-meta .post-meta-tags a {
+    display: inline-block;
+    color: var(--secondary);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    font-weight: 500;
+    padding-inline: .12rem;
+    background: linear-gradient(90deg, var(--violet),var(--sky),transparent) left bottom / 0 1px no-repeat;
+}
+.post-meta-tags a span {
+    display: inline-block;
+    margin-inline-end: .15em;
+    color: var(--violet);
+}
+.post-meta .post-meta-tags a:is(:hover,:focus-visible) {
+    color: var(--sky);
+    background-size: 100% 1px;
+}
+.post-meta-tags a:is(:hover,:focus-visible) span { color: var(--gold); rotate: -15deg; }
+@media (prefers-reduced-motion: no-preference) {
+    .post-meta-tags a, .post-meta-tags a span,
+    .post-content a:not(.anchor,.footnote-ref,.footnote-backref,[data-fancybox],.mermaid-diagram a):not(:has(img)) {
+        transition: background-size .34s ease-out, color .25s, rotate .3s,
+                    text-decoration-color .3s, text-underline-offset .3s;
     }
 }

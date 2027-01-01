@@ -179,3 +179,15 @@
         grid-template-columns: 1fr;
     }
 }
+
+.capsule-photos-title { margin-block: 2rem 1rem; color: var(--primary); font-size: 1.35rem; }
+.capsule-page .post-content a:has(img) { border-radius: .65rem; overflow: hidden; }
+.capsule-page .post-content a:has(img):is(:hover,:focus-visible) {
+    outline: 2px solid var(--sky);
+    outline-offset: -2px;
+}
+.capsule-page .jg-entry { border-radius: .65rem; }
+.capsule-page .jg-entry:is(:hover,:focus-within) { outline: 2px solid var(--sky); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+    .capsule-page .jg-entry img { transition: none !important; }
+}

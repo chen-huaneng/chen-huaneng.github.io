@@ -1,0 +1,101 @@
+:root {
+    --theme: #f5f8ff;
+    --entry: #fff;
+    --code-bg: #edf2fc;
+    --primary: #152953;
+    --content: #293d5c;
+    --secondary: #566785;
+    --tertiary: #ccd9f0;
+    --border: #cedbf1;
+    --sky: #235cb2;
+    --violet: #654dad;
+    --aurora: #086e74;
+    --gold: #a2681d;
+    --star: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+
+:root[data-theme="dark"] {
+    --theme: #0b1224;
+    --entry: #121e35;
+    --code-bg: #172642;
+    --primary: #f0f5ff;
+    --content: #cedbf0;
+    --secondary: #9eafcb;
+    --tertiary: #32466c;
+    --border: #2b4062;
+    --sky: #90caff;
+    --violet: #c3afff;
+    --aurora: #78e0db;
+    --gold: #ffda91;
+}
+
+/* 星云与星点固定在阅读区背后，中间留白。 */
+:root body, :root body.list {
+    isolation: isolate;
+    background: var(--theme);
+}
+
+@media screen {
+    body::before, body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    body::before {
+        background:
+            radial-gradient(ellipse 55% 66% at 3% 4%, light-dark(#c6deff99, #244a826b), transparent),
+            radial-gradient(ellipse 48% 75% at 100% 38%, light-dark(#ded8ff90, #48357866), transparent),
+            radial-gradient(ellipse 35% 50% at 6% 105%, light-dark(#a1e6ee55, #1557764d), transparent);
+    }
+
+    body::after {
+        background: url("/images/star-atlas.svg") repeat;
+        mask-image: linear-gradient(90deg, black, #0001 calc(50% - 345px), #0001 calc(50% + 345px), black),
+                    linear-gradient(black, transparent 12rem);
+        opacity: .78;
+    }
+
+    :root[data-theme="light"] body::after {
+        filter: brightness(.55) saturate(2);
+        opacity: .42;
+    }
+}
+
+/* 仅切换主题时接管快照，保留文章导航自己的过渡。 */
+.switching-theme::view-transition-old(root),
+.switching-theme::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+.switching-theme::view-transition-new(root) {
+    animation: sky-reveal .58s cubic-bezier(.25,.7,.3,1) both;
+}
+@keyframes sky-reveal {
+    from { clip-path: circle(0 at var(--reveal-origin)); }
+    to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+}
+
+.theme-item { display: flex; align-items: center; }
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    color: light-dark(var(--violet), var(--gold));
+    cursor: pointer;
+}
+.theme-toggle:is(:hover,:focus-visible) {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.menu a:is(:hover,:focus-visible), .menu .active { color: var(--sky); }
+.menu .active { text-decoration-color: var(--violet); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .theme-toggle, .menu a { transition: background-color .3s, color .25s; }
+    .theme-toggle svg { transition: rotate .5s, scale .3s; }
+    .theme-toggle:is(:hover,:focus-visible) svg { rotate: 35deg; scale: 1.13; }
+}

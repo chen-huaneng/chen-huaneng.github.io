@@ -8,7 +8,7 @@
   {{- end }}
   {{- with .Params.friends }}
   <ul class="friends-list" role="list">
-    {{- range . }}
+    {{- range $index, $friend := . }}
     <li>
       <a class="friend-card" href="{{ .url }}" target="_blank" rel="external noopener">
         {{- with .avatar }}
@@ -20,6 +20,16 @@
           <span class="friend-description">{{ . }}</span>
           {{- end }}
         </div>
+        {{- $paths := slice "M3 28L25 9 54 23 76 14 97 35" "M4 12L28 26 52 7 60 32 90 22" "M2 18L24 30 41 9 68 25 94 11" "M6 23L33 8 63 12 78 32 97 24" }}
+        <svg class="friend-stars" viewBox="0 0 102 40" fill="none" aria-hidden="true">
+          <defs>
+            <marker id="node-{{ $index }}" markerWidth="6" markerHeight="6" refX="3" refY="3">
+              <circle cx="3" cy="3" r="2.3" fill="currentColor"/>
+            </marker>
+          </defs>
+          <path d="{{ index $paths (mod $index 4) }}" stroke="currentColor" stroke-opacity=".55"
+            marker-start="url(#node-{{ $index }})" marker-mid="url(#node-{{ $index }})" marker-end="url(#node-{{ $index }})"/>
+        </svg>
       </a>
     </li>
     {{- end }}

@@ -18,7 +18,7 @@
 
 :root {
     /* 容器（SuzuBlog: bg-gray-700 + rounded-lg + shadow-sm） */
-    --code-surface: #374151;                    /* gray-700 */
+    --code-surface: #141f38;                    /* gray-700 */
     --code-radius: 0.5rem;                      /* rounded-lg */
     --code-shadow: 0 1px 2px 0 rgb(2 6 23 / 5%);
     --code-shadow-hover: 0 4px 6px -1px rgb(2 6 23 / 10%), 0 2px 4px -2px rgb(2 6 23 / 10%);
@@ -31,16 +31,15 @@
     --code-dot-green: #22c55e;                  /* bg-green-500 */
 
     /* 复制按钮 */
-    --code-copy-bg: #91c7e0;                    /* secondary-300 */
-    --code-copy-color: #161b22;                 /* 深色文字，保证浅蓝底上的对比度 */
+    --code-copy-bg: #a6ccff;
 
     /* 正文与行号 */
     --code-text: #d8dee9;                       /* Nord nord4 */
     --code-line-number: #cfcfcf;
 
     /* 滚动条（SuzuBlog: scrollbar-custom） */
-    --code-scrollbar: #ffccd6;                  /* primary-200 */
-    --code-scrollbar-hover: #fe6e8e;            /* primary-400 */
+    --code-scrollbar: #95bafa;                  /* primary-200 */
+    --code-scrollbar-hover: #80dfec;            /* primary-400 */
 
     /* Nord 语法配色 */
     --code-comment: #7b88a1;
@@ -65,8 +64,8 @@
 body.dark {
     --code-shadow: 0 1px 2px 0 rgb(0 0 0 / 30%);
     --code-shadow-hover: 0 4px 6px -1px rgb(0 0 0 / 45%), 0 2px 4px -2px rgb(0 0 0 / 45%);
-    --code-scrollbar: #ffccd6;
-    --code-scrollbar-hover: #fe6e8e;
+    --code-scrollbar: #95bafa;
+    --code-scrollbar-hover: #80dfec;
 }
 
 /* ==========================================================================
@@ -137,52 +136,62 @@ body.dark {
 }
 
 .post-content .highlight .code-toolbar .copy-code {
-    position: static;
+    --copy-ink: var(--code-copy-bg);
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25rem;
-    min-block-size: 1.75rem;
-    padding: 0.125rem 0.4375rem;
-    border: 1px solid var(--code-copy-bg);
-    border-radius: 0.375rem;
-    background: transparent;
-    color: var(--code-copy-bg);
+    gap: .35rem;
+    min-block-size: 1.95rem;
+    padding: .18rem .55rem;
+    border: 1px solid color-mix(in srgb, var(--copy-ink) 36%, transparent);
+    border-radius: .6rem;
+    color: var(--copy-ink);
+    background: linear-gradient(110deg, #a991ff1a, #7faaff0a);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: .78rem;
     line-height: 1.25;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    transition: box-shadow .24s, color .24s, border-color .24s;
 }
-
 @media (pointer: coarse) {
-    .post-content .highlight .code-toolbar .copy-code {
-        min-block-size: 2.25rem;
-        padding-inline: 0.625rem;
-    }
+    .post-content .highlight .code-toolbar .copy-code { min-block-size: 2.25rem; }
 }
-
-.post-content .highlight .code-toolbar .copy-code:hover {
-    background: var(--code-copy-bg);
-    color: var(--code-copy-color);
+.post-content .highlight .code-toolbar .copy-code:is(:hover,:focus-visible) {
+    border-color: currentColor;
+    box-shadow: inset 0 0 15px #8bafff22, 0 0 12px #769fff22;
 }
-
 .post-content .highlight .copy-code:focus-visible {
     outline: 2px solid var(--code-copy-bg);
     outline-offset: 2px;
 }
-
-.post-content .highlight .code-toolbar .copy-code[data-state="check"] {
-    background: #c8e4b9;
-    color: #243e2d;
-    border-color: #c8e4b9;
+.copy-code::after {
+    content: "";
+    position: absolute;
+    right: .3rem;
+    top: -.36rem;
+    width: .72rem;
+    height: .72rem;
+    background: #ffda91;
+    clip-path: var(--star);
+    pointer-events: none;
 }
-
+.post-content .highlight .code-toolbar .copy-code[data-state="check"] {
+    --copy-ink: #81ebd4;
+    background: #17394a;
+}
 .post-content .highlight .code-toolbar .copy-code[data-state="error"] {
-    background: #ffccd6;
-    color: #5e2435;
-    border-color: #ffccd6;
+    --copy-ink: #ffbacb;
+    background: #442238;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .copy-code::after { transition: rotate .46s, scale .46s; }
+    .copy-code:is(:hover,:focus-visible)::after { rotate: 135deg; scale: 1.32; }
+    .copy-code[data-state="check"]::after { animation: copy-glint .66s ease-out; }
+    .copy-code[data-state="error"] .copy-code__icon { animation: copy-error .32s ease-in-out; }
+    @keyframes copy-glint { from { translate: -3.6rem; opacity: 0; } 60% { scale: 1.7; } }
+    @keyframes copy-error { 25% { translate: -2px; } 75% { translate: 2px; } }
 }
 
 .copy-code__icon,

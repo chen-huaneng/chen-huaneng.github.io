@@ -7,18 +7,44 @@ function initBackToTop() {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let scrollLimit;
+    let displayed = 0;
+    let previousTime = 0;
+    let lastPercent = -1;
+    const label = link.title;
 
     function scheduleUpdate() {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-            frame = 0;
-            const viewport = document.documentElement.clientHeight;
-            const threshold = Math.min(viewport * 0.8, 480);
-            link.classList.toggle('hidden', window.scrollY <= threshold);
-            scrollLimit ??= document.documentElement.scrollHeight - viewport;
-            const progress = scrollLimit > 0 ? Math.max(0, Math.min(window.scrollY / scrollLimit, 1)) : 0;
-            link.style.setProperty('--post-scroll-progress', progress.toFixed(4));
-        });
+        if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function update(now) {
+        frame = 0;
+        const viewport = document.documentElement.clientHeight;
+        const y = window.scrollY;
+        const threshold = Math.min(viewport * 0.8, 480);
+        const wasHidden = link.classList.contains('hidden');
+        // 留出缓冲区，避免在临界位置反复淡入淡出。
+        const hidden = y <= threshold * (wasHidden ? 1 : 0.8);
+        if (hidden !== wasHidden) link.classList.toggle('hidden', hidden);
+        if (hidden) return;
+
+        scrollLimit ??= document.documentElement.scrollHeight - viewport;
+        const target = scrollLimit > 0 ? Math.max(0, Math.min(y / scrollLimit, 1)) : 0;
+        const percent = Math.round(target * 100);
+        if (percent !== lastPercent) {
+            lastPercent = percent;
+            link.title = label + ' · ' + percent + '%';
+        }
+
+        // 按实际帧间隔缓动，圆弧和星标共用进度。静止后停止请求帧。
+        const dt = Math.min(now - previousTime, 32);
+        previousTime = now;
+        if (wasHidden || motion.matches || Math.abs(target - displayed) < 0.0003) {
+            displayed = target;
+        } else {
+            displayed += (target - displayed) * (1 - Math.exp(-dt / 55));
+            scheduleUpdate();
+        }
+        link.style.setProperty('--reading-progress', displayed);
     }
 
     function measure() {

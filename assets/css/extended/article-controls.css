@@ -9,64 +9,73 @@
 }
 
 .top-link.post-top-link {
-    --post-scroll-progress: 0;
     display: grid;
     place-items: center;
-    inset-inline: auto max(2rem, env(safe-area-inset-right));
-    bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
-    inline-size: 3rem;
-    block-size: 3rem;
+    inset-inline: auto max(env(safe-area-inset-right), clamp(1rem, 25vw - 13.25rem, 12rem));
+    bottom: max(clamp(2rem, 10vh, 6rem), calc(env(safe-area-inset-bottom) + 0.75rem));
+    inline-size: 3.625rem;
+    block-size: 3.625rem;
     padding: 0;
     border-radius: 50%;
-    background: var(--toc-panel-bg, var(--entry));
-    color: var(--link-highlight-ink);
-    box-shadow: var(--toc-fab-shadow);
+    background: transparent;
+    color: var(--sky);
+    box-shadow: none;
     filter: none;
-    transform: none;
-    transition: opacity 200ms ease, visibility 200ms ease, transform 200ms ease;
+    --ring-ease: cubic-bezier(.22, .72, .25, 1);
+    transition: opacity .26s ease, visibility .26s, transform .38s var(--ring-ease), color .28s;
 }
 
 .post-top-link.hidden {
-    transform: translateY(0.4rem);
-}
-
-.post-top-link:not(.hidden):is(:hover, :focus-visible) {
-    color: var(--link-highlight-ink);
-    transform: translateY(-0.2rem);
+    pointer-events: none;
+    transform: translateY(.55rem) scale(.91);
 }
 
 .post-top-link:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--sky);
     outline-offset: 3px;
 }
 
-.post-top-link .post-top-link__ring {
+/* 光晕单独淡入，保持按钮的点击区域固定。 */
+.post-top-link::before {
+    content: "";
     position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    transform: rotate(-90deg);
-    stroke-width: 2;
-    pointer-events: none;
+    inset: 12%;
+    border-radius: 50%;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--sky) 32%, transparent);
+    opacity: .28;
+}
+.post-top-link .reading-ring {
+    width: 100%;
+    height: 100%;
     filter: none;
 }
-
-.post-top-link__track {
-    stroke: currentColor;
-    opacity: 0.22;
+.reading-ring__arc {
+    stroke-dashoffset: calc(1 - var(--reading-progress, 0));
 }
-
-.post-top-link__progress {
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: calc(1 - var(--post-scroll-progress));
+.reading-ring__star {
+    transform-origin: center;
+    transform: rotate(calc(var(--reading-progress, 0) * 1turn));
 }
-
 .post-top-link .post-top-link__arrow {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+    position: absolute;
+    width: 38%;
+    height: 38%;
     filter: none;
+}
+.post-top-link:is(:hover,:focus-visible) { color: var(--gold); }
+.post-top-link:is(:hover,:focus-visible)::before { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .post-top-link::before { transition: opacity .35s ease; }
+    .post-top-link .reading-ring,
+    .post-top-link .post-top-link__arrow { transition: transform .36s var(--ring-ease); }
+    .post-top-link:is(:hover,:focus-visible) .reading-ring { transform: scale(1.055); }
+    .post-top-link:is(:hover,:focus-visible) .post-top-link__arrow { transform: translateY(-2px); }
+    .post-top-link:active .reading-ring,
+    .post-top-link:active .post-top-link__arrow {
+        transform: scale(.96);
+        transition-duration: .12s;
+    }
 }
 
 .post-content .live-photo {
@@ -176,7 +185,7 @@
         transition: none;
     }
 
-    .post-top-link:not(.hidden):is(:hover, :focus-visible) {
+    .post-top-link.hidden {
         transform: none;
     }
 }

@@ -1,0 +1,163 @@
+/* 菜单和明暗切换使用相同的 24 × 24 线稿。 */
+.menu a > span {
+    display: flex;
+    gap: .36rem;
+    align-items: center;
+}
+.menu-icon { flex: none; }
+.menu a:is(:hover,:focus-visible) .menu-icon { color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+    .menu-icon { transition: color .3s, translate .3s, rotate .3s; }
+    .menu a:is(:hover,:focus-visible) .menu-icon { translate: 0 -2px; rotate: -8deg; }
+}
+@media (max-width: 600px) {
+    .header-nav .menu {
+        width: 100%;
+        justify-content: space-between;
+        column-gap: 0;
+        align-items: center;
+        padding-block: .35rem;
+    }
+    .menu a > span { flex-direction: column; gap: .3rem; line-height: 1.4; }
+    .menu a { font-size: .8rem; padding: .2rem; }
+    .menu .active { text-decoration: none; }
+    .theme-toggle { width: 2rem; height: 2.75rem; }
+    .nav-decoration-pattern { height: 2.5rem; opacity: .65; }
+}
+
+/* 留出星标展开空间，长标题也不会盖住日期。 */
+.archive-post-row, .recent-posts-row { column-gap: clamp(1.35rem, 3vw, 1.5rem); }
+:is(.archive-post-row,.recent-posts-row,.search-result) {
+    position: relative;
+    isolation: isolate;
+}
+:is(.archive-post-row,.recent-posts-row,.search-result)::before,
+:is(.archive-post-row,.recent-posts-row,.search-result)::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+}
+:is(.archive-post-row,.recent-posts-row,.search-result)::before {
+    inset: 1px -.45rem;
+    z-index: -1;
+    border-radius: .5rem;
+    background: linear-gradient(100deg,
+        color-mix(in srgb, var(--sky) 15%, transparent),
+        color-mix(in srgb, var(--violet) 9%, transparent) 64%, transparent);
+    transform: scaleX(.2);
+    transform-origin: left;
+}
+:is(.archive-post-row,.recent-posts-row,.search-result)::after {
+    top: 50%;
+    left: -.37rem;
+    width: .9rem;
+    height: .9rem;
+    translate: 0 -50%;
+    background: var(--gold);
+    clip-path: var(--star);
+    rotate: -90deg;
+}
+:is(.archive-post-row,.recent-posts-row,.search-result):is(:hover,:focus-within)::before {
+    opacity: 1;
+    transform: none;
+}
+:is(.archive-post-row,.recent-posts-row,.search-result):is(:hover,:focus-within)::after {
+    opacity: 1;
+    rotate: 0deg;
+}
+:is(.archive-post-row,.recent-posts-row,.search-result):is(:hover,:focus-within)
+:is(.archive-post-title,.recent-posts-title,.search-result-title) { translate: .85rem; }
+:is(.archive-post-row,.recent-posts-row,.search-result):is(:hover,:focus-within) a { color: var(--sky); }
+:is(.archive-post-row,.recent-posts-row,.search-result):is(:hover,:focus-within) time { color: var(--violet); }
+.search-result::after { top: 1.7rem; }
+.search-result-title { margin-inline-end: .85rem; }
+.search-results { padding-inline-start: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+    :is(.archive-post-row,.recent-posts-row,.search-result)::before,
+    :is(.archive-post-row,.recent-posts-row,.search-result)::after {
+        transition: opacity .24s, transform .46s cubic-bezier(.2,.7,.2,1), rotate .48s;
+    }
+    :is(.archive-post-title,.recent-posts-title,.search-result-title),
+    :is(.archive-post-row,.recent-posts-row,.search-result) :is(a,time) {
+        transition: color .24s, translate .32s cubic-bezier(.2,.7,.2,1);
+    }
+}
+
+.sky-effects { position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.sky-effects i { position: absolute; border-radius: 50%; }
+.sky-meteor {
+    width: clamp(65px, 9vw, 160px);
+    height: 2px;
+    background: linear-gradient(90deg, currentColor, transparent);
+    rotate: -32deg;
+}
+.sky-meteor::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px 2px currentColor;
+}
+.sky-spark { width: 3px; height: 3px; background: currentColor; box-shadow: 0 0 5px currentColor; }
+.sky-spark::before {
+    content: "";
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    width: .85rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor);
+    transform-origin: right;
+    rotate: var(--angle);
+}
+@media print {
+    .sky-effects { display: none; }
+}
+
+.milky-way {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(155deg, transparent 33%, #859aff0a 42%, #bcabff12 48%, transparent 59%);
+    mask-image: linear-gradient(to right, black, #0002 max(18%, 50% - 22rem), #0001 50%, #0002 min(82%, 50% + 22rem), black);
+}
+.big-dipper {
+    position: absolute;
+    left: 2%;
+    top: 19%;
+    width: min(19vw, 18rem);
+    color: var(--sky);
+}
+.dipper-warm { color: var(--gold); }
+body:has(.toc-panel) .big-dipper { left: auto; right: 2%; top: 32%; }
+@media (max-width: 1080px) {
+    .big-dipper { display: none; }
+    .milky-way { opacity: .4; }
+}
+
+:is(.works-page,.friends-page,.capsule-page) .page-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+}
+:is(.works-page,.friends-page,.capsule-page) .page-header h1::after {
+    content: "";
+    height: 1rem;
+    flex: 1;
+    background:
+        radial-gradient(circle, var(--gold) 2px, transparent 3px) 12% 50% / 1rem 1rem no-repeat,
+        linear-gradient(90deg,var(--sky),var(--violet),transparent) center / 100% 1px no-repeat;
+    transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+    :is(.works-page,.friends-page,.capsule-page) .page-header h1::after { animation: star-trace .8s ease-out; }
+    @keyframes star-trace { from { scale: 0 1; } }
+}

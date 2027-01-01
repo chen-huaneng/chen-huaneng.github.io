@@ -1,5 +1,5 @@
 .social-links {
-    --social-hover-bg: color-mix(in srgb, var(--primary) 8%, transparent);
+    --social-hover-bg: color-mix(in srgb, var(--sky) 12%, transparent);
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
@@ -33,7 +33,7 @@
 
 @media (hover: hover) {
     .social-links .social-link:hover {
-        color: var(--primary);
+        color: var(--sky);
         background-color: var(--social-hover-bg);
     }
 }
@@ -100,4 +100,22 @@
     .social-qr:popover-open {
         animation: none;
     }
+}
+
+.profile-cap { vertical-align: -.26em; color: var(--sky); margin-right: .2em; }
+.cap-star { color: var(--gold); }
+.social-link { position: relative; }
+.social-link::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.social-link:is(:hover,:focus-visible)::after { border-top-color: var(--gold); border-right-color: var(--sky); }
+.social-link:is(:hover,:focus-visible) { color: var(--sky); }
+@media (prefers-reduced-motion: no-preference) {
+    .social-link::after { transition: rotate .6s, border-color .25s; }
+    .social-link:is(:hover,:focus-visible)::after { rotate: 180deg; }
 }

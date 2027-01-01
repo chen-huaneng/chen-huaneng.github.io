@@ -3,7 +3,7 @@
 {{- end -}}
 
 <!DOCTYPE html>
-<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}"{{ with site.GetPage "/posts" }} data-posts-path="{{ .RelPermalink }}"{{ end }}>
+<html data-theme="{{ if eq site.Params.defaultTheme `dark` }}dark{{ else }}light{{ end }}" lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}"{{ with site.GetPage "/posts" }} data-posts-path="{{ .RelPermalink }}"{{ end }}>
 
 <head>
     {{- partial "head.html" . }}
@@ -21,9 +21,7 @@
 {{- if or (ne .Kind "page") (in (slice "archives" "search" "links" "timecapsule" "works") .Layout) -}}
 {{- print "list" -}}
 {{- end -}}
-{{- if eq site.Params.defaultTheme `dark` -}}
-{{- print " dark" }}
-{{- end -}}
+
 " id="top" tabindex="-1">
     {{- partialCached "header.html" . .Page -}}
     <main class="main">

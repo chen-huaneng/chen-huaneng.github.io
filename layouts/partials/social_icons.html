@@ -9,7 +9,7 @@
             {{- if eq $name "wechat" }}
                 <button class="social-link" type="button" popovertarget="social-wechat"
                     aria-label="{{ $label }}" title="{{ $label }}">
-                    <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+                    <span aria-hidden="true">{{ partial "profile-icon.html" $name }}</span>
                 </button>
                 <div class="social-qr" id="social-wechat" popover role="dialog" aria-labelledby="social-wechat-label">
                     <p id="social-wechat-label">扫码关注公众号</p>
@@ -20,7 +20,7 @@
             {{- else }}
                 <a class="social-link" href="{{ $url | safeURL }}" target="_blank" rel="noopener noreferrer me"
                     aria-label="{{ $label }}" title="{{ $label }}">
-                    <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+                    <span aria-hidden="true">{{ partial "profile-icon.html" $name }}</span>
                 </a>
             {{- end }}
         </li>
